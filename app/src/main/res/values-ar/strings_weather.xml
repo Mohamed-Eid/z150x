@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Weather on the home screen and on the shared ride picture (Weather.kt). -->
+<resources>
+    <string name="wx_title">الطقس</string>
+    <string name="wx_temp">%1$d°</string>
+    <string name="wx_detail">الإحساس %1$d° · رياح %2$d كم/س · مطر %3$d%%</string>
+    <string name="wx_updating">بجيب الطقس…</string>
+    <string name="wx_no_location">الموبايل لسه مش عارف مكانه. دوس عشان أحاول تاني.</string>
+    <string name="wx_failed">ماقدرتش أجيب الطقس. دوس عشان أحاول تاني.</string>
+
+    <string name="wx_sky_clear">صافي</string>
+    <string name="wx_sky_mostly_clear">صافي غالباً</string>
+    <string name="wx_sky_partly_cloudy">غيوم خفيفة</string>
+    <string name="wx_sky_cloudy">غيوم</string>
+    <string name="wx_sky_fog">شبّورة</string>
+    <string name="wx_sky_drizzle">رذاذ</string>
+    <string name="wx_sky_rain">مطر</string>
+    <string name="wx_sky_snow">تلج</string>
+    <string name="wx_sky_showers">زخّات مطر</string>
+    <string name="wx_sky_thunder">عاصفة رعدية</string>
+
+    <string name="wx_caution_rain">مطر متوقع في الساعات الجاية (%1$d%%).</string>
+    <string name="wx_caution_gusts">هبّات لحد %1$d كم/س حوالي %2$s. خلّي بالك على الطرق المفتوحة.</string>
+    <string name="wx_caution_gusts_now">هبّات لحد %1$d كم/س دلوقتي. خلّي بالك على الطرق المفتوحة.</string>
+    <string name="wx_caution_heat">الإحساس %1$d°. اشرب مياه وخد راحة.</string>
+
+    <string name="z_set_weather">الطقس في الشاشة الرئيسية</string>
+
+    <!-- On the shared ride picture. -->
+    <string name="share_stat_weather">الطقس</string>
+    <string name="share_weather_value">%1$d° · %2$s</string>
+</resources>

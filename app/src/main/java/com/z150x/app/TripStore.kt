@@ -154,6 +154,7 @@ object TripStore {
     fun delete(ctx: Context, id: String) {
         runCatching { File(dir(ctx), "$id.json").delete() }
         updateIndex(ctx) { l -> l.removeAll { it.id == id } }
+        runCatching { TripWeather.remove(ctx, id) }
     }
 
     // ── v2.3: the ride in progress, written every ~30 s by TripRecorder. If the app process dies mid-ride

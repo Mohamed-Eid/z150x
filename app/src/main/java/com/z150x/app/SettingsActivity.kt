@@ -45,6 +45,7 @@ class SettingsActivity : AppCompatActivity() {
         bindSwitch(R.id.set_name_rides, AppSettings.nameRides(this)) { AppSettings.setNameRides(this, it) }
         bindSwitch(R.id.set_parking, RideExtras.parking(this)) { RideExtras.setParking(this, it) }
         bindSwitch(R.id.set_rain, RideExtras.rain(this)) { RideExtras.setRain(this, it) }
+        bindSwitch(R.id.set_weather, Weather.enabled(this)) { Weather.setEnabled(this, it) }
         bindSwitch(R.id.set_duas, RideDuas.enabled(this)) { RideDuas.setEnabled(this, it); renderDuas() }
         findViewById<View>(R.id.set_duas_open).setOnClickListener { DuasActivity.start(this) }
         renderDuas()

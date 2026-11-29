@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Share a ride as a picture (TripShareActivity, TripShareCard). -->
+<resources>
+    <string name="share_title">Share ride</string>
+    <string name="share_card_button">Share picture</string>
+    <string name="share_preview_desc">Preview of the picture to share</string>
+    <string name="share_fmt_card">Post 4:5</string>
+    <string name="share_fmt_story">Story 9:16</string>
+
+    <string name="share_photo_title">Photo background</string>
+    <string name="share_photo_sub">Put one of your own photos behind the route</string>
+    <string name="share_photo_choose">Choose</string>
+    <string name="share_photo_remove">Remove</string>
+    <string name="share_photo_failed">Could not open that photo.</string>
+
+    <string name="share_hide_title">Hide start and end</string>
+    <string name="share_hide_sub">Nothing within 300 m of either end is drawn</string>
+    <string name="share_top_title">Show top speed</string>
+    <string name="share_top_sub">Left out unless you turn this on</string>
+
+    <string name="share_send">Share picture</string>
+    <string name="share_save">Save to gallery</string>
+    <string name="share_saved">Saved to Pictures/Z150X</string>
+    <string name="share_failed">Could not make the picture: %1$s</string>
+    <string name="share_no_trip">This ride is no longer saved.</string>
+
+    <!-- On the picture itself. -->
+    <string name="share_stat_time">TIME</string>
+    <string name="share_stat_avg">AVG SPEED</string>
+    <string name="share_stat_top">TOP SPEED</string>
+    <string name="share_unit_km">KM</string>
+    <string name="share_dur_hm">%1$d h %2$d min</string>
+    <string name="share_dur_m">%1$d min</string>
+    <string name="share_footer_bike" translatable="false">Zontes 150X</string>
+    <string name="share_footer_app">Recorded with Z150X</string>
+    <string name="share_route_hidden">Route hidden</string>
+</resources>

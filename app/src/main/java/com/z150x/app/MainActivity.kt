@@ -749,6 +749,7 @@ class MainActivity : AppCompatActivity() {
             true
         }
         findViewById<View>(R.id.btn_lang).setOnClickListener { AppLanguage.toggle(this) }
+        findViewById<View>(R.id.card_weather).setOnClickListener { onWeatherCard() }
         findViewById<View>(R.id.card_park).setOnClickListener { onParkCard() }
         findViewById<View>(R.id.card_service).setOnClickListener { MaintenanceActivity.start(this) }
         findViewById<View>(R.id.card_ride).setOnClickListener { TripsListActivity.start(this) }
@@ -829,6 +830,7 @@ class MainActivity : AppCompatActivity() {
         // shortly after launch. Guarded so it only ever starts one attempt.
         if (SetupActivity.hasSeen(this)) maybeAutoConnect()
         maybeResumeFromParked(intent)
+        refreshWeather(force = false)
     }
 
     /**
@@ -1084,10 +1086,78 @@ class MainActivity : AppCompatActivity() {
     private val statsHandler = android.os.Handler(android.os.Looper.getMainLooper())
 
     private fun renderCards() {
+        renderWeather()
         renderParked()
         renderService()
         renderLastRide()
         renderDuas()
+    }
+
+    /** True while a reading is being fetched; the last result says why there is none to show. */
+    private var weatherLoading = false
+    private var weatherOutcome: Weather.Outcome? = null
+
+    private fun refreshWeather(force: Boolean) {
+        if (!Weather.enabled(this)) {
+            renderWeather()
+            return
+        }
+        weatherLoading = true
+        renderWeather()
+        Weather.refresh(this, force) { outcome ->
+            weatherLoading = false
+            weatherOutcome = outcome
+            if (!isFinishing && !isDestroyed) renderWeather()
+        }
+    }
+
+    /** Tap: ask for the position if the app was never allowed it, otherwise get a new reading. */
+    private fun onWeatherCard() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            ensureLocationPermission()
+            return
+        }
+        refreshWeather(force = true)
+    }
+
+    private fun renderWeather() {
+        val card = findViewById<View?>(R.id.card_weather) ?: return
+        if (!Weather.enabled(this)) {
+            card.visibility = View.GONE
+            return
+        }
+        card.visibility = View.VISIBLE
+        val title = findViewById<TextView>(R.id.wx_title)
+        val sub = findViewById<TextView>(R.id.wx_sub)
+        val caution = findViewById<TextView>(R.id.wx_caution)
+        val temp = findViewById<TextView>(R.id.wx_temp)
+        val icon = findViewById<android.widget.ImageView>(R.id.wx_icon)
+        val reading = Weather.cached(this)
+            ?.takeIf { System.currentTimeMillis() - it.at <= Weather.SHOWN_MAX_AGE_MS }
+        if (reading == null) {
+            title.setText(R.string.wx_title)
+            temp.text = ""
+            caution.visibility = View.GONE
+            icon.setImageResource(R.drawable.ic_z_sun)
+            sub.setText(
+                when {
+                    weatherLoading -> R.string.wx_updating
+                    weatherOutcome == Weather.Outcome.NO_LOCATION -> R.string.wx_no_location
+                    weatherOutcome == Weather.Outcome.FAILED -> R.string.wx_failed
+                    else -> R.string.wx_updating
+                },
+            )
+            return
+        }
+        title.text = WeatherText.sky(this, reading.code) ?: getString(R.string.wx_title)
+        temp.text = getString(R.string.wx_temp, WeatherText.degrees(reading.tempC))
+        sub.text = WeatherText.detail(this, reading)
+        val warning = WeatherText.caution(this, reading)
+        caution.text = warning
+        caution.visibility = if (warning != null) View.VISIBLE else View.GONE
+        icon.setImageResource(WeatherText.icon(reading))
     }
 
     private fun renderDuas() {

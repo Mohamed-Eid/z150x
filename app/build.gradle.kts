@@ -119,6 +119,16 @@ android {
         buildConfig = true
     }
 
+    // The rider picks Arabic or English inside the app (AppLanguage), not in the phone's settings.
+    // Google Play splits a bundle by language and installs only the phone's own languages, so on a
+    // phone set to English the Arabic strings and fonts would not be there to switch to. Keep every
+    // language in the base APK.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     // Wireless Android Auto needs the packaged aa_privkey (same as prior releases).
     lint {
         disable += "PackagedPrivateKey"

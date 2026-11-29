@@ -27,7 +27,7 @@ import java.util.Calendar
 
 /**
  * Saved rides grouped by calendar day. Prev/Next flips the day like a day calendar;
- * each trip card can open the map, export GPX, or long-press delete.
+ * each trip card can open the map, share a picture, export GPX, or long-press delete.
  */
 class TripsListActivity : AppCompatActivity() {
 
@@ -246,11 +246,21 @@ class TripsListActivity : AppCompatActivity() {
         }
         actions.addView(
             MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
+                text = getString(R.string.share_card_button)
+                textSize = 13f
+                isSingleLine = true
+                setOnClickListener { TripShareActivity.start(this@TripsListActivity, trip.id) }
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                    .apply { marginEnd = dp(8) }
+            },
+        )
+        actions.addView(
+            MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
                 text = getString(R.string.trips_export_gpx)
                 textSize = 13f
                 isSingleLine = true
                 setOnClickListener { exportGpx(trip) }
-                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             },
         )
         col.addView(actions)

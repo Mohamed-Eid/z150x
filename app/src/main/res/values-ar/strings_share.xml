@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Share a ride as a picture (TripShareActivity, TripShareCard). -->
+<resources>
+    <string name="share_title">شارك المشوار</string>
+    <string name="share_card_button">شارك صورة</string>
+    <string name="share_preview_desc">معاينة الصورة اللي هتتشارك</string>
+    <string name="share_fmt_card">بوست 4:5</string>
+    <string name="share_fmt_story">ستوري 9:16</string>
+
+    <string name="share_photo_title">صورة في الخلفية</string>
+    <string name="share_photo_sub">حط صورة من عندك ورا المسار</string>
+    <string name="share_photo_choose">اختار</string>
+    <string name="share_photo_remove">شيل</string>
+    <string name="share_photo_failed">ماقدرتش أفتح الصورة دي.</string>
+
+    <string name="share_hide_title">اخفي البداية والنهاية</string>
+    <string name="share_hide_sub">مفيش حاجة بتترسم في حدود 300 متر من الطرفين</string>
+    <string name="share_top_title">اظهر أقصى سرعة</string>
+    <string name="share_top_sub">مش بتظهر غير لو فتحتها</string>
+
+    <string name="share_send">شارك الصورة</string>
+    <string name="share_save">احفظ في المعرض</string>
+    <string name="share_saved">اتحفظت في Pictures/Z150X</string>
+    <string name="share_failed">ماقدرتش أعمل الصورة: %1$s</string>
+    <string name="share_no_trip">المشوار ده مش محفوظ دلوقتي.</string>
+
+    <!-- On the picture itself. -->
+    <string name="share_stat_time">الوقت</string>
+    <string name="share_stat_avg">متوسط السرعة</string>
+    <string name="share_stat_top">أقصى سرعة</string>
+    <string name="share_unit_km">كم</string>
+    <string name="share_dur_hm">%1$d س %2$d د</string>
+    <string name="share_dur_m">%1$d د</string>
+    <string name="share_footer_app">اتسجّل بتطبيق Z150X</string>
+    <string name="share_route_hidden">المسار مخفي</string>
+</resources>

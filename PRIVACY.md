@@ -1,6 +1,6 @@
 # Z150X — Privacy Policy
 
-Last updated: 24 November 2026
+Last updated: 29 November 2026
 
 Z150X shows Android Auto from your phone on the dash of a Zontes Z150X scooter. It is made by
 Mohamed Eid. Questions about this policy: [WhatsApp +20 127 526 2482](https://wa.me/201275262482)
@@ -16,7 +16,7 @@ can be switched off.
 | Data | Why | Where |
 |---|---|---|
 | The dash pairing code (the bike's Wi‑Fi name and password) | To connect to the dash again without scanning | App storage. Never backed up |
-| Your rides: GPS track, distance, time, speed | The Rides list, the ride map, the odometer estimate | App storage. Only recorded while "Log rides" is on |
+| Your rides: GPS track, distance, time, speed, and the temperature and sky at the time | The Rides list, the ride map, the odometer estimate, the picture you can share of a ride | App storage. Only recorded while "Log rides" is on |
 | Maintenance log, fuel log, odometer | Service reminders | App storage |
 | Parked-bike spot and, if you take one, a photo | "Find bike" | App storage |
 | Saved places (home, work) | Shortcuts to start navigation | App storage |
@@ -42,7 +42,7 @@ developer has no access to it. Turn it off in Android settings → Google → Ba
 | Service | What is sent | When | How to stop it |
 |---|---|---|---|
 | OpenStreetMap Nominatim (`nominatim.openstreetmap.org`) | The area where a ride started and ended, rounded to about 100 m, and the app language | After a ride is saved, to give it a name such as "Maadi → Zamalek" | Settings → turn off "Name my rides from the map" |
-| Open-Meteo (`api.open-meteo.com`) | Your position rounded to about 1 km | At the start of a ride, at most every 45 minutes, for the rain alert | Settings → turn off the rain alert |
+| Open-Meteo (`api.open-meteo.com`) | Your position rounded to about 1 km | At the start of a ride, for the rain alert (at most every 45 minutes) and the weather; and while the home screen is open, for the weather shown there (at most every 30 minutes) | Settings → turn off the rain alert and "Weather on the home screen" |
 | OpenStreetMap tile server (`tile.openstreetmap.org`) | Which map squares you are looking at | Only while a ride map is open | Don't open the ride map |
 
 Like any internet request, these also reveal your IP address to that service. The requests carry the
@@ -70,7 +70,7 @@ developer or to anyone else.
 | Permission | What it is used for |
 |---|---|
 | Nearby devices / Wi‑Fi | Finding and joining the dash's Wi‑Fi |
-| Location | Recording your rides, the parked-bike spot, the rain alert, speed-dependent volume. On Android 12 and older it is also what Android requires to see Wi‑Fi networks. Used only while the app or its ride notification is running |
+| Location | Recording your rides, the parked-bike spot, the rain alert, the weather, speed-dependent volume. On Android 12 and older it is also what Android requires to see Wi‑Fi networks. Used only while the app or its ride notification is running |
 | Bluetooth | Noticing that the bike was switched on, handlebar buttons, the keyless-box battery level (read only) |
 | Microphone | Only when Android Auto asks for it, so the Google Assistant can hear you ("Hey Google" or the voice button). The sound goes to Android Auto on the phone and nowhere else; the app does not record or store it |
 | Camera | Scanning the dash's QR code and taking the parked-bike photo |
@@ -98,7 +98,7 @@ If this policy changes, the new version is published at this address with a new 
   موبايلك، ومش بيطلع غير لما إنت تشاركه بنفسك.
 - تلات خدمات عامة بيتبعت لها بيانات، وتقدر تقفلها من الإعدادات:
   - Nominatim (OpenStreetMap): منطقة بداية ونهاية الرحلة بالتقريب، عشان يسمّي الرحلة.
-  - Open-Meteo: مكانك بالتقريب، عشان تنبيه المطر.
+  - Open-Meteo: مكانك بالتقريب (في حدود كيلو)، عشان تنبيه المطر والطقس في الشاشة الرئيسية.
   - خرايط OpenStreetMap: وإنت فاتح خريطة رحلة بس.
 - المايك بيتفتح بس لما Android Auto يطلبه عشان مساعد جوجل يسمعك، والصوت مش بيتسجّل ولا بيتبعت لحد.
 - النسخ الاحتياطي بتاع أندرويد (لو مفعّله) بيحفظ الإعدادات والرحلات والصيانة في حساب جوجل بتاعك إنت،

@@ -163,7 +163,7 @@ with other users, no violence, no purchases → the lowest rating.
 | Does the app collect or share user data? | Yes (location only) |
 | Is data encrypted in transit? | Yes (HTTPS) |
 | Can users ask for data to be deleted? | Nothing is kept by the developer; uninstalling removes everything |
-| Location → Precise location | Collected: yes. Shared: yes (OpenStreetMap Nominatim gets a ride's start and end rounded to about 100 m, for ride names; Open-Meteo gets the position rounded to about 1 km, for the rain alert). Processed ephemerally: yes. Required: no (both can be switched off). Purpose: app functionality |
+| Location → Precise location | Collected: yes. Shared: yes (OpenStreetMap Nominatim gets a ride's start and end rounded to about 100 m, for ride names; Open-Meteo gets the position rounded to about 1 km, for the rain alert and the weather card). Processed ephemerally: yes. Required: no (both can be switched off). Purpose: app functionality |
 | Location → Approximate location | Not collected separately (nothing coarser than the two requests above is sent) |
 | Audio (microphone) | Not collected (passed to Android Auto on the phone; never stored or sent by the app) |
 | Photos | Not collected (the parked-bike photo stays on the phone) |

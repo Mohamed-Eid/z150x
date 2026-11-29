@@ -70,6 +70,8 @@ object RideExtras {
             try { Maintenance.checkDue(app) } catch (_: Exception) {}
             Parking.clear(app)
             if (rain(app)) RainCheck.runSoon(app)
+            // A reading from the start of the ride is what the ride's shared picture shows later.
+            Weather.refresh(app)
         } else if (parking(app)) {
             Parking.saveNow(app)
         }
