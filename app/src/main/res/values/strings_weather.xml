@@ -3,7 +3,12 @@
 <resources>
     <string name="wx_title">Weather</string>
     <string name="wx_temp">%1$d°</string>
-    <string name="wx_detail">Feels %1$d° · Wind %2$d km/h · Rain %3$d%%</string>
+    <string name="wx_now">Weather now</string>
+    <string name="wx_feels">Feels %1$d°</string>
+    <string name="wx_tile_wind">Wind</string>
+    <string name="wx_tile_gusts">Gusts</string>
+    <string name="wx_tile_rain">Rain</string>
+    <string name="wx_percent">%1$d%%</string>
     <string name="wx_updating">Getting the weather…</string>
     <string name="wx_no_location">The phone has no recent position yet. Tap to try again.</string>
     <string name="wx_failed">Could not get the weather. Tap to try again.</string>

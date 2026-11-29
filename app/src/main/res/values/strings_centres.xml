@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Service centres (ServiceCentresActivity). -->
+<resources>
+    <string name="sc_title">Service centres</string>
+    <string name="sc_search">Search by name or area</string>
+    <string name="sc_empty">No centre matches your search.</string>
+    <string name="sc_place">%1$s, %2$s</string>
+    <string name="sc_place_distance">%1$s, %2$s · %3$s km</string>
+    <string name="sc_open">Open</string>
+    <string name="sc_closed">Closed</string>
+    <string name="sc_open_closes">%1$s · closes %2$s</string>
+    <string name="sc_closed_opens">%1$s · opens %2$s</string>
+    <string name="sc_closed_opens_day">%1$s · opens %2$s %3$s</string>
+    <string name="sc_map">Map</string>
+    <string name="sc_call">Call</string>
+    <string name="sc_whatsapp" translatable="false">WhatsApp</string>
+    <string name="sc_kind_workshop">Workshop</string>
+    <string name="sc_kind_shop">Shop</string>
+    <string name="sc_authorised">Authorised</string>
+    <string name="sc_due">%1$s: %2$s</string>
+    <string name="sc_no_app">No app on this phone can open that.</string>
+</resources>

@@ -62,6 +62,7 @@ class MaintenanceActivity : AppCompatActivity() {
 
         body.addView(text(getString(R.string.maint_title), 22f, R.color.text_primary, bold = true))
         bike?.let { body.addView(text(it.name, 13f, R.color.brand_orange)) }
+        body.addView(button(getString(R.string.sc_title)) { ServiceCentresActivity.start(this) })
 
         // Odometer.
         card { c ->

@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "updated": "2026-11-29",
+  "centres": [
+    {
+      "id": "abu-youssef-zontes-maadi",
+      "name": "Abu Youssef Zontes",
+      "name_ar": "ابو يوسف زونتس",
+      "kind": "workshop",
+      "area": "Zahraa El Maadi",
+      "area_ar": "زهراء المعادي",
+      "governorate": "Cairo",
+      "governorate_ar": "القاهرة",
+      "address": "18B Zahraa El Maadi",
+      "address_ar": "18 ب زهراء المعادي",
+      "lat": 29.9624184,
+      "lon": 31.3067751,
+      "phone": "+201060760298",
+      "place_id": "ChIJ3w3wEM1HWBQRjF0Dwq6XPF0",
+      "hours": {
+        "sun": "15:00-23:00",
+        "mon": "15:00-23:00",
+        "tue": "15:00-23:00",
+        "wed": "15:00-23:00",
+        "thu": "15:00-23:00",
+        "fri": "17:00-23:00",
+        "sat": null
+      }
+    },
+    {
+      "id": "iride-nasr-city",
+      "name": "iRide Bike Store",
+      "kind": "shop",
+      "area": "Nasr City",
+      "area_ar": "مدينة نصر",
+      "governorate": "Cairo",
+      "governorate_ar": "القاهرة",
+      "address": "Ahmed El-Zomor St, opposite Raneen, 10th District",
+      "address_ar": "شارع أحمد الزمر، أمام رنين، الحي العاشر",
+      "lat": 30.048525,
+      "lon": 31.3763084,
+      "phone": "+201222206466",
+      "place_id": "ChIJrZl67YA9WBQR6GiyXOMD7HE",
+      "hours": {
+        "sun": "12:00-24:00",
+        "mon": "12:00-24:00",
+        "tue": "12:00-24:00",
+        "wed": "12:00-24:00",
+        "thu": "12:00-24:00",
+        "fri": "14:00-24:00",
+        "sat": "12:00-24:00"
+      }
+    },
+    {
+      "id": "iride-new-cairo",
+      "name": "iRide Bike Store",
+      "kind": "shop",
+      "area": "New Cairo",
+      "area_ar": "القاهرة الجديدة",
+      "governorate": "Cairo",
+      "governorate_ar": "القاهرة",
+      "address": "Dr Ahmed Okasha St",
+      "address_ar": "شارع د. أحمد عكاشة",
+      "lat": 30.0623303,
+      "lon": 31.4676033,
+      "phone": "+201222206466",
+      "place_id": "ChIJH9D1Z7UZWBQRfA8zjr2IoXQ",
+      "hours": {
+        "sun": "13:00-24:00",
+        "mon": "13:00-24:00",
+        "tue": "13:00-24:00",
+        "wed": "13:00-24:00",
+        "thu": "13:00-24:00",
+        "fri": "13:00-24:00",
+        "sat": "13:00-24:00"
+      }
+    },
+    {
+      "id": "iride-6-october",
+      "name": "iRide Bike Store",
+      "kind": "shop",
+      "area": "6th of October",
+      "area_ar": "6 أكتوبر",
+      "governorate": "Giza",
+      "governorate_ar": "الجيزة",
+      "address": "Building 283, Al Mehwar Al Markazi",
+      "address_ar": "عمارة 283، المحور المركزي",
+      "lat": 29.9580077,
+      "lon": 30.9231872,
+      "phone": "+201280623912",
+      "place_id": "ChIJ_xTqJFxXWBQRfd8rd9eNhlc",
+      "hours": {
+        "sun": "12:00-24:00",
+        "mon": "12:00-24:00",
+        "tue": "12:00-24:00",
+        "wed": "12:00-24:00",
+        "thu": "12:00-24:00",
+        "fri": "14:00-24:00",
+        "sat": "12:00-24:00"
+      }
+    },
+    {
+      "id": "iride-alexandria",
+      "name": "iRide Bike Store",
+      "kind": "shop",
+      "area": "Sidi Gaber",
+      "area_ar": "سيدي جابر",
+      "governorate": "Alexandria",
+      "governorate_ar": "الإسكندرية",
+      "address": "Street 288, off Kamal El-Deen Salah, opposite the gas company",
+      "address_ar": "شارع 288 متفرع من كمال الدين صلاح، أمام شركة الغاز",
+      "lat": 31.2086785,
+      "lon": 29.9372455,
+      "phone": "+201222206466",
+      "place_id": "ChIJ1zzh7YTE9RQRT3jKYfWxr6o",
+      "hours": {
+        "sun": "12:00-24:00",
+        "mon": "12:00-24:00",
+        "tue": "12:00-24:00",
+        "wed": "12:00-24:00",
+        "thu": "12:00-24:00",
+        "fri": "14:00-24:00",
+        "sat": "12:00-24:00"
+      }
+    },
+    {
+      "id": "cashback-motors-alexandria",
+      "name": "Cashback Motors",
+      "name_ar": "كاش باك موتورز",
+      "kind": "shop",
+      "area": "Sidi Gaber",
+      "area_ar": "سيدي جابر",
+      "governorate": "Alexandria",
+      "governorate_ar": "الإسكندرية",
+      "lat": 31.2253479,
+      "lon": 29.9367236,
+      "phone": "+201110782513",
+      "place_id": "ChIJv1azBQvF9RQRT09N6VrIXao",
+      "hours": {
+        "sun": "14:00-23:00",
+        "mon": "14:00-23:00",
+        "tue": "14:00-23:00",
+        "wed": "14:00-23:00",
+        "thu": "14:00-23:00",
+        "fri": "14:00-23:00",
+        "sat": "14:00-23:00"
+      }
+    }
+  ]
+}

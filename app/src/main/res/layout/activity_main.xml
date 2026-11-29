@@ -68,87 +68,104 @@
                         android:textStyle="bold" />
                 </LinearLayout>
 
+                <!-- The Connect ring with what it is doing beside it, so the cards below start on the
+                     first screen. The ring's own view is wider than the ring (room for its halo). -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:baselineAligned="false"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <View
-                        android:id="@+id/status_dot"
-                        android:layout_width="9dp"
-                        android:layout_height="9dp"
-                        android:layout_marginEnd="8dp"
-                        android:background="@drawable/bg_z_dot"
-                        android:backgroundTint="@color/status_idle" />
+                    <com.z150x.app.ConnectRingView
+                        android:id="@+id/btn_connect"
+                        android:layout_width="164dp"
+                        android:layout_height="164dp"
+                        android:layout_marginStart="-16dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackgroundBorderless">
 
-                    <TextView
-                        android:id="@+id/status_view"
-                        android:textDirection="locale"
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:id="@+id/ring_icon"
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_z_power"
+                                app:tint="@color/brand_orange" />
+
+                            <TextView
+                                android:id="@+id/ring_label"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/barlow_condensed_extrabold_italic"
+                                android:includeFontPadding="false"
+                                android:maxLines="1"
+                                android:text="@string/z_ring_connect"
+                                android:textColor="@color/text_primary"
+                                android:textSize="24sp" />
+                        </LinearLayout>
+                    </com.z150x.app.ConnectRingView>
+
+                    <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:textColor="@color/text_tertiary"
-                        android:textSize="15sp" />
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/bike_view"
-                        android:textDirection="locale"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
-
-                <com.z150x.app.ConnectRingView
-                    android:id="@+id/btn_connect"
-                    android:layout_width="248dp"
-                    android:layout_height="248dp"
-                    android:layout_gravity="center_horizontal"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:foreground="?android:attr/selectableItemBackgroundBorderless">
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:gravity="center"
                         android:orientation="vertical">
 
-                        <ImageView
-                            android:id="@+id/ring_icon"
-                            android:layout_width="34dp"
-                            android:layout_height="34dp"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_z_power"
-                            app:tint="@color/brand_orange" />
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:id="@+id/status_dot"
+                                android:layout_width="9dp"
+                                android:layout_height="9dp"
+                                android:layout_marginTop="6dp"
+                                android:layout_marginEnd="8dp"
+                                android:background="@drawable/bg_z_dot"
+                                android:backgroundTint="@color/status_idle" />
+
+                            <TextView
+                                android:id="@+id/status_view"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:textColor="@color/text_primary"
+                                android:textDirection="locale"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
 
                         <TextView
-                            android:id="@+id/ring_label"
-                            android:layout_width="wrap_content"
+                            android:id="@+id/bike_view"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:fontFamily="@font/barlow_condensed_extrabold_italic"
-                            android:includeFontPadding="false"
-                            android:text="@string/z_ring_connect"
-                            android:textColor="@color/text_primary"
-                            android:textSize="36sp" />
+                            android:layout_marginTop="4dp"
+                            android:textColor="@color/text_tertiary"
+                            android:textDirection="locale"
+                            android:textSize="14sp" />
 
                         <TextView
                             android:id="@+id/ring_sub"
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:maxWidth="150dp"
-                            android:gravity="center"
+                            android:layout_marginTop="4dp"
                             android:text="@string/z_ring_sub_idle"
                             android:textColor="@color/text_secondary"
+                            android:textDirection="locale"
                             android:textSize="13sp" />
                     </LinearLayout>
-                </com.z150x.app.ConnectRingView>
+                </LinearLayout>
 
                 <com.z150x.app.RideStripView
                     android:id="@+id/ride_strip"
@@ -212,7 +229,8 @@
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <!-- Weather now, with one caution when it is bad for a scooter. Tap to refresh. -->
+                <!-- Weather now: sky and temperature, wind, gusts and rain, and one caution when any of
+                     them is bad for a scooter. Tap to refresh. -->
                 <LinearLayout
                     android:id="@+id/card_weather"
                     android:layout_width="match_parent"
@@ -221,84 +239,213 @@
                     android:background="@drawable/bg_z_card_ripple"
                     android:clickable="true"
                     android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingStart="16dp"
-                    android:paddingTop="14dp"
-                    android:paddingEnd="16dp"
-                    android:paddingBottom="14dp">
-
-                    <FrameLayout
-                        android:layout_width="46dp"
-                        android:layout_height="46dp"
-                        android:background="@drawable/bg_z_bubble">
-
-                        <ImageView
-                            android:id="@+id/wx_icon"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_z_sun"
-                            app:tint="@color/brand_orange" />
-                    </FrameLayout>
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="14dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                        <TextView
-                            android:id="@+id/wx_title"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/wx_title"
-                            android:textColor="@color/text_primary"
-                            android:textDirection="locale"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
+                        <FrameLayout
+                            android:layout_width="46dp"
+                            android:layout_height="46dp"
+                            android:background="@drawable/bg_z_bubble">
 
-                        <TextView
-                            android:id="@+id/wx_sub"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/wx_updating"
-                            android:textColor="@color/text_secondary"
-                            android:textDirection="locale"
-                            android:textSize="13sp" />
+                            <ImageView
+                                android:id="@+id/wx_icon"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_z_sun"
+                                app:tint="@color/brand_orange" />
+                        </FrameLayout>
 
-                        <TextView
-                            android:id="@+id/wx_caution"
-                            android:layout_width="match_parent"
+                        <LinearLayout
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:textColor="@color/status_busy"
-                            android:textDirection="locale"
-                            android:textSize="13sp"
-                            android:textStyle="bold"
-                            android:visibility="gone" />
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
 
-                        <TextView
-                            android:layout_width="match_parent"
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/wx_now"
+                                android:textColor="@color/text_secondary"
+                                android:textDirection="locale"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/wx_title"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/wx_updating"
+                                android:textColor="@color/text_primary"
+                                android:textDirection="locale"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="@string/rain_source"
-                            android:textColor="@color/text_secondary"
-                            android:textDirection="locale"
-                            android:textSize="11sp" />
+                            android:layout_marginStart="8dp"
+                            android:gravity="end"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/wx_temp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/barlow_condensed_bold_italic"
+                                android:includeFontPadding="false"
+                                android:textColor="@color/text_primary"
+                                android:textDirection="ltr"
+                                android:textSize="38sp" />
+
+                            <TextView
+                                android:id="@+id/wx_feels"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/text_secondary"
+                                android:textDirection="locale"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/wx_tiles"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_wx_tile"
+                            android:orientation="vertical"
+                            android:paddingStart="12dp"
+                            android:paddingTop="8dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="8dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:maxLines="1"
+                                android:text="@string/wx_tile_wind"
+                                android:textColor="@color/text_secondary"
+                                android:textDirection="locale"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/wx_wind"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:maxLines="1"
+                                android:textColor="@color/text_primary"
+                                android:textDirection="locale"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="8dp"
+                            android:background="@drawable/bg_wx_tile"
+                            android:orientation="vertical"
+                            android:paddingStart="12dp"
+                            android:paddingTop="8dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="8dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:maxLines="1"
+                                android:text="@string/wx_tile_gusts"
+                                android:textColor="@color/text_secondary"
+                                android:textDirection="locale"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/wx_gust"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:maxLines="1"
+                                android:textColor="@color/text_primary"
+                                android:textDirection="locale"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="8dp"
+                            android:background="@drawable/bg_wx_tile"
+                            android:orientation="vertical"
+                            android:paddingStart="12dp"
+                            android:paddingTop="8dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="8dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:maxLines="1"
+                                android:text="@string/wx_tile_rain"
+                                android:textColor="@color/text_secondary"
+                                android:textDirection="locale"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/wx_rain"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:maxLines="1"
+                                android:textColor="@color/text_primary"
+                                android:textDirection="locale"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
                     </LinearLayout>
 
                     <TextView
-                        android:id="@+id/wx_temp"
-                        android:layout_width="wrap_content"
+                        android:id="@+id/wx_caution"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:fontFamily="@font/barlow_condensed_bold_italic"
-                        android:textColor="@color/text_primary"
-                        android:textDirection="ltr"
-                        android:textSize="30sp" />
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_wx_caution"
+                        android:paddingStart="12dp"
+                        android:paddingTop="8dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="8dp"
+                        android:textColor="@color/status_busy"
+                        android:textDirection="locale"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/rain_source"
+                        android:textColor="@color/text_secondary"
+                        android:textDirection="locale"
+                        android:textSize="11sp" />
                 </LinearLayout>
 
                 <LinearLayout

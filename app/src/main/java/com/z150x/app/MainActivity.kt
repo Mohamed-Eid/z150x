@@ -1130,18 +1130,16 @@ class MainActivity : AppCompatActivity() {
         }
         card.visibility = View.VISIBLE
         val title = findViewById<TextView>(R.id.wx_title)
-        val sub = findViewById<TextView>(R.id.wx_sub)
         val caution = findViewById<TextView>(R.id.wx_caution)
         val temp = findViewById<TextView>(R.id.wx_temp)
+        val feels = findViewById<TextView>(R.id.wx_feels)
+        val tiles = findViewById<View>(R.id.wx_tiles)
         val icon = findViewById<android.widget.ImageView>(R.id.wx_icon)
         val reading = Weather.cached(this)
             ?.takeIf { System.currentTimeMillis() - it.at <= Weather.SHOWN_MAX_AGE_MS }
         if (reading == null) {
-            title.setText(R.string.wx_title)
-            temp.text = ""
-            caution.visibility = View.GONE
-            icon.setImageResource(R.drawable.ic_z_sun)
-            sub.setText(
+            // No reading to show: the title line says why.
+            title.setText(
                 when {
                     weatherLoading -> R.string.wx_updating
                     weatherOutcome == Weather.Outcome.NO_LOCATION -> R.string.wx_no_location
@@ -1149,11 +1147,37 @@ class MainActivity : AppCompatActivity() {
                     else -> R.string.wx_updating
                 },
             )
+            temp.text = ""
+            feels.text = ""
+            tiles.visibility = View.GONE
+            caution.visibility = View.GONE
+            icon.setImageResource(R.drawable.ic_z_sun)
             return
         }
         title.text = WeatherText.sky(this, reading.code) ?: getString(R.string.wx_title)
         temp.text = getString(R.string.wx_temp, WeatherText.degrees(reading.tempC))
-        sub.text = WeatherText.detail(this, reading)
+        feels.text = getString(R.string.wx_feels, WeatherText.degrees(reading.feelsC))
+        tiles.visibility = View.VISIBLE
+        findViewById<TextView>(R.id.wx_wind).text =
+            getString(R.string.code_unit_kmh, Math.round(reading.windKmh).toString())
+        findViewById<TextView>(R.id.wx_gust).apply {
+            text = getString(R.string.code_unit_kmh, Math.round(reading.gustKmh).toString())
+            setTextColor(
+                ContextCompat.getColor(
+                    context,
+                    if (reading.gustKmh >= Weather.GUST_KMH) R.color.status_busy else R.color.text_primary,
+                ),
+            )
+        }
+        findViewById<TextView>(R.id.wx_rain).apply {
+            text = getString(R.string.wx_percent, reading.rainChancePct)
+            setTextColor(
+                ContextCompat.getColor(
+                    context,
+                    if (reading.rainChancePct >= Weather.RAIN_CHANCE_PCT) R.color.status_busy else R.color.text_primary,
+                ),
+            )
+        }
         val warning = WeatherText.caution(this, reading)
         caution.text = warning
         caution.visibility = if (warning != null) View.VISIBLE else View.GONE

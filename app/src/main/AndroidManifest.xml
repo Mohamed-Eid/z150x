@@ -124,6 +124,9 @@
             android:name=".TripShareActivity"
             android:exported="false" />
         <activity
+            android:name=".ServiceCentresActivity"
+            android:exported="false" />
+        <activity
             android:name=".MaintenanceActivity"
             android:exported="false" />
         <activity

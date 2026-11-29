@@ -119,13 +119,16 @@ Share a recorded trip as an image instead of a GPX file: route drawing, distance
 
 ### 4. Service centres
 
-A page of well-known and authorised service centres with their locations.
+**Built on 2026-11-29, not yet released** (`ServiceCentresActivity`, `ServiceCentres.kt`), opened from the Maintenance screen.
 
-- **Data:** a JSON file in this repository that the app downloads and caches, so the list updates without a new release.
-- **Per centre:** name, governorate, open in Maps, call, WhatsApp, opening hours, services offered.
-- **Labels:** "Authorised" only for centres on the official dealer list; the rest are "Rider-recommended".
-- **Link to maintenance:** when a task is nearly due, offer the nearest centre.
-- **Blocked on the owner:** the first 10 to 15 centres with their addresses.
+A page of the service centres and shops riders use, nearest first when the phone knows where it is.
+
+- **Data:** `app/src/main/assets/service-centres.json`. It ships in the app, and the app also reads the same file from this repository's `main` branch (at most once a day), so a centre added there reaches riders without a new release. Raise `version` when the list changes.
+- **Per centre:** name, area and governorate, distance, whether it is open and when that changes, address, and buttons for its place on Google Maps, a call, and WhatsApp when a number is listed.
+- **In the list now:** Abu Youssef Zontes (Maadi), iRide Bike Store (Nasr City, New Cairo, 6th of October, Alexandria) and Cashback Motors (Alexandria). Names, positions, phones and hours were read from Google Maps on 2026-11-29.
+- **Labels:** each centre is marked Workshop or Shop. "Authorised" is shown only for an entry with `"authorised": true`, and none has it yet: there is no official dealer list to check against.
+- A service that is due or nearly due is shown at the top of the page.
+- **Still to do:** WhatsApp numbers and the services each centre offers (not on Google Maps), more centres, and filters by governorate once the list is long.
 
 ### 5. Routes library
 

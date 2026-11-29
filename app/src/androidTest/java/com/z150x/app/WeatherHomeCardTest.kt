@@ -148,7 +148,11 @@ class WeatherHomeCardTest {
                 val caution = activity.findViewById<TextView>(R.id.wx_caution)
                 assertEquals(View.VISIBLE, caution.visibility)
                 assertTrue(caution.text.toString(), caution.text.contains("45"))
-                assertTrue(activity.findViewById<TextView>(R.id.wx_sub).text.contains("33"))
+                assertTrue(activity.findViewById<TextView>(R.id.wx_feels).text.contains("33"))
+                assertEquals(View.VISIBLE, activity.findViewById<View>(R.id.wx_tiles).visibility)
+                assertTrue(activity.findViewById<TextView>(R.id.wx_wind).text.contains("18"))
+                assertTrue(activity.findViewById<TextView>(R.id.wx_gust).text.contains("24"))
+                assertTrue(activity.findViewById<TextView>(R.id.wx_rain).text.contains("5"))
                 // Bring the card into view for the screenshot.
                 var top = 0
                 var v: View = card

@@ -44,6 +44,7 @@ developer has no access to it. Turn it off in Android settings → Google → Ba
 | OpenStreetMap Nominatim (`nominatim.openstreetmap.org`) | The area where a ride started and ended, rounded to about 100 m, and the app language | After a ride is saved, to give it a name such as "Maadi → Zamalek" | Settings → turn off "Name my rides from the map" |
 | Open-Meteo (`api.open-meteo.com`) | Your position rounded to about 1 km | At the start of a ride, for the rain alert (at most every 45 minutes) and the weather; and while the home screen is open, for the weather shown there (at most every 30 minutes) | Settings → turn off the rain alert and "Weather on the home screen" |
 | OpenStreetMap tile server (`tile.openstreetmap.org`) | Which map squares you are looking at | Only while a ride map is open | Don't open the ride map |
+| GitHub (`raw.githubusercontent.com`) | Nothing about you: the app only downloads the current list of service centres | When you open Service centres, at most once a day | Don't open Service centres |
 
 Like any internet request, these also reveal your IP address to that service. The requests carry the
 app's name and version, nothing that identifies you. These services have their own privacy policies:
@@ -96,10 +97,11 @@ If this policy changes, the new version is published at this address with a new 
 - التطبيق مفيهوش حساب ولا إعلانات ولا تتبّع، والمطوّر مش بيستقبل أي بيانات منه.
 - اللي التطبيق بيسجّله (كود الشاشة، الرحلات، الصيانة، مكان الركنة، الإعدادات، سجل الدعم) بيفضل على
   موبايلك، ومش بيطلع غير لما إنت تشاركه بنفسك.
-- تلات خدمات عامة بيتبعت لها بيانات، وتقدر تقفلها من الإعدادات:
+- أربع خدمات عامة التطبيق بيتصل بيها، وتقدر تقفلها من الإعدادات أو ما تفتحش الصفحة بتاعتها:
   - Nominatim (OpenStreetMap): منطقة بداية ونهاية الرحلة بالتقريب، عشان يسمّي الرحلة.
   - Open-Meteo: مكانك بالتقريب (في حدود كيلو)، عشان تنبيه المطر والطقس في الشاشة الرئيسية.
   - خرايط OpenStreetMap: وإنت فاتح خريطة رحلة بس.
+  - GitHub: لما تفتح صفحة مراكز الصيانة، التطبيق بينزّل القايمة منه ومش بيبعت أي حاجة عنك.
 - المايك بيتفتح بس لما Android Auto يطلبه عشان مساعد جوجل يسمعك، والصوت مش بيتسجّل ولا بيتبعت لحد.
 - النسخ الاحتياطي بتاع أندرويد (لو مفعّله) بيحفظ الإعدادات والرحلات والصيانة في حساب جوجل بتاعك إنت،
   ومش بيتضمّن باسورد Wi‑Fi الموتوسيكل ولا كود الـPKE ولا سجل الدعم.

@@ -160,14 +160,15 @@ class TripShareActivityTest {
         return out
     }
 
-    /** The first photo the system photo picker offers, or null while the picker is not up yet. */
+    /**
+     * The first photo the system photo picker offers, or null while its grid has not loaded.
+     * Grid items are described as "Photo taken on …"; the picker's "Photos" tab is not one of them.
+     */
     private fun pickerPhoto(): android.view.accessibility.AccessibilityNodeInfo? {
         val root = instrumentation.uiAutomation.rootInActiveWindow ?: return null
         if (root.packageName == app.packageName) return null
-        val nodes = allNodes(root)
-        val described = nodes.firstOrNull { n ->
-            val d = n.contentDescription?.toString().orEmpty()
-            d.contains("taken", ignoreCase = true) || d.startsWith("Photo", ignoreCase = true)
+        val described = allNodes(root).firstOrNull { n ->
+            n.contentDescription?.toString().orEmpty().contains("taken", ignoreCase = true)
         } ?: return null
         var n: android.view.accessibility.AccessibilityNodeInfo? = described
         while (n != null && !n.isClickable) n = n.parent
@@ -212,11 +213,19 @@ class TripShareActivityTest {
                     throw e
                 }
                 screenshot("ui-picker")
-                assertTrue(pickerPhoto()!!.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK))
-
-                waitFor("the photo behind the route", 12_000) {
-                    val c = previewCorner(scenario)
-                    c != 0 && c != ground
+                // The grid can still be settling when it first appears: tap again until the picker
+                // has closed and handed the photo back.
+                try {
+                    waitFor("the photo behind the route", 20_000) {
+                        pickerPhoto()?.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK)
+                        SystemClock.sleep(700)
+                        val c = previewCorner(scenario)
+                        c != 0 && c != ground
+                    }
+                } catch (e: AssertionError) {
+                    dumpWindow("picker-window")
+                    screenshot("ui-picker-stuck")
+                    throw e
                 }
                 var label = ""
                 scenario.onActivity { label = it.findViewById<android.widget.TextView>(R.id.share_photo_btn).text.toString() }

@@ -278,10 +278,6 @@ object WeatherText {
         Weather.Sky.UNKNOWN -> null
     }?.let { ctx.getString(it) }
 
-    fun detail(ctx: Context, r: Weather.Reading): String = ctx.getString(
-        R.string.wx_detail, degrees(r.feelsC), Math.round(r.windKmh).toInt(), r.rainChancePct,
-    )
-
     fun caution(ctx: Context, r: Weather.Reading): String? = when (Weather.caution(r)) {
         Weather.Caution.RAIN -> ctx.getString(R.string.wx_caution_rain, r.rainChancePct)
         Weather.Caution.GUSTS -> {

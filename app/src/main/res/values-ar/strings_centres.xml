@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Service centres (ServiceCentresActivity). -->
+<resources>
+    <string name="sc_title">مراكز الصيانة</string>
+    <string name="sc_search">دوّر بالاسم أو المنطقة</string>
+    <string name="sc_empty">مفيش مركز بالاسم ده.</string>
+    <string name="sc_place">%1$s، %2$s</string>
+    <string name="sc_place_distance">%1$s، %2$s · %3$s كم</string>
+    <string name="sc_open">مفتوح</string>
+    <string name="sc_closed">مقفول</string>
+    <string name="sc_open_closes">%1$s · بيقفل %2$s</string>
+    <string name="sc_closed_opens">%1$s · بيفتح %2$s</string>
+    <string name="sc_closed_opens_day">%1$s · بيفتح %2$s %3$s</string>
+    <string name="sc_map">الخريطة</string>
+    <string name="sc_call">اتصال</string>
+    <string name="sc_kind_workshop">ورشة</string>
+    <string name="sc_kind_shop">معرض</string>
+    <string name="sc_authorised">معتمد</string>
+    <string name="sc_due">%1$s: %2$s</string>
+    <string name="sc_no_app">مفيش تطبيق على الموبايل يفتح ده.</string>
+</resources>
