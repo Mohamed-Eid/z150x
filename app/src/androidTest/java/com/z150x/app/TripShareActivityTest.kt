@@ -128,6 +128,113 @@ class TripShareActivityTest {
         }
     }
 
+    /** A picture in the gallery for the photo picker to offer: bright sky over darker ground. */
+    private fun addGalleryPhoto(): android.net.Uri {
+        val bitmap = Bitmap.createBitmap(1600, 1200, Bitmap.Config.ARGB_8888)
+        val paint = android.graphics.Paint()
+        paint.shader = android.graphics.LinearGradient(
+            0f, 0f, 0f, 1200f,
+            intArrayOf(0xFFBFE3FF.toInt(), 0xFFFFE9B0.toInt(), 0xFF6B5A3C.toInt()),
+            floatArrayOf(0f, 0.55f, 1f),
+            android.graphics.Shader.TileMode.CLAMP,
+        )
+        android.graphics.Canvas(bitmap).drawRect(0f, 0f, 1600f, 1200f, paint)
+        val values = android.content.ContentValues().apply {
+            put(MediaStore.Images.Media.DISPLAY_NAME, "z150x-picker-test-${System.currentTimeMillis()}.jpg")
+            put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
+            put(MediaStore.Images.Media.RELATIVE_PATH, android.os.Environment.DIRECTORY_PICTURES + "/Z150X-test")
+        }
+        val uri = app.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)!!
+        app.contentResolver.openOutputStream(uri)!!.use { bitmap.compress(Bitmap.CompressFormat.JPEG, 90, it) }
+        return uri
+    }
+
+    private fun allNodes(root: android.view.accessibility.AccessibilityNodeInfo?): List<android.view.accessibility.AccessibilityNodeInfo> {
+        val out = ArrayList<android.view.accessibility.AccessibilityNodeInfo>()
+        fun walk(n: android.view.accessibility.AccessibilityNodeInfo?) {
+            if (n == null) return
+            out += n
+            for (i in 0 until n.childCount) walk(n.getChild(i))
+        }
+        walk(root)
+        return out
+    }
+
+    /** The first photo the system photo picker offers, or null while the picker is not up yet. */
+    private fun pickerPhoto(): android.view.accessibility.AccessibilityNodeInfo? {
+        val root = instrumentation.uiAutomation.rootInActiveWindow ?: return null
+        if (root.packageName == app.packageName) return null
+        val nodes = allNodes(root)
+        val described = nodes.firstOrNull { n ->
+            val d = n.contentDescription?.toString().orEmpty()
+            d.contains("taken", ignoreCase = true) || d.startsWith("Photo", ignoreCase = true)
+        } ?: return null
+        var n: android.view.accessibility.AccessibilityNodeInfo? = described
+        while (n != null && !n.isClickable) n = n.parent
+        return n ?: described
+    }
+
+    private fun dumpWindow(name: String) {
+        val root = instrumentation.uiAutomation.rootInActiveWindow
+        val text = allNodes(root).joinToString("\n") { n ->
+            "${n.packageName} ${n.className} click=${n.isClickable} text=${n.text} desc=${n.contentDescription}"
+        }
+        val dir = File(app.getExternalFilesDir(null) ?: app.cacheDir, "share-test").apply { mkdirs() }
+        File(dir, "$name.txt").writeText(text)
+    }
+
+    /** The colour of the preview picture's top-left corner: the dark ground, or a photo. */
+    private fun previewCorner(scenario: ActivityScenario<TripShareActivity>): Int {
+        var c = 0
+        scenario.onActivity {
+            val d = it.findViewById<ImageView>(R.id.share_preview).drawable as? android.graphics.drawable.BitmapDrawable
+            c = d?.bitmap?.getPixel(4, 4) ?: 0
+        }
+        return c
+    }
+
+    @Test
+    fun picksAPhotoFromTheGalleryAndDrawsOverIt() {
+        val photo = addGalleryPhoto()
+        val startedAt = System.currentTimeMillis() / 1000 - 1
+        try {
+            launch().use { scenario ->
+                waitFor("the first preview") { previewHeight(scenario) == TripShare.Format.CARD.height }
+                val ground = TripShareCard.palette(app).ground
+                assertEquals(ground, previewCorner(scenario))
+
+                scenario.onActivity { it.findViewById<View>(R.id.share_photo_btn).performClick() }
+                try {
+                    waitFor("a photo in the system photo picker", 12_000) { pickerPhoto() != null }
+                } catch (e: AssertionError) {
+                    dumpWindow("picker-window")
+                    screenshot("ui-picker-not-found")
+                    throw e
+                }
+                screenshot("ui-picker")
+                assertTrue(pickerPhoto()!!.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK))
+
+                waitFor("the photo behind the route", 12_000) {
+                    val c = previewCorner(scenario)
+                    c != 0 && c != ground
+                }
+                var label = ""
+                scenario.onActivity { label = it.findViewById<android.widget.TextView>(R.id.share_photo_btn).text.toString() }
+                assertEquals(app.getString(R.string.share_photo_remove).lowercase(), label.lowercase())
+                screenshot("ui-photo-picked")
+
+                // With a photo the picture is saved as a JPEG.
+                scenario.onActivity { it.findViewById<View>(R.id.share_save).performClick() }
+                waitFor("the picture in the gallery") { galleryPictures(startedAt).isNotEmpty() }
+                val saved = ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, galleryPictures(startedAt)[0])
+                assertEquals("image/jpeg", app.contentResolver.getType(saved))
+                app.contentResolver.delete(saved, null, null)
+            }
+        } finally {
+            app.contentResolver.delete(photo, null, null)
+        }
+    }
+
     @Test
     fun opensInArabic() {
         instrumentation.runOnMainSync {
