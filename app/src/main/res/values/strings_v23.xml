@@ -97,7 +97,7 @@ Today: %2$d min door to door · usual: %3$d min.</string>
     <string name="key_ess">Emergency-brake flash (ESS)</string>
     <string name="key_ess_hint">When you brake hard, the brake light flashes rapidly — like hazard lights — so the cars behind you notice sooner.</string>
     <string name="key_dblseat">Double-click opens the seat</string>
-    <string name="key_dblseat_hint">When on, pressing the button on your key fob — the smart-key remote you carry — twice in a row opens the seat.</string>
+    <string name="key_dblseat_hint">When on, double-clicking the bike\'s own seat control — the switch your owner\'s manual shows for the seat — opens it. Your key fob has no buttons; this setting only affects switches on the bike itself.</string>
     <string name="key_brake">Parking-brake alarm</string>
     <string name="key_brake_hint">The parking brake is the brake lever you lock so the bike can\'t roll while it\'s parked. If you try to ride off with it still locked, the bike warns you.</string>
     <string name="key_alarm_caution">These «alarms» are riding-safety warnings, not anti-theft sirens. They are safety features — keep them on unless you have a good reason. Factory default has the emergency-brake flash off; leaving it on is recommended.</string>

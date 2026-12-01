@@ -129,7 +129,7 @@ write:  AT+SET_PARAM=5,<mode>,<min>,<ess>,<seat>,<brake>\r\n   → SET_PARAM_OK 
 | mode | 0 / 1 / 2 | key detection: 0 powers off the moment the fob leaves range; 1 locks only and powers off after the idle timeout; 2 checks the fob once at start, powers off after the idle timeout |
 | min | 1–30 | idle auto power-off (minutes; official default 15) |
 | ess | 0 / 1 | ESS emergency-brake alarm (brake light flashes on hard braking) |
-| seat | 0 / 1 | double-click on the fob opens the seat |
+| seat | 0 / 1 | double-click on the bike's own seat control (handlebar/dash switch) opens the seat — the PKE fob is passive, with no buttons |
 | brake | 0 / 1 | hand-brake (parking brake) alarm |
 
 These replies are `\r\n`-ended lines, not `*…#` frames, so the link's splitter accepts both
