@@ -25,7 +25,7 @@ Made for Z150X riders in Egypt 🇪🇬: Arabic (Egyptian) and English, switchab
 - **Find bike** — parking spot (optionally with a photo) and walking directions.
 - **Service** — maintenance reminders (oil, filters, belt…), fuel log in EGP.
 - **Rides** — automatic ride log while Android Auto is on the dash.
-- **Dash clock sync**, speed-dependent volume, keyless (PKE) battery read-out (read only).
+- **Dash clock sync**, speed-dependent volume, and the keyless (PKE) box: battery read-out plus lock, unlock, seat and fuel-tank commands (paired with the PKE code, MCU ID and optional Bluetooth password from the official Zontes Smart app).
 
 Left out because a Z150X rider in Egypt doesn't need them: the app's own map /
 GPX navigation, mirror mode, trip videos, trophies / year in review, Spain-only fuel prices, traffic
@@ -101,7 +101,7 @@ Review done on 2026-11-01. Fixed:
 |---|---|---|
 | The Android Auto receiver (port 5288) listened on every network interface, announced itself over mDNS (`_aawireless._tcp`) and accepted any address | High — someone on the same Wi‑Fi could take the session, push a picture to the dash and open the phone's microphone through it | Listens on `127.0.0.1` only, no mDNS, non-local connections refused (`aa/AaReceiver.kt`) |
 | Home (`MainActivity`) was exported | High — any app could open it with the reconnect flag and stop Android Auto (and navigation) mid-ride | `android:exported="false"`; the app reaches it through its own splash, widgets and notifications |
-| The keyless (PKE) code was included in Android backups | Medium — it's the password to the scooter's keyless box over Bluetooth | `pke_box.xml` excluded from cloud backup and device transfer |
+| The keyless (PKE) code, MCU ID and Bluetooth password were included in Android backups | High — together they are the credentials the scooter's keyless box accepts for lock/unlock/seat/tank commands | `pke_box.xml` excluded from cloud backup and device transfer |
 | The exported Bluetooth trigger acted on any "device connected" broadcast | Low — a fake broadcast could start a connection | Only devices paired with the phone count |
 | Release builds silently fell back to the debug key | Low | Unsigned unless `-PallowDebugSigning=true` |
 | File sharing covered the whole private `files/` folder | Low | Only the folders the app shares on purpose |

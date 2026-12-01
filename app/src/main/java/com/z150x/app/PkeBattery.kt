@@ -31,9 +31,10 @@ import java.util.concurrent.TimeUnit
  *  - `*BT,<pke>,10,008#`   → `*AT,…,…,008,<challenge>,<volts×10>…#`
  *  - `*BT,<pke>,10,001,7#` → `*AT,…,…,001,7,<1 locked | 2 unlocked>#`
  *
- * READ ONLY by design (20 Oct 2026: "values from that box, read only"). [frame] builds only
- * those two queries; there is no code path that sends lock / unlock / seat / fuel cap / keys /
- * password / firmware commands, and the challenge is never answered.
+ * This file stays the read-only half: [frame] builds only the two queries above and leaves the
+ * challenge unanswered. The key actions — lock / unlock / fuel tank / seat — live in [PkeCommand],
+ * which answers that challenge with the official app's AES token (1 Dec 2026) and sends the
+ * action frames over this same link ([connect] → [Link] → [write]).
  */
 @SuppressLint("MissingPermission")
 object PkeBattery {
@@ -42,7 +43,7 @@ object PkeBattery {
     private val UART_TX: UUID = UUID.fromString("6E400003-B5A3-F393-E0A9-E50E24DCCA9E") // box → phone
     private val CCC: UUID = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
 
-    private const val PREFS = "pke_box"
+    internal const val PREFS = "pke_box"
     private const val KEY_CODE = "code"
     private const val KEY_MAC = "mac"
     private const val KEY_VOLTS = "volts"
@@ -124,7 +125,8 @@ object PkeBattery {
         return Reading(v, l, at)
     }
 
-    private fun save(ctx: Context, r: Reading) {
+    /** Remembers a fresh reading (also written by [PkeCommand.send] after a lock / unlock). */
+    internal fun save(ctx: Context, r: Reading) {
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().apply {
             putLong(KEY_AT, r.atMs)
             if (r.volts != null) putFloat(KEY_VOLTS, r.volts) else remove(KEY_VOLTS)
@@ -144,14 +146,8 @@ object PkeBattery {
         val adapter = ctx.getSystemService(BluetoothManager::class.java)?.adapter
         if (adapter == null || !adapter.isEnabled) return Result(null, Failure.BLUETOOTH_OFF)
         log("reading the keyless box (read only: 008 + 001,7) for PKE …${pke.takeLast(4)}")
-        val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val known = prefs.getString(KEY_MAC, null)?.let { runCatching { adapter.getRemoteDevice(it) }.getOrNull() }
-        var link = known?.let { log("trying the box at ${it.address} directly"); open(ctx, it, pke, 8_000) }
-        if (link == null) {
-            val dev = scan(ctx, pke) ?: return Result(null, Failure.NOT_FOUND)
-            prefs.edit().putString(KEY_MAC, dev.address).apply()
-            link = open(ctx, dev, pke, 12_000) ?: return Result(null, Failure.NO_LINK)
-        }
+        val c = connect(ctx, adapter, pke)
+        val link = c.link ?: return Result(null, c.failure)
         try {
             val volts = ask(link, pke, Query.HANDSHAKE, 6_000)?.let { voltsFrom(it) }
             val locked = ask(link, pke, Query.STATUS, 4_000)?.let { lockedFrom(it) }
@@ -165,17 +161,44 @@ object PkeBattery {
         }
     }
 
-    private class Link(val gatt: BluetoothGatt, val rx: BluetoothGattCharacteristic, val replies: LinkedBlockingQueue<String>)
+    /** The box the commands go to — the link is shared with [PkeCommand]. */
+    internal class Link(val gatt: BluetoothGatt, val rx: BluetoothGattCharacteristic, val replies: LinkedBlockingQueue<String>)
 
-    /** Sends one allowed query and waits for the reply to it (other frames are logged and skipped). */
-    private fun ask(link: Link, pke: String, q: Query, timeoutMs: Long): String? {
-        link.replies.clear()
-        val bytes = frame(pke, q)
+    /** Result of [connect]: a live [Link], or which stage failed. */
+    internal class Connect(val link: Link?, val failure: Failure?)
+
+    /**
+     * Connect to the box: the MAC remembered from last time first, then a 12 s scan.
+     * Used by [read] and by [PkeCommand.send].
+     */
+    internal fun connect(ctx: Context, adapter: android.bluetooth.BluetoothAdapter, pke: String): Connect {
+        val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val known = prefs.getString(KEY_MAC, null)?.let { runCatching { adapter.getRemoteDevice(it) }.getOrNull() }
+        known?.let { log("trying the box at ${it.address} directly") }
+        var link = known?.let { open(ctx, it, pke, 8_000) }
+        if (link == null) {
+            val dev = scan(ctx, pke) ?: return Connect(null, Failure.NOT_FOUND)
+            prefs.edit().putString(KEY_MAC, dev.address).apply()
+            link = open(ctx, dev, pke, 12_000) ?: return Connect(null, Failure.NO_LINK)
+        }
+        return Connect(link, null)
+    }
+
+    /** One write to the box's UART characteristic (the API-33 split kept out of the callers' way). */
+    internal fun write(link: Link, bytes: ByteArray): Boolean {
         val ok = if (Build.VERSION.SDK_INT >= 33) {
             link.gatt.writeCharacteristic(link.rx, bytes, writeType(link.rx)) == android.bluetooth.BluetoothStatusCodes.SUCCESS
         } else {
             @Suppress("DEPRECATION") run { link.rx.writeType = writeType(link.rx); link.rx.value = bytes; link.gatt.writeCharacteristic(link.rx) }
         }
+        return ok
+    }
+
+    /** Sends one allowed query and waits for the reply to it (other frames are logged and skipped). */
+    private fun ask(link: Link, pke: String, q: Query, timeoutMs: Long): String? {
+        link.replies.clear()
+        val bytes = frame(pke, q)
+        val ok = write(link, bytes)
         log("→ ${masked(String(bytes, Charsets.US_ASCII), pke)}${if (ok) "" else " (write refused)"}")
         val want = q.cmd.substringBefore(",")
         val until = System.currentTimeMillis() + timeoutMs
@@ -191,7 +214,7 @@ object PkeBattery {
         if (c.properties and BluetoothGattCharacteristic.PROPERTY_WRITE != 0) BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
         else BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE
 
-    private fun scan(ctx: Context, pke: String): BluetoothDevice? {
+    internal fun scan(ctx: Context, pke: String): BluetoothDevice? {
         val scanner = ctx.getSystemService(BluetoothManager::class.java)?.adapter?.bluetoothLeScanner ?: return null
         var found: BluetoothDevice? = null
         var seen = 0
@@ -218,7 +241,7 @@ object PkeBattery {
         return found
     }
 
-    private fun open(ctx: Context, dev: BluetoothDevice, pke: String, timeoutMs: Long): Link? {
+    internal fun open(ctx: Context, dev: BluetoothDevice, pke: String, timeoutMs: Long): Link? {
         val ready = CountDownLatch(1)
         val replies = LinkedBlockingQueue<String>()
         val text = StringBuilder()

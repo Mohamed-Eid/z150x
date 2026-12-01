@@ -136,6 +136,9 @@
             android:name=".GarageActivity"
             android:exported="false" />
         <activity
+            android:name=".KeylessActivity"
+            android:exported="false" />
+        <activity
             android:name=".ControlsActivity"
             android:exported="false" />
         <activity

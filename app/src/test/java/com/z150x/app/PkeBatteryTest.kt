@@ -15,7 +15,7 @@ class PkeBatteryTest {
     @Test fun onlyBuildsTheTwoReadQueries() {
         assertEquals("*BT,0502,10,008#", String(PkeBattery.frame("0502", PkeBattery.Query.HANDSHAKE)))
         assertEquals("*BT,0502,10,001,7#", String(PkeBattery.frame("0502", PkeBattery.Query.STATUS)))
-        // The query set is exactly these two; no lock/unlock/etc. exists.
+        // This file stays the read-only half; the lock/unlock/seat/tank frames are PkeCommand's.
         assertEquals(setOf("008", "001,7"), PkeBattery.Query.values().map { it.cmd }.toSet())
     }
 

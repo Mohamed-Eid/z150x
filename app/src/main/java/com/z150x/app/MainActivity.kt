@@ -755,6 +755,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.card_ride).setOnClickListener { TripsListActivity.start(this) }
         findViewById<View>(R.id.card_duas).setOnClickListener { DuasActivity.start(this) }
         findViewById<View>(R.id.card_controls).setOnClickListener { startActivity(Intent(this, ControlsActivity::class.java)) }
+        findViewById<View>(R.id.card_keyless).setOnClickListener { startActivity(Intent(this, KeylessActivity::class.java)) }
         findViewById<View>(R.id.nav_bike).setOnClickListener { GarageActivity.start(this) }
         findViewById<View>(R.id.nav_settings).setOnClickListener { SettingsActivity.start(this) }
         findViewById<View>(R.id.hus_open).setOnClickListener { HeadUnitServer.openSettings(this) }
