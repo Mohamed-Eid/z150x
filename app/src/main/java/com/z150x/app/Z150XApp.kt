@@ -17,6 +17,7 @@ class Z150XApp : Application() {
         }
         CrashGuard.install(this)
         SearchKeyGuard.install(this)
+        BackButton.install(this)
         CrashGuard.hydrateLogBus(this)
         try {
             AppSettings.applyToHolder(this)

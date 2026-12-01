@@ -19,6 +19,8 @@
         android:paddingTop="10dp"
         android:paddingBottom="6dp">
 
+        <include layout="@layout/z_back_button" />
+
         <ImageView
             android:layout_width="26dp"
             android:layout_height="26dp"

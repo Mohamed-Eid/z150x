@@ -1,0 +1,9 @@
+<!-- One choice in a radio group of cards: selected takes the brand outline and its soft tint. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#22FFFFFF">
+    <item>
+        <selector>
+            <item android:state_selected="true"><shape><solid android:color="@color/red_soft" /><stroke android:width="2dp" android:color="@color/brand_orange" /><corners android:radius="18dp" /></shape></item>
+            <item><shape><solid android:color="@color/surface_high" /><stroke android:width="2dp" android:color="@color/outline" /><corners android:radius="18dp" /></shape></item>
+        </selector>
+    </item>
+</ripple>

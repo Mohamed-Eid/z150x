@@ -139,6 +139,12 @@
             android:name=".KeylessActivity"
             android:exported="false" />
         <activity
+            android:name=".KeylessPairingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".KeylessSettingsActivity"
+            android:exported="false" />
+        <activity
             android:name=".ControlsActivity"
             android:exported="false" />
         <activity

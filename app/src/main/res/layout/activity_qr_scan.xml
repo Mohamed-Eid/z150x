@@ -8,6 +8,8 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
+    <include layout="@layout/z_back_button_floating" />
+
     <!-- Zoom row stacked on top of the hint panel, so it sits above it however tall the hint is. -->
     <LinearLayout
         android:layout_width="match_parent"

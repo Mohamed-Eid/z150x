@@ -58,6 +58,7 @@ class ParkingPhotoActivity : AppCompatActivity() {
             setShadowLayer(6f, 0f, 2f, Color.BLACK)
             setPadding((20 * dp).toInt(), 0, (20 * dp).toInt(), (36 * dp).toInt())
         }, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM or Gravity.START))
+        BackButton.floatOver(this, root)
         setContentView(root)
     }
 

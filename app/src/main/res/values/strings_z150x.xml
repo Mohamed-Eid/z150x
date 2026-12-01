@@ -134,4 +134,5 @@
     <string name="z_set_name_rides_sub">Sends the area where each ride starts and ends to OpenStreetMap\'s Nominatim service to get a place name. When off, rides are named by date.</string>
     <string name="z_trips_save_failed">Couldn\'t save the ride. Check the free space on your phone.</string>
     <string name="z_map_attribution">© OpenStreetMap contributors</string>
+    <string name="z_back">Back</string>
 </resources>

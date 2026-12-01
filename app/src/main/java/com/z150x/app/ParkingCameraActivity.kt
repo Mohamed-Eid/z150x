@@ -40,8 +40,10 @@ class ParkingCameraActivity : AppCompatActivity() {
             textSize = 15f
             setShadowLayer(6f, 0f, 2f, Color.BLACK)
             gravity = Gravity.CENTER
-            setPadding((20 * dp).toInt(), (48 * dp).toInt(), (20 * dp).toInt(), 0)
+            // Side padding clears the back button floating in the top corner.
+            setPadding((72 * dp).toInt(), (48 * dp).toInt(), (72 * dp).toInt(), 0)
         }, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP))
+        BackButton.floatOver(this, root)
         val shutter = TextView(this).apply {
             text = "📸"
             textSize = 34f

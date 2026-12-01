@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The back button for full-bleed screens (camera, photo): it floats over the top start corner,
+     and BackButton keeps it below the status bar. -->
+<ImageView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/screen_back"
+    android:layout_width="44dp"
+    android:layout_height="44dp"
+    android:layout_gravity="top|start"
+    android:layout_marginStart="16dp"
+    android:layout_marginTop="12dp"
+    android:background="@drawable/bg_z_circle_btn"
+    android:clickable="true"
+    android:contentDescription="@string/z_back"
+    android:focusable="true"
+    android:padding="11dp"
+    android:src="@drawable/ic_z_back"
+    android:tag="floating"
+    app:tint="@color/text_primary" />

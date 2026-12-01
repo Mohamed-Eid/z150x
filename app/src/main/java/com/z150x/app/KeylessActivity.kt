@@ -1,141 +1,128 @@
 package com.z150x.app
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
-import android.widget.EditText
+import android.view.View
+import android.widget.ImageView
 import android.widget.TextView
-import android.widget.Toast
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
-import com.google.android.material.button.MaterialButton
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.google.android.material.bottomsheet.BottomSheetDialog
 
 /**
- * The bike's physical key over the Zontes keyless (PKE 3.0) box: pairing once with the bike's own
- * QR (or the PKE code, MCU ID and optional Bluetooth password from the official app), then
- * lock / unlock / fuel tank / seat via [PkeCommand] and the battery read-out via [PkeBattery] —
- * all blocking BLE, so every button runs on its own [Thread] and reports back on the UI thread.
+ * The bike's physical key over the Zontes keyless (PKE 3.0) box: what the bike last reported up
+ * top, the battery and the box settings as rows, and lock / unlock / seat / fuel tank in a dock
+ * under the thumb. Anything that opens something asks first. Pairing lives in
+ * [KeylessPairingActivity] and the five box settings in [KeylessSettingsActivity].
+ *
+ * The commands ([PkeCommand]) and the battery read-out ([PkeBattery]) are blocking BLE, so each
+ * runs on its own [Thread] and reports back on the UI thread.
  */
 class KeylessActivity : AppCompatActivity() {
 
     private var busy = false
-    private var selectedMode = -1
-    private var loaded: PkeParams.Params? = null
 
-    /** The bike's bind QR — the same one the official app scans to add the vehicle. */
-    private val scanLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        val raw = result.data?.getStringExtra(QrScanActivity.RESULT_QR)
-        if (result.resultCode != RESULT_OK || raw == null) return@registerForActivityResult
-        val b = PkeCommand.bindQr(raw)
-        if (b == null) {
-            Toast.makeText(this, R.string.key_wrong_qr, Toast.LENGTH_LONG).show()
-            return@registerForActivityResult
-        }
-        findViewById<EditText>(R.id.et_pke_code)?.setText(b.pke)
-        findViewById<EditText>(R.id.et_mcu)?.setText(b.mcu)
-        PkeBattery.setCode(this, b.pke)
-        PkeCommand.setMcu(this, b.mcu)
-        Toast.makeText(this, R.string.key_saved, Toast.LENGTH_SHORT).show()
-    }
+    /** The last action's outcome, shown under the state until the next action. */
+    private var note: String? = null
+    private var noteIsError = false
+
+    /** Why the last battery read failed, shown in its row until the next read. */
+    private var batteryNote: String? = null
+    private var readingBattery = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
         setContentView(R.layout.activity_keyless)
+        val dock = findViewById<View>(R.id.key_dock)
+        val dockBottom = dock.paddingBottom
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.keyless_root)) { v, insets ->
             val b = insets.getInsets(SafeInsets.BARS)
-            v.setPadding(b.left, b.top, b.right, b.bottom)
+            // The dock's surface runs to the screen's edge; its buttons stay above the bar.
+            v.setPadding(b.left, b.top, b.right, 0)
+            dock.setPadding(dock.paddingLeft, dock.paddingTop, dock.paddingRight, dockBottom + b.bottom)
             insets
         }
 
-        findViewById<EditText>(R.id.et_pke_code)?.setText(PkeBattery.code(this))
-        findViewById<EditText>(R.id.et_mcu)?.setText(PkeCommand.mcu(this))
-        findViewById<EditText>(R.id.et_psw)?.setText(PkeCommand.psw(this))
-
-        findViewById<MaterialButton>(R.id.btn_scan).setOnClickListener {
-            try { scanLauncher.launch(Intent(this, QrScanActivity::class.java)) } catch (e: Exception) {
-                Toast.makeText(this, R.string.key_wrong_qr, Toast.LENGTH_SHORT).show()
-            }
+        findViewById<View>(R.id.btn_pairing).setOnClickListener { openPairing() }
+        findViewById<View>(R.id.row_settings).setOnClickListener {
+            if (!needsPairing()) startActivity(Intent(this, KeylessSettingsActivity::class.java))
         }
-        findViewById<MaterialButton>(R.id.btn_save).setOnClickListener { save() }
+        findViewById<View>(R.id.row_battery).setOnClickListener { if (!needsPairing()) battery() }
 
-        findViewById<MaterialButton>(R.id.btn_lock).setOnClickListener { act(PkeCommand.Action.LOCK) }
-        findViewById<MaterialButton>(R.id.btn_unlock).setOnClickListener { act(PkeCommand.Action.UNLOCK) }
-        findViewById<MaterialButton>(R.id.btn_tank).setOnClickListener { act(PkeCommand.Action.TANK) }
-        findViewById<MaterialButton>(R.id.btn_seat).setOnClickListener { act(PkeCommand.Action.SEAT) }
-        findViewById<MaterialButton>(R.id.btn_battery).setOnClickListener { battery() }
-
-        // Vehicle settings: read what's in the box first, then let the rider change and apply.
-        findViewById<MaterialButton>(R.id.btn_mode0).setOnClickListener { pickMode(0) }
-        findViewById<MaterialButton>(R.id.btn_mode1).setOnClickListener { pickMode(1) }
-        findViewById<MaterialButton>(R.id.btn_mode2).setOnClickListener { pickMode(2) }
-        findViewById<android.widget.SeekBar>(R.id.seek_idle).setOnSeekBarChangeListener(
-            object : android.widget.SeekBar.OnSeekBarChangeListener {
-                override fun onProgressChanged(seek: android.widget.SeekBar?, progress: Int, fromUser: Boolean) {
-                    findViewById<TextView>(R.id.tv_idle_label)?.text = getString(R.string.key_idle_unit, progress + 1)
-                }
-                override fun onStartTrackingTouch(seek: android.widget.SeekBar?) {}
-                override fun onStopTrackingTouch(seek: android.widget.SeekBar?) {}
-            }
-        )
-        findViewById<MaterialButton>(R.id.btn_apply).setOnClickListener { applySettings() }
-        findViewById<MaterialButton>(R.id.btn_defaults).setOnClickListener {
-            // Paints the factory defaults on the card only — nothing is written until Apply.
-            selectedMode = PkeParams.FACTORY_DEFAULTS.mode
-            loaded = loaded ?: PkeParams.FACTORY_DEFAULTS
-            renderSettings(PkeParams.FACTORY_DEFAULTS)
-        }
-        findViewById<MaterialButton>(R.id.btn_settings_reload).setOnClickListener { readSettings() }
-
-        renderBattery(PkeBattery.last(this))
-        renderSettings(loaded)
-        readSettings()
+        // Locking is the safe direction, so it goes straight through; the rest ask first.
+        findViewById<View>(R.id.btn_lock).setOnClickListener { if (!needsPairing()) act(PkeCommand.Action.LOCK) }
+        findViewById<View>(R.id.btn_unlock).setOnClickListener { if (!needsPairing()) confirm(PkeCommand.Action.UNLOCK) }
+        findViewById<View>(R.id.btn_seat).setOnClickListener { if (!needsPairing()) confirm(PkeCommand.Action.SEAT) }
+        findViewById<View>(R.id.btn_tank).setOnClickListener { if (!needsPairing()) confirm(PkeCommand.Action.TANK) }
     }
 
-    /** Persist the pairing; the MCU ID is normalised to the 32 hex chars the token needs. */
-    private fun save() {
-        val pke = PkeBattery.cleanCode(findViewById<EditText>(R.id.et_pke_code).text?.toString())
-        if (pke.length < 8) {
-            Toast.makeText(this, R.string.pke_code_invalid, Toast.LENGTH_SHORT).show()
-            return
+    override fun onResume() {
+        super.onResume()
+        render()
+    }
+
+    private fun paired(): Boolean =
+        PkeBattery.code(this).length >= 8 && PkeCommand.hexToBytes(PkeCommand.mcu(this))?.size == 16
+
+    private fun openPairing() = startActivity(Intent(this, KeylessPairingActivity::class.java))
+
+    /** Nothing here works before pairing, so every control leads there until it is done. */
+    private fun needsPairing(): Boolean {
+        if (paired()) return false
+        openPairing()
+        return true
+    }
+
+    /** One short question before the phone opens anything on the bike. */
+    private fun confirm(action: PkeCommand.Action) {
+        if (busy) return
+        val (title, ok) = when (action) {
+            PkeCommand.Action.UNLOCK -> R.string.key_ask_unlock to R.string.key_do_unlock
+            PkeCommand.Action.SEAT -> R.string.key_ask_seat to R.string.key_do_seat
+            PkeCommand.Action.TANK -> R.string.key_ask_tank to R.string.key_do_tank
+            PkeCommand.Action.LOCK -> return act(action)
         }
-        val mcu = findViewById<EditText>(R.id.et_mcu).text?.toString()?.trim()?.uppercase().orEmpty()
-        if (PkeCommand.hexToBytes(mcu)?.size != 16) {
-            Toast.makeText(this, R.string.key_mcu_invalid, Toast.LENGTH_SHORT).show()
-            return
+        val sheet = BottomSheetDialog(this)
+        val v = layoutInflater.inflate(R.layout.sheet_key_confirm, null)
+        v.findViewById<TextView>(R.id.sheet_title).setText(title)
+        v.findViewById<TextView>(R.id.sheet_ok).apply {
+            setText(ok)
+            setOnClickListener { sheet.dismiss(); act(action) }
         }
-        val psw = findViewById<EditText>(R.id.et_psw).text?.toString()?.trim().orEmpty()
-        PkeBattery.setCode(this, pke)
-        PkeCommand.setMcu(this, mcu)
-        PkeCommand.setPsw(this, psw)
-        Toast.makeText(this, R.string.key_saved, Toast.LENGTH_SHORT).show()
+        v.findViewById<View>(R.id.sheet_cancel).setOnClickListener { sheet.dismiss() }
+        sheet.setContentView(v)
+        // The sheet draws its own rounded surface; the library's container stays out of the way.
+        (v.parent as? View)?.setBackgroundColor(Color.TRANSPARENT)
+        sheet.behavior.skipCollapsed = true
+        sheet.behavior.state = BottomSheetBehavior.STATE_EXPANDED
+        sheet.show()
     }
 
     private fun act(action: PkeCommand.Action) {
         if (busy) return
         busy = true
-        setButtonsEnabled(false)
-        findViewById<TextView>(R.id.tv_key_status)?.setText(R.string.key_working)
+        note = null
+        render()
         Thread({
             val r = PkeCommand.send(this, action)
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 busy = false
-                setButtonsEnabled(true)
-                findViewById<TextView>(R.id.tv_key_status)?.text = when {
-                    r.ok -> getString(
-                        when (action) {
-                            PkeCommand.Action.LOCK -> R.string.pke_locked
-                            PkeCommand.Action.UNLOCK -> R.string.pke_unlocked
-                            PkeCommand.Action.TANK -> R.string.key_done_tank
-                            PkeCommand.Action.SEAT -> R.string.key_done_seat
-                        }
-                    ) + (r.volts?.let { " · %.1f V".format(it) } ?: "")
-                    else -> keyFailureText(r.failure)
+                noteIsError = !r.ok
+                note = when {
+                    !r.ok -> keyFailureText(r.failure)
+                    action == PkeCommand.Action.TANK -> getString(R.string.key_done_tank)
+                    action == PkeCommand.Action.SEAT -> getString(R.string.key_done_seat)
+                    // Lock and unlock show in the state itself: the command saved a fresh reading.
+                    else -> null
                 }
+                render()
             }
         }, "pke-action").start()
     }
@@ -143,150 +130,80 @@ class KeylessActivity : AppCompatActivity() {
     private fun battery() {
         if (busy) return
         busy = true
-        setButtonsEnabled(false)
-        val out = findViewById<TextView>(R.id.tv_battery)
-        out?.setText(R.string.pke_reading)
+        readingBattery = true
+        batteryNote = null
+        render()
         Thread({
             val r = PkeBattery.read(this)
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 busy = false
-                setButtonsEnabled(true)
-                renderBattery(r.reading ?: PkeBattery.last(this))
-                if (r.failure != null) out?.text = batteryFailureText(r.failure)
+                readingBattery = false
+                batteryNote = r.failure?.let { batteryFailureText(it) }
+                render()
             }
         }, "pke-read").start()
     }
 
-    private fun setButtonsEnabled(on: Boolean) {
-        for (id in intArrayOf(
-            R.id.btn_lock, R.id.btn_unlock, R.id.btn_tank, R.id.btn_seat, R.id.btn_battery,
-            R.id.btn_mode0, R.id.btn_mode1, R.id.btn_mode2, R.id.seek_idle,
-            R.id.sw_ess, R.id.sw_dblseat, R.id.sw_brake, R.id.btn_apply, R.id.btn_defaults, R.id.btn_settings_reload,
-        )) {
-            findViewById<android.view.View>(id)?.isEnabled = on
+    /** Paints the whole screen from what is stored and what is going on right now. */
+    private fun render() {
+        val last = PkeBattery.last(this)
+        val isPaired = paired()
+        val state = findViewById<TextView>(R.id.tv_key_state)
+        val status = findViewById<TextView>(R.id.tv_key_status)
+        val icon = findViewById<ImageView>(R.id.iv_key_state)
+
+        when {
+            !isPaired -> { icon.setImageResource(R.drawable.ic_z_key); state.setText(R.string.key_not_paired) }
+            last?.locked == true -> { icon.setImageResource(R.drawable.ic_z_lock); state.setText(R.string.key_state_locked) }
+            last?.locked == false -> { icon.setImageResource(R.drawable.ic_z_unlock); state.setText(R.string.key_state_unlocked) }
+            else -> { icon.setImageResource(R.drawable.ic_z_key); state.setText(R.string.key_state_unknown) }
+        }
+        val failed = note != null && noteIsError && !busy
+        status.setTextColor(ContextCompat.getColor(this, if (failed) R.color.status_error else R.color.text_secondary))
+        status.text = when {
+            !isPaired -> getString(R.string.key_not_paired_sub)
+            busy && !readingBattery -> getString(R.string.key_working)
+            note != null -> note
+            last != null -> getString(R.string.key_last_read, timeOf(last.atMs))
+            else -> getString(R.string.key_state_unknown_sub)
+        }
+
+        renderBattery(last)
+
+        val dock = findViewById<View>(R.id.key_dock)
+        dock.alpha = if (busy) 0.5f else 1f
+        for (id in intArrayOf(R.id.btn_lock, R.id.btn_unlock, R.id.btn_seat, R.id.btn_tank, R.id.row_battery)) {
+            findViewById<View>(id).isEnabled = !busy
         }
     }
 
     private fun renderBattery(r: PkeBattery.Reading?) {
-        val out = findViewById<TextView>(R.id.tv_battery) ?: return
-        if (r == null) { out.text = ""; return }
-        val volts = r.volts
-        val lines = mutableListOf<String>()
-        if (volts != null) {
-            lines += getString(R.string.pke_volts, "%.1f".format(volts))
-            if (volts < 12.0f) lines += getString(R.string.pke_low)
-        } else {
-            lines += getString(R.string.pke_no_volts)
-        }
-        when (r.locked) {
-            true -> lines += getString(R.string.pke_locked)
-            false -> lines += getString(R.string.pke_unlocked)
-            null -> {}
-        }
-        val at = android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date(r.atMs))
-        out.text = getString(R.string.pke_result, lines.joinToString("\n"), at)
-    }
+        val title = findViewById<TextView>(R.id.tv_battery_title)
+        val sub = findViewById<TextView>(R.id.tv_battery)
+        val tag = findViewById<TextView>(R.id.tv_battery_tag)
+        val volts = r?.volts
+        val low = volts != null && volts < 12.0f
 
-    // ── vehicle settings (PkeParams)
+        title.text = if (volts != null) getString(R.string.key_batt_volts, "%.1f".format(volts)) else getString(R.string.pke_title)
+        tag.visibility = if (volts != null) View.VISIBLE else View.GONE
+        tag.setText(if (low) R.string.key_batt_low else R.string.key_batt_ok)
+        tag.setTextColor(ContextCompat.getColor(this, if (low) R.color.status_busy else R.color.status_live))
 
-    private fun pickMode(mode: Int) {
-        selectedMode = mode
-        highlightMode(mode)
-    }
-
-    /** Reads what the box currently holds; the card stays read-only until this succeeds. */
-    private fun readSettings() {
-        if (busy) return
-        busy = true
-        setButtonsEnabled(false)
-        findViewById<TextView>(R.id.tv_settings_status)?.setText(R.string.key_settings_reading)
-        Thread({
-            val r = PkeParams.read(this)
-            runOnUiThread {
-                if (isFinishing || isDestroyed) return@runOnUiThread
-                busy = false
-                setButtonsEnabled(true)
-                val p = r.params
-                if (p == null) {
-                    loaded = null
-                    findViewById<TextView>(R.id.tv_settings_status)?.text = settingsFailureText(r.failure)
-                } else {
-                    selectedMode = p.mode
-                    loaded = p
-                    findViewById<TextView>(R.id.tv_settings_status)?.text = ""
-                }
-                renderSettings(loaded)
-            }
-        }, "pke-settings-read").start()
-    }
-
-    private fun applySettings() {
-        if (busy) return
-        val p = loaded ?: return
-        val mode = selectedMode.takeIf { it in 0..2 } ?: p.mode
-        val next = PkeParams.Params(
-            mode,
-            findViewById<android.widget.SeekBar>(R.id.seek_idle).progress + 1,
-            findViewById<com.google.android.material.materialswitch.MaterialSwitch>(R.id.sw_ess).isChecked,
-            findViewById<com.google.android.material.materialswitch.MaterialSwitch>(R.id.sw_dblseat).isChecked,
-            findViewById<com.google.android.material.materialswitch.MaterialSwitch>(R.id.sw_brake).isChecked,
-        )
-        busy = true
-        setButtonsEnabled(false)
-        findViewById<TextView>(R.id.tv_settings_status)?.setText(R.string.key_settings_applying)
-        Thread({
-            val r = PkeParams.apply(this, next)
-            runOnUiThread {
-                if (isFinishing || isDestroyed) return@runOnUiThread
-                busy = false
-                setButtonsEnabled(true)
-                val out = findViewById<TextView>(R.id.tv_settings_status) ?: return@runOnUiThread
-                if (r.ok) {
-                    loaded = next
-                    out.setText(R.string.key_settings_saved)
-                } else {
-                    out.text = settingsFailureText(r.failure)
-                }
-            }
-        }, "pke-settings-apply").start()
-    }
-
-    /** Paints the card from [p] (or leaves it inert and unselectable when null). */
-    private fun renderSettings(p: PkeParams.Params?) {
-        highlightMode(p?.mode ?: selectedMode)
-        findViewById<android.widget.SeekBar>(R.id.seek_idle)?.progress = ((p?.idleOffMin ?: 15) - 1).coerceIn(0, 29)
-        findViewById<TextView>(R.id.tv_idle_label)?.text = getString(R.string.key_idle_unit, (p?.idleOffMin ?: 15))
-        findViewById<com.google.android.material.materialswitch.MaterialSwitch>(R.id.sw_ess)?.isChecked = p?.essAlarm ?: true
-        findViewById<com.google.android.material.materialswitch.MaterialSwitch>(R.id.sw_dblseat)?.isChecked = p?.dblClickSeat ?: true
-        findViewById<com.google.android.material.materialswitch.MaterialSwitch>(R.id.sw_brake)?.isChecked = p?.brakeAlarm ?: true
-    }
-
-    /** Paint the selected mode in brand color; the rest stay neutral tonal. */
-    private fun highlightMode(selected: Int) {
-        val onColor = androidx.core.content.ContextCompat.getColor(this, R.color.brand_orange)
-        val onText = androidx.core.content.ContextCompat.getColor(this, R.color.on_brand)
-        val offColor = androidx.core.content.ContextCompat.getColor(this, R.color.surface_high)
-        val offText = androidx.core.content.ContextCompat.getColor(this, R.color.text_primary)
-        for ((id, mode) in listOf(R.id.btn_mode0 to 0, R.id.btn_mode1 to 1, R.id.btn_mode2 to 2)) {
-            val btn = findViewById<MaterialButton>(id) ?: continue
-            val on = mode == selected
-            btn.backgroundTintList = android.content.res.ColorStateList.valueOf(if (on) onColor else offColor)
-            btn.setTextColor(if (on) onText else offText)
+        val failed = batteryNote != null && !readingBattery
+        sub.setTextColor(ContextCompat.getColor(this, if (failed) R.color.status_error else R.color.text_secondary))
+        sub.text = when {
+            readingBattery -> getString(R.string.pke_reading)
+            batteryNote != null -> batteryNote
+            low -> getString(R.string.key_batt_low_hint)
+            volts != null -> getString(R.string.key_batt_tap)
+            r != null -> getString(R.string.pke_no_volts)
+            else -> getString(R.string.key_batt_tap_first)
         }
     }
 
-    private fun settingsFailureText(f: PkeParams.Failure?): String = when (f) {
-        PkeParams.Failure.NO_CODE -> getString(R.string.pke_fail_no_code)
-        PkeParams.Failure.NO_PERMISSION -> getString(R.string.pke_need_nearby)
-        PkeParams.Failure.BLUETOOTH_OFF -> getString(R.string.pke_bt_off)
-        PkeParams.Failure.NOT_FOUND -> getString(R.string.key_settings_read_fail)
-        PkeParams.Failure.NO_LINK -> getString(R.string.key_settings_read_fail)
-        PkeParams.Failure.NO_REPLY -> getString(R.string.key_settings_read_fail)
-        PkeParams.Failure.BAD_VALUES -> getString(R.string.key_settings_refused)
-        PkeParams.Failure.REFUSED -> getString(R.string.key_settings_refused)
-        null -> ""
-    }
+    private fun timeOf(atMs: Long): String =
+        android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date(atMs))
 
     /** One readable line per [PkeCommand.Failure]. */
     private fun keyFailureText(f: PkeCommand.Failure?): String = when (f) {

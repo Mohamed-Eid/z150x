@@ -73,6 +73,7 @@ class ScreenFitActivity : AppCompatActivity() {
         val scroll = ScrollView(this).apply { setBackgroundColor(color(R.color.bg)) }
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(12), dp(20), dp(28)) }
         scroll.addView(root)
+        root.addView(BackButton.row(this, root))
         root.addView(TextView(this).apply {
             setText(R.string.fit_title)
             textSize = 24f

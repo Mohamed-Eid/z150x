@@ -59,7 +59,7 @@
     <string name="maint_interval_months">كل … شهر (اختياري)</string>
     <string name="maint_last_km">آخر مرة اتعملت على … كم</string>
     <string name="maint_last_date">آخر مرة اتعملت</string>
-    <string name="maint_interval_hint">المواعيد دي بداية عامة: راجع كتيّب الموتوسيكل بتاعك.</string>
+    <string name="maint_interval_hint">المواعيد دي بداية عامة: راجع كتيّب السكوتر بتاعك.</string>
     <string name="maint_task_invalid">اديها اسم وميعاد واحد على الأقل</string>
     <string name="maint_fuel">البنزين</string>
     <string name="maint_refuel">⛽ فوّلت</string>

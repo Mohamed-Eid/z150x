@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Asked before anything on the bike is opened from the phone: unlock, seat, fuel tank. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_z_sheet"
+    android:orientation="vertical"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="24dp"
+    android:paddingBottom="28dp">
+
+    <TextView
+        android:id="@+id/sheet_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_primary"
+        android:textDirection="locale"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="@string/key_ask_body"
+        android:textColor="@color/text_tertiary"
+        android:textDirection="locale"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/sheet_ok"
+        style="@style/Z.Primary"
+        android:layout_marginTop="18dp" />
+
+    <TextView
+        android:id="@+id/sheet_cancel"
+        style="@style/Z.Outline"
+        android:text="@string/dash_cancel" />
+</LinearLayout>

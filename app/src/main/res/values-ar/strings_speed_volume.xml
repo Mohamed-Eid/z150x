@@ -7,7 +7,7 @@
     <string name="speed_volume_medium">متوسط</string>
     <string name="speed_volume_high">عالي</string>
     <string name="speed_volume_status_off">مقفول</string>
-    <string name="speed_volume_status_waiting">مستني التوصيل بالموتوسيكل…</string>
+    <string name="speed_volume_status_waiting">مستني التوصيل بالسكوتر…</string>
     <string name="speed_volume_status_paused">متوقف مؤقتًا: زراير الهاندل مثبّتة الصوت</string>
     <string name="speed_volume_status_no_gps">شغال: مستني سرعة الـ GPS…</string>
     <string name="speed_volume_status_live">شغال: %1$d كم/س · زيادة +%2$d</string>
