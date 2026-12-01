@@ -9,7 +9,7 @@ Two constraints apply to every item:
 
 ## Already in the app
 
-Listed so they are not proposed again: trip recording with map, comparison and GPX sharing; maintenance schedule with fuel log and odometer; parking photo and widget; saved places; ride duas; the Zontes keyless box — battery read-out and lock / unlock / seat / fuel tank (`PkeBattery` + `PkeCommand`, RE notes in [RE-PKE-KEY.md](RE-PKE-KEY.md), built 2026-12-01).
+Listed so they are not proposed again: trip recording with map, comparison and GPX sharing; maintenance schedule with fuel log and odometer; parking photo and widget; saved places; ride duas; the Zontes keyless box — battery read-out, lock / unlock / seat / fuel tank, and the five vehicle settings (`PkeBattery` + `PkeCommand` + `PkeParams`, RE notes in [RE-PKE-KEY.md](RE-PKE-KEY.md), built 2026-12-01).
 
 ## Planned
 
@@ -182,7 +182,7 @@ A group ride that any rider in the governorate can see and ask to join, so a new
 
 Paint the bike's RGB strip from the app: `AT+SET_RGB=<mode>,<r>,<g>,<b>` over the same keyless
 link — breath / flow / flicker / rainbow / off plus a custom colour. Needs no token, so it is a
-small addition to the Scooter key screen (see [RE-PKE-KEY.md](RE-PKE-KEY.md) §7); first step is
+small addition to the Scooter key screen (see [RE-PKE-KEY.md](RE-PKE-KEY.md) §9); first step is
 checking whether the Z150X model has the strip at all.
 
 ## Not planned

@@ -25,7 +25,7 @@ Made for Z150X riders in Egypt 🇪🇬: Arabic (Egyptian) and English, switchab
 - **Find bike** — parking spot (optionally with a photo) and walking directions.
 - **Service** — maintenance reminders (oil, filters, belt…), fuel log in EGP.
 - **Rides** — automatic ride log while Android Auto is on the dash.
-- **Dash clock sync**, speed-dependent volume, and the keyless (PKE) box: battery read-out plus lock, unlock, seat and fuel-tank commands (paired with the PKE code, MCU ID and optional Bluetooth password from the official Zontes Smart app).
+- **Dash clock sync**, speed-dependent volume, and the keyless (PKE) box: battery read-out, lock, unlock, seat and fuel-tank commands, and the box's own vehicle settings (key-fob behaviour, idle power-off, brake alarms) — paired with the PKE code, MCU ID and optional Bluetooth password from the bike's QR or the official Zontes Smart app.
 
 Left out because a Z150X rider in Egypt doesn't need them: the app's own map /
 GPX navigation, mirror mode, trip videos, trophies / year in review, Spain-only fuel prices, traffic

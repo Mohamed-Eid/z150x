@@ -50,4 +50,33 @@ class PkeBatteryTest {
         assertTrue(m.contains("4404"))
         assertTrue(m.contains("129"))
     }
+
+    @Test fun splitsProtocolFramesAndAtLines() {
+        fun frames(vararg chunks: String): List<String> {
+            val b = StringBuilder()
+            for (c in chunks) b.append(c)
+            return PkeBattery.takeFrames(b)
+        }
+        // Plain protocol frame.
+        assertEquals(listOf("*AT,x,y,001,7,1#"), frames("*AT,x,y,001,7,1#"))
+        // AT line replies (READ_PARAM / SET_PARAM) carry no * or # — only \r\n.
+        assertEquals(listOf("READ_PARAM=5,1,15,1,1,1"), frames("READ_PARAM=5,1,15,1,1,1\r\n"))
+        assertEquals(listOf("AT+SET_PARAM_OK"), frames("AT+SET_PARAM_OK\r\n"))
+        // Both shapes in one stream, in order, even when split across notifications.
+        assertEquals(
+            listOf("SET_PARAM_OK", "*AT,x,y,001,7,1#"),
+            frames("SET_PARAM_OK\r", "\n*AT,x,y,001,", "7,1#"),
+        )
+        // A line before a frame, and garbage before a frame is dropped as before.
+        assertEquals(listOf("SET_PARAM_FAIL", "*AT,a#"), frames("SET_PARAM_FAIL\r\nxx*AT,a#"))
+        // Incomplete frames stay buffered, not emitted.
+        val b = StringBuilder("*AT,x,y,008,CHAL")
+        assertEquals(emptyList<String>(), PkeBattery.takeFrames(b))
+        b.append(",129#")
+        assertEquals(listOf("*AT,x,y,008,CHAL,129#"), PkeBattery.takeFrames(b))
+        // An incomplete frame is never eaten by a later newline.
+        val c = StringBuilder("*AT,x,y,008")
+        c.append(",129#AT+SET_PARAM_OK\r\n")
+        assertEquals(listOf("*AT,x,y,008,129#", "AT+SET_PARAM_OK"), PkeBattery.takeFrames(c))
+    }
 }

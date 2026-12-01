@@ -107,6 +107,29 @@ object PkeBattery {
         return t
     }
 
+    /**
+     * Pulls complete frames out of [text]: `*…#` protocol frames, and `\n`-ended AT lines —
+     * the `AT+READ_PARAM`-style replies that carry no `*` or `#`. Returns them in order.
+     */
+    internal fun takeFrames(text: StringBuilder): List<String> {
+        val out = mutableListOf<String>()
+        while (true) {
+            val start = text.indexOf("*")
+            val nl = text.indexOf("\n")
+            if (nl >= 0 && (start < 0 || nl < start)) {
+                val f = text.substring(0, nl).trim().trimEnd('\r')
+                text.delete(0, nl + 1)
+                if (f.isNotEmpty()) out += f
+            } else if (start >= 0 && text.indexOf("#", start) >= 0) {
+                val end = text.indexOf("#", start)
+                out += text.substring(start, end + 1)
+                text.delete(0, end + 1)
+            } else {
+                return out
+            }
+        }
+    }
+
     // ── storage
 
     fun code(ctx: Context): String = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_CODE, "").orEmpty()
@@ -277,12 +300,7 @@ object PkeBattery {
             private fun got(value: ByteArray) {
                 synchronized(text) {
                     text.append(String(value, Charsets.US_ASCII))
-                    while (true) {
-                        val start = text.indexOf("*")
-                        val end = text.indexOf("#", maxOf(start, 0))
-                        if (start < 0 || end < 0) break
-                        val f = text.substring(start, end + 1)
-                        text.delete(0, end + 1)
+                    for (f in takeFrames(text)) {
                         log("← ${masked(f, pke)}")
                         replies.put(f)
                     }

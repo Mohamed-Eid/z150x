@@ -40,7 +40,7 @@ box → phone:  *AT,<pkeCode>,10,<sub>[,<id>[,<value…>]]#
 | `*BT,pke,10,001,11,<token>,<pwd>#` | set Bluetooth password | (not ported) |
 | `*BT,pke,10,001,{8\|9},…#` | OTA auth / temp-key access | (not ported) |
 | `AT+SET_RGB=<mode>,<r>,<g>,<b>\r\n` | ambient light (no token!) | see §7 |
-| `AT+READ_PARAM` / `AT+SET_PARAM=5,…` | box tunables | (not ported) |
+| `AT+READ_PARAM` / `AT+SET_PARAM=5,…` | box tunables — the five "vehicle settings" | see §8 |
 | `AT+RESET` / `AT+RESTPASS` | MCU reboot / password reset | (not ported, never) |
 
 Commands `1|2|5|6` ride the same sub-command `001` as the status query, so reply routing must
@@ -105,16 +105,40 @@ everything from it — a new user never has to know what a "PKE" or "MCU" is.
 ## 6. What is deliberately not ported
 
 Firmware/OTA transfer (`10,011`/`10,012`), MCU reboot (`AT+RESET`), password set/reset
-(`001,11` / `AT+RESTPASS`), temp-key access (`001,9`), version query (`001,10`), and the box
-parameter screen (`AT+SET_PARAM`). There is no code path in Z150X that changes the bike's
-configuration. The commands we do send are the same four momentary actions the official app's
-own buttons trigger; a wrong token is simply refused (ack `0`) — no lockout, no state change.
+(`001,11` / `AT+RESTPASS`), temp-key access (`001,9`) and version query (`001,10`).
+There is no code path in Z150X that changes the bike's configuration beyond the five settings
+of §8. The commands we do send are the same four momentary actions the official app's own
+buttons trigger; a wrong token is simply refused (ack `0`) — no lockout, no state change.
 
 Ride stats, meanwhile, are **not reachable over this link at all** — the box carries no
 odometer/speed data. Zontes Smart gets them from its cloud via the bike's cellular module (the
 bind QR's `ImsiStr` field is a SIM identity). See the Trips system for GPS-based stats instead.
 
-## 7. For the future: the ambient light
+## 8. The five box settings (ported)
+
+The official app's "Vehicle Settings" screen (`BlueToothSetParamActivity`) reads and writes five
+values kept in the box, group 5 — plain AT lines, no challenge, no token:
+
+```
+read:   AT+READ_PARAM\r\n                      → READ_PARAM=5,<mode>,<min>,<ess>,<seat>,<brake>
+write:  AT+SET_PARAM=5,<mode>,<min>,<ess>,<seat>,<brake>\r\n   → SET_PARAM_OK | SET_PARAM_FAIL
+```
+
+| Field | Range | Meaning |
+|---|---|---|
+| mode | 0 / 1 / 2 | key detection: 0 powers off the moment the fob leaves range; 1 locks only and powers off after the idle timeout; 2 checks the fob once at start, powers off after the idle timeout |
+| min | 1–30 | idle auto power-off (minutes; official default 15) |
+| ess | 0 / 1 | ESS emergency-brake alarm (brake light flashes on hard braking) |
+| seat | 0 / 1 | double-click on the fob opens the seat |
+| brake | 0 / 1 | hand-brake (parking brake) alarm |
+
+These replies are `\r\n`-ended lines, not `*…#` frames, so the link's splitter accepts both
+shapes (`PkeBattery.takeFrames`, unit-tested). `PkeParams` validates every value against the
+ranges above before anything is sent, the card explains each setting in plain words (EN + AR)
+and warns that the two alarms are safety features — Z150X keeps them on unless the rider
+chooses otherwise, and every value stays reversible by setting it back.
+
+## 9. For the future: the ambient light
 
 The official app also paints the bike's RGB strip with `AT+SET_RGB=<mode>,<r>,<g>,<b>\r\n` —
 **no auth token needed** — with modes breath / flow / flicker / rainbow / off (`0`) and a custom
