@@ -383,6 +383,15 @@
                         android:textColor="@color/text_secondary"
                         android:textSize="13sp" />
 
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_apply"
+                        style="@style/Widget.Z150X.Segment"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:minHeight="64dp"
+                        android:text="@string/key_apply" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -390,12 +399,12 @@
                         android:orientation="horizontal">
 
                         <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btn_apply"
+                            android:id="@+id/btn_defaults"
                             style="@style/Widget.Z150X.Segment"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="@string/key_apply" />
+                            android:text="@string/key_defaults" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_settings_reload"
@@ -406,6 +415,14 @@
                             android:layout_weight="1"
                             android:text="@string/key_read_again" />
                     </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/key_defaults_hint"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

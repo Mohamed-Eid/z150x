@@ -136,7 +136,10 @@ These replies are `\r\n`-ended lines, not `*…#` frames, so the link's splitter
 shapes (`PkeBattery.takeFrames`, unit-tested). `PkeParams` validates every value against the
 ranges above before anything is sent, the card explains each setting in plain words (EN + AR)
 and warns that the two alarms are safety features — Z150X keeps them on unless the rider
-chooses otherwise, and every value stays reversible by setting it back.
+chooses otherwise, and every value stays reversible by setting it back. «Reset to defaults»
+paints the official factory values on the card — mode 0, 15 min, ESS off, double-click seat
+on, brake alarm on (`BlueToothSetParamActivity`'s own initial values, pinned by test) — and
+nothing is written until the rider presses Apply.
 
 ## 9. For the future: the ambient light
 

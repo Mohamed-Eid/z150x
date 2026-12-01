@@ -54,4 +54,15 @@ class PkeParamsTest {
         assertFalse(PkeParams.Params(1, 0, true, true, true).valid)    // minutes
         assertFalse(PkeParams.Params(1, 31, true, true, true).valid)   // minutes
     }
+
+    @Test fun factoryDefaultsMatchTheOfficialApp() {
+        // BlueToothSetParamActivity ships: n=0, o=15, p=0 (ESS off), q=1 (seat on), r=1 (brake on).
+        val d = PkeParams.FACTORY_DEFAULTS
+        assertEquals(0, d.mode)
+        assertEquals(15, d.idleOffMin)
+        assertFalse(d.essAlarm)
+        assertTrue(d.dblClickSeat)
+        assertTrue(d.brakeAlarm)
+        assertTrue(d.valid)
+    }
 }

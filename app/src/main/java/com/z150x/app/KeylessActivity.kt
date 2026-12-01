@@ -82,6 +82,12 @@ class KeylessActivity : AppCompatActivity() {
             }
         )
         findViewById<MaterialButton>(R.id.btn_apply).setOnClickListener { applySettings() }
+        findViewById<MaterialButton>(R.id.btn_defaults).setOnClickListener {
+            // Paints the factory defaults on the card only — nothing is written until Apply.
+            selectedMode = PkeParams.FACTORY_DEFAULTS.mode
+            loaded = loaded ?: PkeParams.FACTORY_DEFAULTS
+            renderSettings(PkeParams.FACTORY_DEFAULTS)
+        }
         findViewById<MaterialButton>(R.id.btn_settings_reload).setOnClickListener { readSettings() }
 
         renderBattery(PkeBattery.last(this))
@@ -156,7 +162,7 @@ class KeylessActivity : AppCompatActivity() {
         for (id in intArrayOf(
             R.id.btn_lock, R.id.btn_unlock, R.id.btn_tank, R.id.btn_seat, R.id.btn_battery,
             R.id.btn_mode0, R.id.btn_mode1, R.id.btn_mode2, R.id.seek_idle,
-            R.id.sw_ess, R.id.sw_dblseat, R.id.sw_brake, R.id.btn_apply, R.id.btn_settings_reload,
+            R.id.sw_ess, R.id.sw_dblseat, R.id.sw_brake, R.id.btn_apply, R.id.btn_defaults, R.id.btn_settings_reload,
         )) {
             findViewById<android.view.View>(id)?.isEnabled = on
         }
@@ -206,6 +212,7 @@ class KeylessActivity : AppCompatActivity() {
                     loaded = null
                     findViewById<TextView>(R.id.tv_settings_status)?.text = settingsFailureText(r.failure)
                 } else {
+                    selectedMode = p.mode
                     loaded = p
                     findViewById<TextView>(R.id.tv_settings_status)?.text = ""
                 }

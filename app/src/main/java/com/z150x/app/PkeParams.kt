@@ -38,6 +38,9 @@ object PkeParams {
         val valid: Boolean get() = mode in 0..2 && idleOffMin in 1..30
     }
 
+    /** The box's factory defaults — the official app's own initial values (BlueToothSetParamActivity). */
+    val FACTORY_DEFAULTS = Params(mode = 0, idleOffMin = 15, essAlarm = false, dblClickSeat = true, brakeAlarm = true)
+
     enum class Failure { NO_CODE, NO_PERMISSION, BLUETOOTH_OFF, NOT_FOUND, NO_LINK, NO_REPLY, BAD_VALUES, REFUSED }
 
     class ReadResult(val params: Params?, val failure: Failure?)
