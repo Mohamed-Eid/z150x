@@ -9,7 +9,7 @@ Two constraints apply to every item:
 
 ## Already in the app
 
-Listed so they are not proposed again: trip recording with map, comparison and GPX sharing; maintenance schedule with fuel log and odometer; parking photo and widget; saved places; ride duas.
+Listed so they are not proposed again: trip recording with map, comparison and GPX sharing; maintenance schedule with fuel log and odometer; parking photo and widget; saved places; ride duas; the Zontes keyless box — battery read-out and lock / unlock / seat / fuel tank (`PkeBattery` + `PkeCommand`, RE notes in [RE-PKE-KEY.md](RE-PKE-KEY.md), built 2026-12-01).
 
 ## Planned
 
@@ -155,6 +155,8 @@ An offline reference: oil type and quantity, spark plug, belt, tyre sizes and pr
 
 What each warning light and fault code means and what to do about it.
 
+What each warning light and fault code means and what to do about it.
+
 ### 9. Documents wallet
 
 Driving licence, vehicle licence and insurance, each with a photo and a reminder before it expires.
@@ -175,6 +177,13 @@ A group ride that any rider in the governorate can see and ask to join, so a new
 - Joining needs the organiser's approval, and the exact meeting point stays hidden until then.
 - A simple organiser profile (name, rides led) and a button to report a ride.
 - Publishing a public ride needs a Google sign-in; private rides by link stay sign-up free.
+
+### 13. Scooter ambient light
+
+Paint the bike's RGB strip from the app: `AT+SET_RGB=<mode>,<r>,<g>,<b>` over the same keyless
+link — breath / flow / flicker / rainbow / off plus a custom colour. Needs no token, so it is a
+small addition to the Scooter key screen (see [RE-PKE-KEY.md](RE-PKE-KEY.md) §7); first step is
+checking whether the Z150X model has the strip at all.
 
 ## Not planned
 
