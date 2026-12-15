@@ -5,9 +5,9 @@
     <string name="kp_step_try">2 · تجربة</string>
     <string name="kp_step_done">3 · جاهز</string>
     <string name="kp_start_title">خلّي موبايلك مفتاح السكوتر</string>
-    <string name="kp_start_body">سكان واحد للـQR اللي على الكارت الصغير اللي جه مع السكوتر، وكل حاجة بتتملى لوحدها.</string>
-    <string name="kp_no_card">الكارت مش معايا</string>
-    <string name="kp_no_card_sub">اكتب الكودين من تطبيق Zontes Smart</string>
+    <string name="kp_start_body">من شاشة السكوتر نفسها افتح الإعدادات وادخل على «المعلومات»، واعمل سكان للـQR اللي هناك. كل حاجة بتتملى لوحدها.</string>
+    <string name="kp_cant_scan">مش عارف تعمل سكان؟</string>
+    <string name="kp_cant_scan_sub">اكتب الكودين من تطبيق Zontes Smart</string>
     <string name="kp_psw_q">مش عارف كلمة سر البلوتوث؟</string>
     <string name="kp_psw_q_sub">مش هنسألك عنها دلوقتي — التطبيق بيجرّب لوحده الأول.</string>
     <string name="kp_manual_next">احفظ وجرّب المفتاح</string>

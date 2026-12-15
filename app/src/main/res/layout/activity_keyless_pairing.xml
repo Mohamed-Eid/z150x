@@ -272,7 +272,7 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- No card: the two codes by hand. The password is never asked for here. -->
+                <!-- Can't scan the dash: the two codes by hand. The password is never asked for here. -->
                 <LinearLayout
                     android:id="@+id/row_manual"
                     android:layout_width="match_parent"
@@ -291,12 +291,12 @@
 
                         <TextView
                             style="@style/Z.RowTitle"
-                            android:text="@string/kp_no_card"
+                            android:text="@string/kp_cant_scan"
                             android:textSize="16sp" />
 
                         <TextView
                             style="@style/Z.RowSub"
-                            android:text="@string/kp_no_card_sub"
+                            android:text="@string/kp_cant_scan_sub"
                             android:textSize="13sp" />
                     </LinearLayout>
 

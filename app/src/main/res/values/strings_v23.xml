@@ -107,8 +107,8 @@ Today: %2$d min door to door · usual: %3$d min.</string>
     <string name="key_pairing_title">Key pairing</string>
     <string name="key_paired_note">Pairing saved. You can scan again or edit the codes below.</string>
     <string name="key_scan">Scan the bike\'s QR</string>
-    <string name="key_scan_body">The little pairing QR that came with the bike — the same one the Zontes Smart app scans to add it. Everything fills in by itself.</string>
-    <string name="key_wrong_qr">That\'s not the bike\'s pairing QR — use the small QR that came with the bike (the one the Zontes app scans to add it).</string>
+    <string name="key_scan_body">The QR on the scooter\'s own screen, under Settings → Information — the same one the Zontes Smart app scans to add it. Everything fills in by itself.</string>
+    <string name="key_wrong_qr">That\'s not the key QR. Use the one on the scooter\'s screen under Settings → Information — not the QR that connects the screen to Android Auto.</string>
     <string name="key_manual_toggle">No QR at hand? Type the codes</string>
     <string name="key_manual_where">The PKE code and the MCU ID are both shown in Zontes Smart → vehicle management, under the bike.</string>
     <string name="key_pke_label">PKE code</string>

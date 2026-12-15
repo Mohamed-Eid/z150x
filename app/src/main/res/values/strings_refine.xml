@@ -7,9 +7,9 @@
     <string name="kp_step_try">2 · Test</string>
     <string name="kp_step_done">3 · Ready</string>
     <string name="kp_start_title">Make your phone the bike\'s key</string>
-    <string name="kp_start_body">One scan of the QR on the small card that came with the bike, and everything fills in by itself.</string>
-    <string name="kp_no_card">I don\'t have the card</string>
-    <string name="kp_no_card_sub">Type the two codes from Zontes Smart</string>
+    <string name="kp_start_body">On the scooter\'s own screen, open Settings → Information and scan the QR shown there. Everything fills in by itself.</string>
+    <string name="kp_cant_scan">Can\'t scan it?</string>
+    <string name="kp_cant_scan_sub">Type the two codes from Zontes Smart</string>
     <string name="kp_psw_q">Don\'t know the Bluetooth password?</string>
     <string name="kp_psw_q_sub">You won\'t be asked for it now — the app tries by itself first.</string>
     <string name="kp_manual_next">Save and test the key</string>
