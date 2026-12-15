@@ -82,6 +82,34 @@ class PkeCommandTest {
         assertFalse(PkeCommand.masked("*AT,$pke,10,008,SECRETCHAL,129#", pke).contains("SECRETCHAL"))
     }
 
+    @Test fun pairingTriesNoPasswordThenTheFactoryOne() {
+        // Nothing typed: the pre-password token first, then the password the official app sets at bind.
+        assertEquals(
+            listOf(
+                PkeCommand.Candidate(PkeCommand.TryStage.NO_PASSWORD, ""),
+                PkeCommand.Candidate(PkeCommand.TryStage.FACTORY_PASSWORD, "394404"),
+            ),
+            PkeCommand.candidates(pke, ""),
+        )
+        assertEquals(PkeCommand.candidates(pke, ""), PkeCommand.candidates(pke, "   "))
+        // A typed password is tried on its own, trimmed.
+        assertEquals(listOf(PkeCommand.Candidate(PkeCommand.TryStage.TYPED, "abc123")), PkeCommand.candidates(pke, " abc123 "))
+        // A password saved earlier is kept as the last resort, unless it is one of the two already tried.
+        assertEquals(PkeCommand.Candidate(PkeCommand.TryStage.TYPED, "mine99"), PkeCommand.candidates(pke, "", "mine99").last())
+        assertEquals(3, PkeCommand.candidates(pke, "", "mine99").size)
+        assertEquals(2, PkeCommand.candidates(pke, "", "394404").size)
+        // The two automatic tries really are two different answers to the same challenge.
+        val (a, b) = PkeCommand.candidates(pke, "").map { PkeCommand.token(mcu, pke, it.psw, "A1B2C3D4") }
+        assertNotNull(a); assertNotNull(b)
+        assertFalse(a == b)
+    }
+
+    @Test fun pairingTestsWithTheCommandThatChangesNothing() {
+        assertEquals(PkeCommand.Action.LOCK, PkeCommand.testAction(true))     // locked stays locked
+        assertEquals(PkeCommand.Action.UNLOCK, PkeCommand.testAction(false))  // unlocked stays unlocked
+        assertEquals(PkeCommand.Action.LOCK, PkeCommand.testAction(null))     // unknown: the safe direction
+    }
+
     @Test fun hexDecode() {
         assertEquals(16, PkeCommand.hexToBytes(mcu)!!.size)
         assertEquals(0xA1.toByte(), PkeCommand.hexToBytes(mcu)!![0])

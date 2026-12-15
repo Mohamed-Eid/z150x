@@ -20,6 +20,8 @@
         tools:targetApi="tiramisu" />
     <uses-feature android:name="android.hardware.wifi.direct" android:required="false" />
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Fingerprint / screen lock before the key widget unlocks the bike. -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <!-- Android 11 and earlier -->
     <uses-permission
         android:name="android.permission.BLUETOOTH"
@@ -144,6 +146,15 @@
         <activity
             android:name=".KeylessSettingsActivity"
             android:exported="false" />
+        <!-- The key widget's lock/unlock: a sheet over the launcher, in a task of its own so it
+             never drags the app's screens up behind it. Only the app's own widget can start it. -->
+        <activity
+            android:name=".KeyQuickActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Z150X.Quick" />
         <activity
             android:name=".ControlsActivity"
             android:exported="false" />
@@ -221,6 +232,18 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/connect_widget_info" />
+        </receiver>
+        <!-- Scooter key widget: the last state, lock and unlock. -->
+        <receiver
+            android:name=".KeyWidget"
+            android:exported="false"
+            android:label="@string/kw_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/key_widget_info" />
         </receiver>
     </application>
 

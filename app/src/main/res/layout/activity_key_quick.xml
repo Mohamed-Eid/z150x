@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The key widget's quick action: a small sheet over whatever is on screen, saying what the
+     phone is doing with the bike and how it went. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/quick_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:id="@+id/quick_sheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_z_sheet"
+        android:clickable="true"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="20dp">
+
+        <FrameLayout
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:background="@drawable/bg_z_bubble">
+
+            <ImageView
+                android:id="@+id/quick_icon"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_z_lock"
+                app:tint="@color/brand_orange" />
+
+            <ProgressBar
+                android:id="@+id/quick_busy"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:indeterminateTint="@color/brand_orange" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/quick_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:accessibilityLiveRegion="polite"
+            android:gravity="center"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/quick_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="@string/key_working"
+            android:textColor="@color/text_secondary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/quick_retry"
+            style="@style/Z.Primary"
+            android:layout_marginTop="18dp"
+            android:text="@string/kp_try_again"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/quick_close"
+            style="@style/Z.Outline"
+            android:text="@string/kq_close"
+            android:visibility="gone" />
+    </LinearLayout>
+</FrameLayout>

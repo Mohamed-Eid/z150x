@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pairing: start -->
+    <string name="kp_step_scan">1 · سكان</string>
+    <string name="kp_step_try">2 · تجربة</string>
+    <string name="kp_step_done">3 · جاهز</string>
+    <string name="kp_start_title">خلّي موبايلك مفتاح السكوتر</string>
+    <string name="kp_start_body">سكان واحد للـQR اللي على الكارت الصغير اللي جه مع السكوتر، وكل حاجة بتتملى لوحدها.</string>
+    <string name="kp_no_card">الكارت مش معايا</string>
+    <string name="kp_no_card_sub">اكتب الكودين من تطبيق Zontes Smart</string>
+    <string name="kp_psw_q">مش عارف كلمة سر البلوتوث؟</string>
+    <string name="kp_psw_q_sub">مش هنسألك عنها دلوقتي — التطبيق بيجرّب لوحده الأول.</string>
+    <string name="kp_manual_next">احفظ وجرّب المفتاح</string>
+    <string name="kp_retest">جرّب المفتاح تاني</string>
+    <string name="kp_retest_sub">بيلاقي كلمة سر البلوتوث لوحده</string>
+    <string name="kp_change_psw">اكتب كلمة سر البلوتوث</string>
+    <string name="kp_change_psw_sub">لو غيّرتها من تطبيق Zontes Smart</string>
+
+    <!-- Pairing: the automatic test -->
+    <string name="kp_try_title">بنجرّب المفتاح</string>
+    <string name="kp_try_body">خليك جنب السكوتر. مش هنفتح حاجة — التطبيق بيكرر الحالة اللي السكوتر عليها بس.</string>
+    <string name="kp_row_codes">الأكواد اتقرت</string>
+    <string name="kp_row_codes_sub">كود PKE آخره %1$s</string>
+    <string name="kp_row_found">بندوّر على السكوتر بالبلوتوث</string>
+    <string name="kp_row_found_ok">لقينا السكوتر بالبلوتوث</string>
+    <string name="kp_row_none">من غير كلمة سر</string>
+    <string name="kp_row_factory">كلمة سر المصنع</string>
+    <string name="kp_row_factory_sub">آخر 6 أرقام من كود PKE</string>
+    <string name="kp_row_typed">كلمة سر انت كاتبها</string>
+    <string name="kp_row_typed_sub">هنسألك بس لو اللي فات مانفعش</string>
+    <string name="kp_sub_trying">بيجرّب…</string>
+    <string name="kp_sub_refused">السكوتر رفض — عادي، بنجرّب اللي بعده</string>
+    <string name="kp_sub_worked">اشتغلت</string>
+    <string name="kp_safe_note">الرفض مابيعملش حظر ولا بيغيّر حاجة في السكوتر.</string>
+    <string name="kp_type_instead">عارف كلمة السر؟ اكتبها بنفسك</string>
+    <string name="kp_try_again">جرّب تاني</string>
+    <string name="kp_later">احفظ وجرّب بعدين</string>
+    <string name="kp_later_done">اتحفظ. المفتاح هيتجرّب أول مرة تستخدمه.</string>
+    <string name="kp_fail_not_found">مش لاقي السكوتر. اقف جنبه وشغّله، واتأكد إن التطبيق الرسمي مش متوصل بيه.</string>
+    <string name="kp_fail_quiet">السكوتر بطّل يرد. جرّب تاني وانت جنبه.</string>
+    <string name="kp_need_location">اسمح بالموقع عشان الموبايل يدوّر على السكوتر بالبلوتوث (أندرويد بيطلبه على الإصدار ده).</string>
+
+    <!-- Pairing: the password, only when the bike refused both -->
+    <string name="kp_psw_title">السكوتر عليه كلمة سر</string>
+    <string name="kp_psw_body">جرّبنا من غير كلمة سر وبكلمة سر المصنع، والاتنين اترفضوا. يعني فيه كلمة سر اتحطت من تطبيق Zontes Smart.</string>
+    <string name="kp_psw_body_typed">اكتب كلمة سر البلوتوث اللي اتحطت من تطبيق Zontes Smart.</string>
+    <string name="kp_psw_label">كلمة سر البلوتوث</string>
+    <string name="kp_psw_hint">اكتب كلمة السر</string>
+    <string name="kp_psw_local">بتتحفظ على موبايلك بس.</string>
+    <string name="kp_psw_try">جرّب كلمة السر</string>
+    <string name="kp_psw_wrong">السكوتر رفض كلمة السر دي. راجعها وجرّب تاني.</string>
+    <string name="kp_psw_show">اظهر كلمة السر</string>
+    <string name="kp_dont_know">مش عارفها؟</string>
+    <string name="kp_help_new">حط واحدة جديدة من Zontes Smart</string>
+    <string name="kp_help_new_sub">لو التطبيق الرسمي لسه بيفتح السكوتر، غيّر كلمة السر منه واكتبها هنا.</string>
+    <string name="kp_help_ask">اسأل اللي سلّمك السكوتر</string>
+    <string name="kp_help_ask_sub">المعرض أو المالك اللي قبلك ممكن يكون حاططها.</string>
+    <string name="kp_help_skip">كمّل من غير المفتاح</string>
+    <string name="kp_help_skip_sub">باقي التطبيق شغّال، وترجع هنا أي وقت.</string>
+
+    <!-- Pairing: done -->
+    <string name="kp_done_title">الموبايل بقى مفتاح</string>
+    <string name="kp_done_none">من غير كلمة سر — مش محتاج تكتب ولا تحفظ حاجة.</string>
+    <string name="kp_done_factory">كلمة سر المصنع اشتغلت — مش محتاج تكتب ولا تحفظ حاجة.</string>
+    <string name="kp_done_typed">كلمة السر بتاعتك اشتغلت، واتحفظت على موبايلك.</string>
+    <string name="kp_stat_state">الحالة</string>
+    <string name="kp_stat_battery">البطارية</string>
+    <string name="kp_stat_code">آخر الكود</string>
+    <string name="kp_stat_volts">%1$s فولت</string>
+    <string name="kp_keep_close">خلّيه قريب من إيدك</string>
+    <string name="kp_opt_home">المفتاح في الرئيسية</string>
+    <string name="kp_opt_home_sub">موجود خلاص: افتح واقفل من أول شاشة</string>
+    <string name="kp_opt_widget">ويدجت على شاشة الموبايل</string>
+    <string name="kp_opt_widget_sub">من غير ما تفتح التطبيق</string>
+    <string name="kp_opt_widget_add">ضيف</string>
+    <string name="kp_opt_widget_manual">دوسة مطوّلة على شاشة الموبايل ← Widgets ← Z150X.</string>
+    <string name="kp_opt_auth">اطلب بصمتي قبل الفتح</string>
+    <string name="kp_opt_auth_sub">من الويدجت — للأمان لو الموبايل مع حد تاني</string>
+    <string name="kp_done_ok">تمام</string>
+
+    <!-- The key on Home -->
+    <string name="kd_slide">اسحب عشان تفتح السكوتر</string>
+    <string name="kd_state_volts">%1$s · %2$s فولت</string>
+    <string name="kd_setup_title">خلّي موبايلك مفتاح السكوتر</string>
+    <string name="kd_setup_sub">دقيقة واحدة · سكان واحد</string>
+    <string name="kd_start">ابدأ</string>
+    <string name="kd_open_key">افتح شاشة مفتاح السكوتر</string>
+    <string name="kd_refused">السكوتر رفض. دوس هنا وسيب التطبيق يلاقي كلمة سر البلوتوث.</string>
+
+    <!-- Key widget and its quick action -->
+    <string name="kw_label">مفتاح السكوتر Z150X</string>
+    <string name="kw_description">اقفل وافتح السكوتر من غير ما تفتح التطبيق.</string>
+    <string name="kw_unknown">مفتاح السكوتر</string>
+    <string name="kw_setup">دوس عشان تربط المفتاح</string>
+    <string name="kq_locking">بيقفل السكوتر…</string>
+    <string name="kq_unlocking">بيفتح السكوتر…</string>
+    <string name="kq_locked">السكوتر اتقفل</string>
+    <string name="kq_unlocked">السكوتر اتفتح</string>
+    <string name="kq_auth_title">افتح السكوتر</string>
+    <string name="kq_auth_sub">أكّد إنه انت</string>
+    <string name="kq_close">إغلاق</string>
+    <string name="kq_lock_failed">السكوتر ماتقفلش</string>
+    <string name="kq_unlock_failed">السكوتر ماتفتحش</string>
+
+    <!-- Set-up checklist on Home -->
+    <string name="su_title">جهّز السكوتر</string>
+    <string name="su_progress">%1$d من %2$d</string>
+    <string name="su_perms">الأذونات</string>
+    <string name="su_perms_sub">البلوتوث، الموقع، الكاميرا، الإشعارات</string>
+    <string name="su_key">مفتاح السكوتر</string>
+    <string name="su_key_sub">دقيقة واحدة · سكان واحد</string>
+    <string name="su_aa">أندرويد أوتو</string>
+    <string name="su_aa_sub">خطوة مرة واحدة جوه أندرويد أوتو</string>
+    <string name="su_dash">شاشة السكوتر</string>
+    <string name="su_dash_sub">اعمل سكان للـQR بتاع الشاشة، مرة واحدة</string>
+    <string name="su_done">تم</string>
+    <string name="su_hide">مش دلوقتي</string>
+
+    <!-- Android Auto step: the app checks by itself -->
+    <string name="ob_aa_checking">بنتأكد لوحدنا — أول ما السيرفر يشتغل هتتنقل للي بعده.</string>
+    <string name="ob_aa_running">الـ head unit server شغّال.</string>
+    <string name="ob_aa_done">تمام، شغّلتها</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inside SlideToUnlockView: the label the knob slides across, and the knob at the start. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <TextView
+        android:id="@+id/slide_label"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:maxLines="1"
+        android:paddingStart="62dp"
+        android:paddingEnd="18dp"
+        android:text="@string/kd_slide"
+        android:textColor="@color/text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:autoSizeMaxTextSize="15sp"
+        app:autoSizeMinTextSize="11sp"
+        app:autoSizeTextType="uniform" />
+
+    <ImageView
+        android:id="@+id/slide_knob"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:layout_gravity="center_vertical|start"
+        android:layout_marginHorizontal="4dp"
+        android:background="@drawable/bg_z_step_num"
+        android:importantForAccessibility="no"
+        android:padding="14dp"
+        android:src="@drawable/ic_z_slide"
+        app:tint="@color/white" />
+</merge>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Refine": the scooter key on Home, pairing that finds the Bluetooth password by itself,
+     the key widget, and the set-up checklist that replaced the forced first-run wizard. -->
+<resources>
+    <!-- Pairing: start -->
+    <string name="kp_step_scan">1 · Scan</string>
+    <string name="kp_step_try">2 · Test</string>
+    <string name="kp_step_done">3 · Ready</string>
+    <string name="kp_start_title">Make your phone the bike\'s key</string>
+    <string name="kp_start_body">One scan of the QR on the small card that came with the bike, and everything fills in by itself.</string>
+    <string name="kp_no_card">I don\'t have the card</string>
+    <string name="kp_no_card_sub">Type the two codes from Zontes Smart</string>
+    <string name="kp_psw_q">Don\'t know the Bluetooth password?</string>
+    <string name="kp_psw_q_sub">You won\'t be asked for it now — the app tries by itself first.</string>
+    <string name="kp_manual_next">Save and test the key</string>
+    <string name="kp_retest">Test the key again</string>
+    <string name="kp_retest_sub">Finds the Bluetooth password by itself</string>
+    <string name="kp_change_psw">Type the Bluetooth password</string>
+    <string name="kp_change_psw_sub">If you changed it in Zontes Smart</string>
+
+    <!-- Pairing: the automatic test -->
+    <string name="kp_try_title">Testing the key</string>
+    <string name="kp_try_body">Stay next to the bike. Nothing opens — the app only repeats the state the bike is already in.</string>
+    <string name="kp_row_codes">Codes read</string>
+    <string name="kp_row_codes_sub">PKE code ending in %1$s</string>
+    <string name="kp_row_found">Finding the bike over Bluetooth</string>
+    <string name="kp_row_found_ok">Found the bike over Bluetooth</string>
+    <string name="kp_row_none">Without a password</string>
+    <string name="kp_row_factory">Factory password</string>
+    <string name="kp_row_factory_sub">The last 6 digits of the PKE code</string>
+    <string name="kp_row_typed">A password you type</string>
+    <string name="kp_row_typed_sub">Only asked for if the others don\'t work</string>
+    <string name="kp_sub_trying">Trying…</string>
+    <string name="kp_sub_refused">The bike said no — fine, trying the next one</string>
+    <string name="kp_sub_worked">It works</string>
+    <string name="kp_safe_note">A refusal locks nothing out and changes nothing on the bike.</string>
+    <string name="kp_type_instead">Know the password? Type it yourself</string>
+    <string name="kp_try_again">Try again</string>
+    <string name="kp_later">Save and test later</string>
+    <string name="kp_later_done">Saved. The key is tested the first time you use it.</string>
+    <string name="kp_fail_not_found">Can\'t find the bike. Stand next to it, switch it on, and make sure the official app isn\'t connected to it.</string>
+    <string name="kp_fail_quiet">The bike stopped answering. Try again next to it.</string>
+    <string name="kp_need_location">Allow location so the phone can look for the bike over Bluetooth (Android asks for it on this version).</string>
+
+    <!-- Pairing: the password, only when the bike refused both -->
+    <string name="kp_psw_title">The bike has a password</string>
+    <string name="kp_psw_body">No password and the factory password were both refused, so a password was set from the Zontes Smart app.</string>
+    <string name="kp_psw_body_typed">Type the Bluetooth password set in the Zontes Smart app.</string>
+    <string name="kp_psw_label">Bluetooth password</string>
+    <string name="kp_psw_hint">Type the password</string>
+    <string name="kp_psw_local">Kept on this phone only.</string>
+    <string name="kp_psw_try">Try the password</string>
+    <string name="kp_psw_wrong">The bike refused that password. Check it and try again.</string>
+    <string name="kp_psw_show">Show the password</string>
+    <string name="kp_dont_know">Don\'t know it?</string>
+    <string name="kp_help_new">Set a new one in Zontes Smart</string>
+    <string name="kp_help_new_sub">If the official app still opens the bike, change the password there and type it here.</string>
+    <string name="kp_help_ask">Ask whoever handed you the bike</string>
+    <string name="kp_help_ask_sub">The dealer or the previous owner may have set it.</string>
+    <string name="kp_help_skip">Carry on without the key</string>
+    <string name="kp_help_skip_sub">The rest of the app works, and you can come back here any time.</string>
+
+    <!-- Pairing: done -->
+    <string name="kp_done_title">Your phone is now the key</string>
+    <string name="kp_done_none">No password needed — nothing to type or remember.</string>
+    <string name="kp_done_factory">The factory password worked — nothing to type or remember.</string>
+    <string name="kp_done_typed">Your password worked. It is saved on this phone.</string>
+    <string name="kp_stat_state">State</string>
+    <string name="kp_stat_battery">Battery</string>
+    <string name="kp_stat_code">Code ends</string>
+    <string name="kp_stat_volts">%1$s V</string>
+    <string name="kp_keep_close">Keep it close at hand</string>
+    <string name="kp_opt_home">Key on the home screen</string>
+    <string name="kp_opt_home_sub">Already there: lock and unlock from the first screen</string>
+    <string name="kp_opt_widget">Widget on the phone\'s home screen</string>
+    <string name="kp_opt_widget_sub">Without opening the app</string>
+    <string name="kp_opt_widget_add">Add</string>
+    <string name="kp_opt_widget_manual">Long-press your home screen → Widgets → Z150X.</string>
+    <string name="kp_opt_auth">Ask for my fingerprint before unlocking</string>
+    <string name="kp_opt_auth_sub">From the widget — in case someone else holds the phone</string>
+    <string name="kp_done_ok">Done</string>
+
+    <!-- The key on Home -->
+    <string name="kd_slide">Slide to unlock the bike</string>
+    <string name="kd_state_volts">%1$s · %2$s V</string>
+    <string name="kd_setup_title">Make your phone the bike\'s key</string>
+    <string name="kd_setup_sub">One minute · one scan</string>
+    <string name="kd_start">Start</string>
+    <string name="kd_open_key">Open the scooter key</string>
+    <string name="kd_refused">The bike refused. Tap here and let the app find the Bluetooth password.</string>
+
+    <!-- Key widget and its quick action -->
+    <string name="kw_label">Z150X scooter key</string>
+    <string name="kw_description">Lock and unlock the scooter without opening the app.</string>
+    <string name="kw_unknown">Scooter key</string>
+    <string name="kw_setup">Tap to pair the key</string>
+    <string name="kq_locking">Locking the bike…</string>
+    <string name="kq_unlocking">Unlocking the bike…</string>
+    <string name="kq_locked">Bike locked</string>
+    <string name="kq_unlocked">Bike unlocked</string>
+    <string name="kq_auth_title">Unlock the bike</string>
+    <string name="kq_auth_sub">Confirm it\'s you</string>
+    <string name="kq_close">Close</string>
+    <string name="kq_lock_failed">The bike didn\'t lock</string>
+    <string name="kq_unlock_failed">The bike didn\'t unlock</string>
+
+    <!-- Set-up checklist on Home -->
+    <string name="su_title">Set up your scooter</string>
+    <string name="su_progress">%1$d of %2$d</string>
+    <string name="su_perms">Permissions</string>
+    <string name="su_perms_sub">Bluetooth, location, camera, notifications</string>
+    <string name="su_key">Scooter key</string>
+    <string name="su_key_sub">One minute · one scan</string>
+    <string name="su_aa">Android Auto</string>
+    <string name="su_aa_sub">A one-time switch inside Android Auto</string>
+    <string name="su_dash">The scooter\'s screen</string>
+    <string name="su_dash_sub">Scan the QR on the dash, once</string>
+    <string name="su_done">Done</string>
+    <string name="su_hide">Not now</string>
+
+    <!-- Android Auto step: the app checks by itself -->
+    <string name="ob_aa_checking">Checking by itself — when the server starts you move on.</string>
+    <string name="ob_aa_running">The head unit server is running.</string>
+    <string name="ob_aa_done">Done, I switched it on</string>
+</resources>

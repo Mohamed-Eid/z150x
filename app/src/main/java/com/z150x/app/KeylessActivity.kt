@@ -11,8 +11,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
-import com.google.android.material.bottomsheet.BottomSheetBehavior
-import com.google.android.material.bottomsheet.BottomSheetDialog
 
 /**
  * The bike's physical key over the Zontes keyless (PKE 3.0) box: what the bike last reported up
@@ -67,8 +65,7 @@ class KeylessActivity : AppCompatActivity() {
         render()
     }
 
-    private fun paired(): Boolean =
-        PkeBattery.code(this).length >= 8 && PkeCommand.hexToBytes(PkeCommand.mcu(this))?.size == 16
+    private fun paired(): Boolean = KeyUi.paired(this)
 
     private fun openPairing() = startActivity(Intent(this, KeylessPairingActivity::class.java))
 
@@ -82,29 +79,32 @@ class KeylessActivity : AppCompatActivity() {
     /** One short question before the phone opens anything on the bike. */
     private fun confirm(action: PkeCommand.Action) {
         if (busy) return
-        val (title, ok) = when (action) {
-            PkeCommand.Action.UNLOCK -> R.string.key_ask_unlock to R.string.key_do_unlock
-            PkeCommand.Action.SEAT -> R.string.key_ask_seat to R.string.key_do_seat
-            PkeCommand.Action.TANK -> R.string.key_ask_tank to R.string.key_do_tank
-            PkeCommand.Action.LOCK -> return act(action)
-        }
-        val sheet = BottomSheetDialog(this)
-        val v = layoutInflater.inflate(R.layout.sheet_key_confirm, null)
-        v.findViewById<TextView>(R.id.sheet_title).setText(title)
-        v.findViewById<TextView>(R.id.sheet_ok).apply {
-            setText(ok)
-            setOnClickListener { sheet.dismiss(); act(action) }
-        }
-        v.findViewById<View>(R.id.sheet_cancel).setOnClickListener { sheet.dismiss() }
-        sheet.setContentView(v)
-        // The sheet draws its own rounded surface; the library's container stays out of the way.
-        (v.parent as? View)?.setBackgroundColor(Color.TRANSPARENT)
-        sheet.behavior.skipCollapsed = true
-        sheet.behavior.state = BottomSheetBehavior.STATE_EXPANDED
-        sheet.show()
+        KeyUi.confirm(this, action) { act(action) }
+    }
+
+    private var pending: PkeCommand.Action? = null
+
+    /** Bluetooth is asked for the first time the key is used, then the command carries on. */
+    private val permission = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions()
+    ) {
+        val action = pending
+        pending = null
+        if (action != null) send(action)
     }
 
     private fun act(action: PkeCommand.Action) {
+        if (busy) return
+        val missing = KeyUi.missingBlePermissions(this)
+        if (missing.isNotEmpty()) {
+            pending = action
+            permission.launch(missing.toTypedArray())
+            return
+        }
+        send(action)
+    }
+
+    private fun send(action: PkeCommand.Action) {
         if (busy) return
         busy = true
         note = null
@@ -116,7 +116,7 @@ class KeylessActivity : AppCompatActivity() {
                 busy = false
                 noteIsError = !r.ok
                 note = when {
-                    !r.ok -> keyFailureText(r.failure)
+                    !r.ok -> KeyUi.failureText(this, r.failure)
                     action == PkeCommand.Action.TANK -> getString(R.string.key_done_tank)
                     action == PkeCommand.Action.SEAT -> getString(R.string.key_done_seat)
                     // Lock and unlock show in the state itself: the command saved a fresh reading.
@@ -204,21 +204,6 @@ class KeylessActivity : AppCompatActivity() {
 
     private fun timeOf(atMs: Long): String =
         android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date(atMs))
-
-    /** One readable line per [PkeCommand.Failure]. */
-    private fun keyFailureText(f: PkeCommand.Failure?): String = when (f) {
-        PkeCommand.Failure.NO_CODE -> getString(R.string.pke_fail_no_code)
-        PkeCommand.Failure.NO_MCU -> getString(R.string.key_no_mcu)
-        PkeCommand.Failure.NO_PERMISSION -> getString(R.string.pke_need_nearby)
-        PkeCommand.Failure.BLUETOOTH_OFF -> getString(R.string.pke_bt_off)
-        PkeCommand.Failure.NOT_FOUND -> getString(R.string.pke_fail_not_found)
-        PkeCommand.Failure.NO_LINK -> getString(R.string.pke_fail_not_found)
-        PkeCommand.Failure.NO_CHALLENGE -> getString(R.string.key_no_challenge)
-        PkeCommand.Failure.NO_TOKEN -> getString(R.string.key_mcu_invalid)
-        PkeCommand.Failure.NO_ACK -> getString(R.string.key_no_ack)
-        PkeCommand.Failure.REFUSED -> getString(R.string.key_refused)
-        null -> ""
-    }
 
     /** One readable line per [PkeBattery.Failure]. */
     private fun batteryFailureText(f: PkeBattery.Failure?): String = when (f) {

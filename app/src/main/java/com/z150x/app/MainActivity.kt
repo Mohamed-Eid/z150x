@@ -755,7 +755,8 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.card_ride).setOnClickListener { TripsListActivity.start(this) }
         findViewById<View>(R.id.card_duas).setOnClickListener { DuasActivity.start(this) }
         findViewById<View>(R.id.card_controls).setOnClickListener { startActivity(Intent(this, ControlsActivity::class.java)) }
-        findViewById<View>(R.id.card_keyless).setOnClickListener { startActivity(Intent(this, KeylessActivity::class.java)) }
+        keyCard = HomeKeyCard(this, findViewById(R.id.card_keyless))
+        setupCard = HomeSetupCard(this, findViewById(R.id.card_setup)).apply { onChanged = { renderSetupAndKey() } }
         findViewById<View>(R.id.nav_bike).setOnClickListener { GarageActivity.start(this) }
         findViewById<View>(R.id.nav_settings).setOnClickListener { SettingsActivity.start(this) }
         findViewById<View>(R.id.hus_open).setOnClickListener { HeadUnitServer.openSettings(this) }
@@ -779,7 +780,8 @@ class MainActivity : AppCompatActivity() {
                 return
             }
             maybeAutoConnect()
-            if (!maybeAskNearbyUpfront()) maybeAskXiaomiAutostart()
+            // With the set-up list on Home, permissions are asked where they are needed, not up front.
+            if (SetupChecklist.active(this) || !maybeAskNearbyUpfront()) maybeAskXiaomiAutostart()
             RideDuas.maybeRemind(this)
             maybeResumeFromParked(intent)
             maybeStartFromBtTrigger(intent)
@@ -788,6 +790,22 @@ class MainActivity : AppCompatActivity() {
             log("startup failed (UI still up): $e")
             CrashGuard.persistSession(this)
         }
+    }
+
+    private var keyCard: HomeKeyCard? = null
+    private var setupCard: HomeSetupCard? = null
+
+    /**
+     * The set-up list and the key share the top of Home. While the list is up it carries the
+     * «scooter key» step itself, so the key's own invitation waits until the phone is paired.
+     */
+    private fun renderSetupAndKey() {
+        val setup = setupCard ?: return
+        val key = keyCard ?: return
+        setup.render()
+        findViewById<View>(R.id.card_keyless).visibility =
+            if (setup.visible && !KeyUi.paired(this)) View.GONE else View.VISIBLE
+        key.render()
     }
 
     override fun onPause() {
@@ -821,6 +839,7 @@ class MainActivity : AppCompatActivity() {
         }
         // The active bike (and its name) may have changed in the Garage.
         refreshBikeLabel()
+        renderSetupAndKey()
         statsHandler.removeCallbacks(cardTicker)
         statsHandler.post(cardTicker)
         statsHandler.removeCallbacks(husTicker)

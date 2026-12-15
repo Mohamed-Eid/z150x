@@ -148,3 +148,28 @@ The official app also paints the bike's RGB strip with `AT+SET_RGB=<mode>,<r>,<g
 color picker (`BlueToothOperateActivity.S` holds the mode tag). Whether the Z150X model has the
 strip at all is per-bike (`isShowAmbience` in the official app's vehicle record). This is the
 natural next feature on this link and needs no RE beyond the mode codes for a given model.
+
+## Pairing finds the Bluetooth password by itself (refine branch)
+
+Most riders never set a Bluetooth password, or don't know the one their box has. So pairing no
+longer asks for it. After the bind QR (or the two typed codes) `PkeCommand.findPassword` connects
+and tries, in order:
+
+1. no password — the pre-password token;
+2. the last 6 digits of the PKE code — what the official app sets at bind time;
+3. a password saved on the phone earlier, if it is neither of those.
+
+The first one the box acknowledges is saved. Only when all are refused does the screen ask for a
+password, with a way forward for a rider who doesn't know it.
+
+The command used as the test is the one that changes nothing: the lock state is read first
+(`001,7`, no token needed) and the box is told to do what it already did — lock a locked bike,
+unlock an unlocked one; an unreadable state falls back to lock, the safe direction.
+
+Assumed from the decompiled app, **not yet seen on a real bike**:
+
+- a refused token has no lockout and no side effect, so trying two or three is harmless;
+- repeating the current state does nothing a rider would notice (it may beep or flash);
+- a box may answer a wrong token with silence instead of `…,0#`: a command that is challenged
+  twice and never acknowledged counts as refused, but silence from every candidate is reported as
+  a bad link rather than a password problem.

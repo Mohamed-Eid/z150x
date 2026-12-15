@@ -141,6 +141,55 @@ class KeylessScreensTest {
     }
 
     @Test
+    fun pairingShowsEachFaceOfTheFlow() {
+        PkeBattery.setCode(app, "050223176394404")
+        PkeCommand.setMcu(app, "00112233445566778899AABBCCDDEEFF")
+        ActivityScenario.launch(KeylessPairingActivity::class.java).use { scenario ->
+            fun visible(id: Int): Boolean {
+                var v = false
+                scenario.onActivity { v = it.findViewById<View>(id).visibility == View.VISIBLE }
+                return v
+            }
+            // Nothing asks for the password up front.
+            assertTrue(visible(R.id.sec_start))
+            assertFalse(visible(R.id.sec_psw))
+
+            scenario.onActivity { it.preview(KeylessPairingActivity.Section.TRY) }
+            assertTrue(visible(R.id.sec_try))
+            scenario.onActivity {
+                val factory = it.findViewById<View>(R.id.step_factory)
+                assertEquals(View.VISIBLE, factory.findViewById<View>(R.id.step_busy).visibility)
+                assertEquals(
+                    app.getString(R.string.kp_sub_refused),
+                    it.findViewById<View>(R.id.step_none).findViewById<TextView>(R.id.step_sub).text.toString(),
+                )
+                assertEquals(
+                    app.getString(R.string.kp_row_codes_sub, "4404"),
+                    it.findViewById<View>(R.id.step_codes).findViewById<TextView>(R.id.step_sub).text.toString(),
+                )
+            }
+            shot("pairing-try")
+
+            scenario.onActivity { it.preview(KeylessPairingActivity.Section.PASSWORD) }
+            assertTrue(visible(R.id.sec_psw))
+            assertEquals(app.getString(R.string.kp_psw_body), text(scenario, R.id.tv_psw_body))
+            shot("pairing-password")
+
+            scenario.onActivity { it.preview(KeylessPairingActivity.Section.DONE) }
+            assertTrue(visible(R.id.sec_done))
+            assertEquals("4404", text(scenario, R.id.tv_stat_code))
+            assertEquals(app.getString(R.string.key_state_locked), text(scenario, R.id.tv_stat_state))
+            assertEquals(app.getString(R.string.kp_done_factory), text(scenario, R.id.tv_done_sub))
+            shot("pairing-done-key")
+
+            // Back from the password goes to the start, not out of the screen.
+            scenario.onActivity { it.preview(KeylessPairingActivity.Section.PASSWORD) }
+            scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+            assertTrue(visible(R.id.sec_start))
+        }
+    }
+
+    @Test
     fun theBackButtonLeavesTheScreen() {
         // Wired once for every screen by BackButton; the pairing screen stands in for them all.
         ActivityScenario.launch(KeylessPairingActivity::class.java).use { scenario ->

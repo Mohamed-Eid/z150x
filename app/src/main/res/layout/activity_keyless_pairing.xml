@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pairing the phone as the scooter's key: one scan of the bike's own QR does it all; typing the
-     codes by hand stays folded away underneath for riders without the QR. -->
+<!-- Pairing the phone as the scooter's key, in four faces of one screen: scan (or type the two
+     codes), the test that finds the Bluetooth password by itself, the password — shown only when
+     the bike refused both automatic tries — and done. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/pairing_root"
@@ -21,10 +22,10 @@
         <include layout="@layout/z_back_button" />
 
         <ImageView
-            android:layout_width="26dp"
-            android:layout_height="26dp"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:importantForAccessibility="no"
-            android:src="@drawable/ic_qr"
+            android:src="@drawable/ic_z_key"
             app:tint="@color/brand_orange" />
 
         <TextView
@@ -39,55 +40,694 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <ScrollView style="@style/Z.Scroll">
+    <!-- Where the rider is: scan, test, ready. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="12dp">
 
         <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="4dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <View
+                android:id="@+id/bar_scan"
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:background="@drawable/bg_z_bar"
+                android:backgroundTint="@color/brand_orange" />
+
+            <TextView
+                android:id="@+id/lbl_scan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/kp_step_scan"
+                android:textColor="@color/text_primary"
+                android:textDirection="locale"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="4dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <View
+                android:id="@+id/bar_try"
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:background="@drawable/bg_z_bar"
+                android:backgroundTint="@color/outline" />
+
+            <TextView
+                android:id="@+id/lbl_try"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/kp_step_try"
+                android:textColor="@color/text_secondary"
+                android:textDirection="locale"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="4dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <View
+                android:id="@+id/bar_done"
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:background="@drawable/bg_z_bar"
+                android:backgroundTint="@color/outline" />
+
+            <TextView
+                android:id="@+id/lbl_done"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/kp_step_done"
+                android:textColor="@color/text_secondary"
+                android:textDirection="locale"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/pairing_scroll"
+        style="@style/Z.Scroll">
+
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
             android:paddingHorizontal="16dp"
             android:paddingBottom="24dp">
 
-            <TextView
-                android:id="@+id/tv_paired"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:background="@drawable/bg_z_card"
-                android:drawablePadding="12dp"
-                android:paddingHorizontal="18dp"
-                android:paddingVertical="14dp"
-                android:text="@string/key_paired_note"
-                android:textColor="@color/text_primary"
-                android:textDirection="locale"
-                android:textSize="14sp"
-                android:visibility="gone"
-                app:drawableStartCompat="@drawable/ic_z_check"
-                app:drawableTint="@color/status_live" />
-
-            <!-- ===== Scan ===== -->
+            <!-- ===== 1 · Scan ===== -->
             <LinearLayout
+                android:id="@+id/sec_start"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_z_card"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingHorizontal="20dp"
-                android:paddingTop="24dp"
-                android:paddingBottom="20dp">
+                android:orientation="vertical">
 
-                <FrameLayout
-                    android:layout_width="84dp"
-                    android:layout_height="84dp"
-                    android:background="@drawable/bg_z_bubble">
+                <TextView
+                    android:id="@+id/tv_paired"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_z_card"
+                    android:drawablePadding="12dp"
+                    android:paddingHorizontal="18dp"
+                    android:paddingVertical="14dp"
+                    android:text="@string/key_paired_note"
+                    android:textColor="@color/text_primary"
+                    android:textDirection="locale"
+                    android:textSize="14sp"
+                    android:visibility="gone"
+                    app:drawableStartCompat="@drawable/ic_z_check"
+                    app:drawableTint="@color/status_live" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_z_hero_card"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp"
+                    android:paddingTop="24dp"
+                    android:paddingBottom="20dp">
+
+                    <FrameLayout
+                        android:layout_width="84dp"
+                        android:layout_height="84dp"
+                        android:background="@drawable/bg_z_bubble">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_qr"
+                            app:tint="@color/brand_orange" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center"
+                        android:text="@string/kp_start_title"
+                        android:textColor="@color/text_primary"
+                        android:textDirection="locale"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center"
+                        android:text="@string/kp_start_body"
+                        android:textColor="@color/text_tertiary"
+                        android:textDirection="locale"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/btn_scan"
+                        style="@style/Z.Primary"
+                        android:layout_marginTop="16dp"
+                        android:text="@string/key_scan" />
+                </LinearLayout>
+
+                <!-- Already paired: test again, or type a changed password. -->
+                <LinearLayout
+                    android:id="@+id/paired_rows"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_z_card"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:id="@+id/row_retest"
+                        style="@style/Z.SetRow">
+
+                        <ImageView
+                            style="@style/Z.RowIcon"
+                            android:src="@drawable/ic_z_shield" />
+
+                        <LinearLayout style="@style/Z.RowText">
+
+                            <TextView
+                                style="@style/Z.RowTitle"
+                                android:text="@string/kp_retest"
+                                android:textSize="16sp" />
+
+                            <TextView
+                                style="@style/Z.RowSub"
+                                android:text="@string/kp_retest_sub"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <ImageView style="@style/Z.Chevron" />
+                    </LinearLayout>
+
+                    <View style="@style/Z.Divider" />
+
+                    <LinearLayout
+                        android:id="@+id/row_change_psw"
+                        style="@style/Z.SetRow">
+
+                        <ImageView
+                            style="@style/Z.RowIcon"
+                            android:src="@drawable/ic_z_lock" />
+
+                        <LinearLayout style="@style/Z.RowText">
+
+                            <TextView
+                                style="@style/Z.RowTitle"
+                                android:text="@string/kp_change_psw"
+                                android:textSize="16sp" />
+
+                            <TextView
+                                style="@style/Z.RowSub"
+                                android:text="@string/kp_change_psw_sub"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <ImageView style="@style/Z.Chevron" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- No card: the two codes by hand. The password is never asked for here. -->
+                <LinearLayout
+                    android:id="@+id/row_manual"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_z_card_ripple"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="64dp"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="10dp">
+
+                    <LinearLayout style="@style/Z.RowText">
+
+                        <TextView
+                            style="@style/Z.RowTitle"
+                            android:text="@string/kp_no_card"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            style="@style/Z.RowSub"
+                            android:text="@string/kp_no_card_sub"
+                            android:textSize="13sp" />
+                    </LinearLayout>
 
                     <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:id="@+id/iv_manual_chevron"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:importantForAccessibility="no"
+                        android:rotation="90"
+                        android:src="@drawable/ic_z_chevron"
+                        app:tint="@color/text_secondary" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/manual_form"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_z_card"
+                    android:orientation="vertical"
+                    android:padding="18dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/key_manual_where"
+                        android:textColor="@color/text_secondary"
+                        android:textDirection="locale"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:labelFor="@+id/et_pke_code"
+                        android:text="@string/key_pke_label"
+                        android:textColor="@color/text_primary"
+                        android:textDirection="locale"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/et_pke_code"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="6dp"
+                        android:autofillHints=""
+                        android:background="@drawable/bg_z_field"
+                        android:hint="@string/key_pke_hint"
+                        android:inputType="number"
+                        android:paddingHorizontal="14dp"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_secondary"
+                        android:textSize="16sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:labelFor="@+id/et_mcu"
+                        android:text="@string/key_mcu_label"
+                        android:textColor="@color/text_primary"
+                        android:textDirection="locale"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/et_mcu"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="6dp"
+                        android:autofillHints=""
+                        android:background="@drawable/bg_z_field"
+                        android:hint="@string/key_mcu_hint"
+                        android:inputType="textCapCharacters|textNoSuggestions"
+                        android:paddingHorizontal="14dp"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_secondary"
+                        android:textDirection="ltr"
+                        android:textSize="16sp" />
+
+                    <TextView
+                        android:id="@+id/btn_save"
+                        style="@style/Z.Primary"
+                        android:layout_marginTop="16dp"
+                        android:text="@string/kp_manual_next" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/row_psw_info"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_z_card"
+                    android:gravity="center_vertical"
+                    android:minHeight="64dp"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="10dp">
+
+                    <ImageView
+                        style="@style/Z.RowIcon"
+                        android:src="@drawable/ic_z_help"
+                        app:tint="@color/text_secondary" />
+
+                    <LinearLayout style="@style/Z.RowText">
+
+                        <TextView
+                            style="@style/Z.RowTitle"
+                            android:text="@string/kp_psw_q"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            style="@style/Z.RowSub"
+                            android:text="@string/kp_psw_q_sub"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ===== 2 · The test ===== -->
+            <LinearLayout
+                android:id="@+id/sec_try"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="4dp"
+                    android:text="@string/kp_try_title"
+                    android:textColor="@color/text_primary"
+                    android:textDirection="locale"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:paddingHorizontal="4dp"
+                    android:text="@string/kp_try_body"
+                    android:textColor="@color/text_secondary"
+                    android:textDirection="locale"
+                    android:textSize="15sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_z_card"
+                    android:orientation="vertical"
+                    android:paddingVertical="4dp">
+
+                    <include
+                        android:id="@+id/step_codes"
+                        layout="@layout/row_key_step" />
+
+                    <View style="@style/Z.Divider" />
+
+                    <include
+                        android:id="@+id/step_found"
+                        layout="@layout/row_key_step" />
+
+                    <View style="@style/Z.Divider" />
+
+                    <include
+                        android:id="@+id/step_none"
+                        layout="@layout/row_key_step" />
+
+                    <View style="@style/Z.Divider" />
+
+                    <include
+                        android:id="@+id/step_factory"
+                        layout="@layout/row_key_step" />
+
+                    <View style="@style/Z.Divider" />
+
+                    <include
+                        android:id="@+id/step_typed"
+                        layout="@layout/row_key_step" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_try_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:drawablePadding="10dp"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="6dp"
+                    android:text="@string/kp_safe_note"
+                    android:textColor="@color/text_secondary"
+                    android:textDirection="locale"
+                    android:textSize="13sp"
+                    app:drawableStartCompat="@drawable/ic_z_shield"
+                    app:drawableTint="@color/status_live" />
+
+                <TextView
+                    android:id="@+id/btn_try_again"
+                    style="@style/Z.Primary"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/kp_try_again"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/btn_try_later"
+                    style="@style/Z.Outline"
+                    android:text="@string/kp_later"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/btn_type_instead"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="6dp"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="@string/kp_type_instead"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- ===== 2b · The password, only when it is needed ===== -->
+            <LinearLayout
+                android:id="@+id/sec_psw"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="4dp"
+                    android:text="@string/kp_psw_title"
+                    android:textColor="@color/text_primary"
+                    android:textDirection="locale"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_psw_body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:paddingHorizontal="4dp"
+                    android:text="@string/kp_psw_body"
+                    android:textColor="@color/text_secondary"
+                    android:textDirection="locale"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:labelFor="@+id/et_psw"
+                    android:paddingHorizontal="4dp"
+                    android:text="@string/kp_psw_label"
+                    android:textColor="@color/text_primary"
+                    android:textDirection="locale"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_z_field"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/et_psw"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:autofillHints=""
+                        android:background="@android:color/transparent"
+                        android:hint="@string/kp_psw_hint"
+                        android:imeOptions="actionDone"
+                        android:inputType="textPassword"
+                        android:textAlignment="viewStart"
+                        android:paddingHorizontal="14dp"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_secondary"
+                        android:textSize="16sp" />
+
+                    <ImageView
+                        android:id="@+id/btn_psw_eye"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:contentDescription="@string/kp_psw_show"
+                        android:focusable="true"
+                        android:padding="13dp"
+                        android:src="@drawable/ic_z_eye"
+                        app:tint="@color/text_secondary" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_psw_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:paddingHorizontal="4dp"
+                    android:text="@string/kp_psw_local"
+                    android:textColor="@color/text_secondary"
+                    android:textDirection="locale"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/btn_psw_try"
+                    style="@style/Z.Primary"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/kp_psw_try" />
+
+                <TextView
+                    style="@style/Z.Section"
+                    android:text="@string/kp_dont_know" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_z_card"
+                    android:orientation="vertical"
+                    android:paddingVertical="4dp">
+
+                    <LinearLayout
+                        style="@style/Z.SetRow"
+                        android:background="@null">
+
+                        <ImageView
+                            style="@style/Z.RowIcon"
+                            android:src="@drawable/ic_z_phone" />
+
+                        <LinearLayout style="@style/Z.RowText">
+
+                            <TextView
+                                style="@style/Z.RowTitle"
+                                android:text="@string/kp_help_new"
+                                android:textSize="16sp" />
+
+                            <TextView
+                                style="@style/Z.RowSub"
+                                android:text="@string/kp_help_new_sub"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View style="@style/Z.Divider" />
+
+                    <LinearLayout
+                        style="@style/Z.SetRow"
+                        android:background="@null">
+
+                        <ImageView
+                            style="@style/Z.RowIcon"
+                            android:src="@drawable/ic_z_help" />
+
+                        <LinearLayout style="@style/Z.RowText">
+
+                            <TextView
+                                style="@style/Z.RowTitle"
+                                android:text="@string/kp_help_ask"
+                                android:textSize="16sp" />
+
+                            <TextView
+                                style="@style/Z.RowSub"
+                                android:text="@string/kp_help_ask_sub"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View style="@style/Z.Divider" />
+
+                    <LinearLayout
+                        android:id="@+id/row_skip"
+                        style="@style/Z.SetRow">
+
+                        <ImageView
+                            style="@style/Z.RowIcon"
+                            android:src="@drawable/ic_z_home" />
+
+                        <LinearLayout style="@style/Z.RowText">
+
+                            <TextView
+                                style="@style/Z.RowTitle"
+                                android:text="@string/kp_help_skip"
+                                android:textSize="16sp" />
+
+                            <TextView
+                                style="@style/Z.RowSub"
+                                android:text="@string/kp_help_skip_sub"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <ImageView style="@style/Z.Chevron" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ===== 3 · Done ===== -->
+            <LinearLayout
+                android:id="@+id/sec_done"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:layout_width="104dp"
+                    android:layout_height="104dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_z_done_ring">
+
+                    <ImageView
+                        android:layout_width="46dp"
+                        android:layout_height="46dp"
                         android:layout_gravity="center"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_qr"
-                        app:tint="@color/brand_orange" />
+                        android:src="@drawable/ic_z_key"
+                        app:tint="@color/status_live" />
                 </FrameLayout>
 
                 <TextView
@@ -95,171 +735,219 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:gravity="center"
-                    android:text="@string/key_scan"
+                    android:text="@string/kp_done_title"
                     android:textColor="@color/text_primary"
-                    android:textDirection="locale"
-                    android:textSize="22sp"
+                    android:textSize="26sp"
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tv_done_sub"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="4dp"
                     android:gravity="center"
-                    android:text="@string/key_scan_body"
-                    android:textColor="@color/text_tertiary"
-                    android:textDirection="locale"
+                    android:paddingHorizontal="12dp"
+                    android:text="@string/kp_done_factory"
+                    android:textColor="@color/text_secondary"
                     android:textSize="15sp" />
 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_z_card"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal"
+                    android:paddingVertical="14dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_stat_state"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/text_primary"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/kp_stat_state"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_stat_batt"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/text_primary"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/kp_stat_battery"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_stat_code"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/text_primary"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/kp_stat_code"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
                 <TextView
-                    android:id="@+id/btn_scan"
+                    style="@style/Z.Section"
+                    android:text="@string/kp_keep_close" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_z_card"
+                    android:orientation="vertical"
+                    android:paddingVertical="4dp">
+
+                    <LinearLayout
+                        style="@style/Z.SetRow"
+                        android:background="@null">
+
+                        <ImageView
+                            style="@style/Z.RowIcon"
+                            android:src="@drawable/ic_z_home" />
+
+                        <LinearLayout style="@style/Z.RowText">
+
+                            <TextView
+                                style="@style/Z.RowTitle"
+                                android:text="@string/kp_opt_home"
+                                android:textSize="16sp" />
+
+                            <TextView
+                                style="@style/Z.RowSub"
+                                android:text="@string/kp_opt_home_sub"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_z_check"
+                            app:tint="@color/status_live" />
+                    </LinearLayout>
+
+                    <View style="@style/Z.Divider" />
+
+                    <LinearLayout
+                        style="@style/Z.SetRow"
+                        android:background="@null">
+
+                        <ImageView
+                            style="@style/Z.RowIcon"
+                            android:src="@drawable/ic_z_phone" />
+
+                        <LinearLayout style="@style/Z.RowText">
+
+                            <TextView
+                                style="@style/Z.RowTitle"
+                                android:text="@string/kp_opt_widget"
+                                android:textSize="16sp" />
+
+                            <TextView
+                                style="@style/Z.RowSub"
+                                android:text="@string/kp_opt_widget_sub"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/btn_add_widget"
+                            android:layout_width="wrap_content"
+                            android:layout_height="44dp"
+                            android:layout_marginStart="8dp"
+                            android:background="@drawable/bg_z_pill"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:paddingHorizontal="18dp"
+                            android:text="@string/kp_opt_widget_add"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <View style="@style/Z.Divider" />
+
+                    <LinearLayout
+                        android:id="@+id/row_auth"
+                        style="@style/Z.SetRow">
+
+                        <ImageView
+                            style="@style/Z.RowIcon"
+                            android:src="@drawable/ic_z_shield" />
+
+                        <LinearLayout style="@style/Z.RowText">
+
+                            <TextView
+                                style="@style/Z.RowTitle"
+                                android:text="@string/kp_opt_auth"
+                                android:textSize="16sp" />
+
+                            <TextView
+                                style="@style/Z.RowSub"
+                                android:text="@string/kp_opt_auth_sub"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/sw_auth"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:clickable="false"
+                            android:focusable="false" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btn_done"
                     style="@style/Z.Primary"
-                    android:layout_marginTop="16dp"
-                    android:text="@string/key_scan" />
+                    android:layout_marginTop="18dp"
+                    android:text="@string/kp_done_ok" />
             </LinearLayout>
-
-            <!-- ===== By hand ===== -->
-            <LinearLayout
-                android:id="@+id/row_manual"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_z_card_ripple"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_vertical"
-                android:minHeight="60dp"
-                android:orientation="horizontal"
-                android:paddingHorizontal="18dp"
-                android:paddingVertical="10dp">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/key_manual_toggle"
-                    android:textColor="@color/text_primary"
-                    android:textDirection="locale"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <ImageView
-                    android:id="@+id/iv_manual_chevron"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:importantForAccessibility="no"
-                    android:rotation="90"
-                    android:src="@drawable/ic_z_chevron"
-                    app:tint="@color/text_secondary" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/manual_form"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_z_card"
-                android:orientation="vertical"
-                android:padding="18dp"
-                android:visibility="gone">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/key_manual_where"
-                    android:textColor="@color/text_secondary"
-                    android:textDirection="locale"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:labelFor="@+id/et_pke_code"
-                    android:text="@string/key_pke_label"
-                    android:textColor="@color/text_primary"
-                    android:textDirection="locale"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-                <EditText
-                    android:id="@+id/et_pke_code"
-                    android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:layout_marginTop="6dp"
-                    android:autofillHints=""
-                    android:background="@drawable/bg_z_field"
-                    android:hint="@string/key_pke_hint"
-                    android:inputType="number"
-                    android:paddingHorizontal="14dp"
-                    android:textColor="@color/text_primary"
-                    android:textColorHint="@color/text_secondary"
-                    android:textSize="16sp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:labelFor="@+id/et_mcu"
-                    android:text="@string/key_mcu_label"
-                    android:textColor="@color/text_primary"
-                    android:textDirection="locale"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-                <EditText
-                    android:id="@+id/et_mcu"
-                    android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:layout_marginTop="6dp"
-                    android:autofillHints=""
-                    android:background="@drawable/bg_z_field"
-                    android:hint="@string/key_mcu_hint"
-                    android:inputType="textNoSuggestions"
-                    android:paddingHorizontal="14dp"
-                    android:textColor="@color/text_primary"
-                    android:textColorHint="@color/text_secondary"
-                    android:textSize="16sp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:labelFor="@+id/et_psw"
-                    android:text="@string/key_psw_label"
-                    android:textColor="@color/text_primary"
-                    android:textDirection="locale"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-                <EditText
-                    android:id="@+id/et_psw"
-                    android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:layout_marginTop="6dp"
-                    android:autofillHints=""
-                    android:background="@drawable/bg_z_field"
-                    android:inputType="textNoSuggestions"
-                    android:paddingHorizontal="14dp"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="@string/key_psw_hint"
-                    android:textColor="@color/text_secondary"
-                    android:textDirection="locale"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:id="@+id/btn_save"
-                    style="@style/Z.Outline"
-                    android:layout_marginTop="16dp"
-                    android:text="@string/key_save"
-                    android:textStyle="bold" />
-            </LinearLayout>
-        </LinearLayout>
+        </FrameLayout>
     </ScrollView>
 </LinearLayout>

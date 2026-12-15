@@ -187,26 +187,140 @@ object PkeCommand {
             else -> Failure.NO_LINK
         }, null)
         try {
-            val challenge = ask(link, pke, PkeBattery.frame(pke, PkeBattery.Query.HANDSHAKE), "008", null, 6_000)
-                ?: return Result(false, Failure.NO_CHALLENGE, null)
-            val volts = PkeBattery.voltsFrom(challenge)
-            val p = challenge.trim().removeSuffix("#").split(",")
-            val i = p.indexOf("008")
-            val nonce = p.getOrNull(i + 1)?.trim()?.removePrefix("0x").orEmpty()
-            val tok = token(mcuId, pke, btPsw, nonce) ?: return Result(false, Failure.NO_TOKEN, volts)
-            val bytes = frame(pke, action, tok)
-            val ack = ask(link, pke, bytes, "001", action, 8_000) ?: return Result(false, Failure.NO_ACK, volts)
-            if (ackFrom(ack, action) != true) {
-                log("the bike refused ${action.name.lowercase()} — MCU ID / Bluetooth password wrong?")
-                return Result(false, Failure.REFUSED, volts)
+            val x = exchange(link, pke, mcuId, btPsw, action)
+            if (x.failure != null) {
+                if (x.failure == Failure.REFUSED) log("the bike refused ${action.name.lowercase()} — MCU ID / Bluetooth password wrong?")
+                return Result(false, x.failure, x.volts)
             }
             action.lockValue?.let { locked ->
-                PkeBattery.save(ctx, PkeBattery.Reading(volts, locked, System.currentTimeMillis()))
+                PkeBattery.save(ctx, PkeBattery.Reading(x.volts, locked, System.currentTimeMillis()))
             }
-            log("${action.name.lowercase()} ok${volts?.let { " · battery %.1f V".format(it) } ?: ""}")
-            return Result(true, null, volts)
+            log("${action.name.lowercase()} ok${x.volts?.let { " · battery %.1f V".format(it) } ?: ""}")
+            return Result(true, null, x.volts)
         } finally {
             runCatching { link.gatt.disconnect() }; runCatching { link.gatt.close() }
+        }
+    }
+
+    /** One challenge-and-command round on an open link: null [failure] means the bike took it. */
+    private class Exchange(val failure: Failure?, val volts: Float?)
+
+    private fun exchange(link: PkeBattery.Link, pke: String, mcuId: String, btPsw: String, action: Action): Exchange {
+        val challenge = ask(link, pke, PkeBattery.frame(pke, PkeBattery.Query.HANDSHAKE), "008", null, 6_000)
+            ?: return Exchange(Failure.NO_CHALLENGE, null)
+        val volts = PkeBattery.voltsFrom(challenge)
+        val p = challenge.trim().removeSuffix("#").split(",")
+        val i = p.indexOf("008")
+        val nonce = p.getOrNull(i + 1)?.trim()?.removePrefix("0x").orEmpty()
+        val tok = token(mcuId, pke, btPsw, nonce) ?: return Exchange(Failure.NO_TOKEN, volts)
+        val ack = ask(link, pke, frame(pke, action, tok), "001", action, 8_000) ?: return Exchange(Failure.NO_ACK, volts)
+        return Exchange(if (ackFrom(ack, action) == true) null else Failure.REFUSED, volts)
+    }
+
+    // ── finding the Bluetooth password (pairing): the rider is only asked when the bike says no
+
+    /** Where [findPassword] is, for the pairing screen's checklist. */
+    enum class TryStage { FOUND, NO_PASSWORD, FACTORY_PASSWORD, TYPED }
+
+    enum class TryState { RUNNING, OK, REFUSED }
+
+    /** A password to try, and which checklist line it belongs to. */
+    internal data class Candidate(val stage: TryStage, val psw: String)
+
+    /** [failure] null = [psw] works and is saved; REFUSED = every candidate was turned down. */
+    class Found(val failure: Failure?, val stage: TryStage?, val volts: Float?, val locked: Boolean?)
+
+    /**
+     * What pairing tries, in order. With nothing [typed]: no password (boxes never bound by the
+     * newer official app), then the last 6 digits of the PKE code — the password the official app
+     * itself sets at bind time (BindMotorActivity) — then whatever was [stored] before, if it is
+     * neither of those. A [typed] password is tried alone.
+     */
+    internal fun candidates(pke: String, typed: String, stored: String = ""): List<Candidate> {
+        if (typed.isNotBlank()) return listOf(Candidate(TryStage.TYPED, typed.trim()))
+        val out = mutableListOf(Candidate(TryStage.NO_PASSWORD, ""))
+        if (pke.length >= 6) out += Candidate(TryStage.FACTORY_PASSWORD, pke.takeLast(6))
+        val old = stored.trim()
+        if (old.isNotEmpty() && out.none { it.psw == old }) out += Candidate(TryStage.TYPED, old)
+        return out
+    }
+
+    /**
+     * The command a password is tested with: the one that leaves the bike as it is. A locked (or
+     * unreadable) bike is told to lock, an unlocked one to unlock — so nothing opens or shuts
+     * because the phone was pairing.
+     */
+    internal fun testAction(locked: Boolean?): Action = if (locked == false) Action.UNLOCK else Action.LOCK
+
+    /**
+     * Tries each of [candidates] against the bike and keeps the first one it accepts (blocking:
+     * call it off the main thread). A refusal changes nothing on the bike and there is no lockout
+     * (RE notes §6), so trying is safe. [onStage] reports progress from this thread.
+     */
+    fun findPassword(ctx: Context, typed: String, onStage: (TryStage, TryState) -> Unit): Found {
+        val pke = PkeBattery.code(ctx)
+        if (pke.length < 8) return Found(Failure.NO_CODE, null, null, null)
+        val mcuId = mcu(ctx)
+        if (hexToBytes(mcuId)?.size != 16) return Found(Failure.NO_MCU, null, null, null)
+        if (Build.VERSION.SDK_INT >= 31 && listOf(android.Manifest.permission.BLUETOOTH_SCAN, android.Manifest.permission.BLUETOOTH_CONNECT)
+                .any { ContextCompat.checkSelfPermission(ctx, it) != PackageManager.PERMISSION_GRANTED }) {
+            return Found(Failure.NO_PERMISSION, null, null, null)
+        }
+        val adapter = ctx.getSystemService(BluetoothManager::class.java)?.adapter
+        if (adapter == null || !adapter.isEnabled) return Found(Failure.BLUETOOTH_OFF, null, null, null)
+
+        fun open(): PkeBattery.Link? = PkeBattery.connect(ctx, adapter, pke).link
+        fun close(l: PkeBattery.Link?) { l ?: return; runCatching { l.gatt.disconnect() }; runCatching { l.gatt.close() } }
+
+        log("pairing: looking for the Bluetooth password of PKE …${pke.takeLast(4)}")
+        onStage(TryStage.FOUND, TryState.RUNNING)
+        var link = open() ?: return Found(Failure.NOT_FOUND, null, null, null)
+        var volts: Float? = null
+        var refusals = 0
+        var silences = 0
+        try {
+            val locked = ask(link, pke, PkeBattery.frame(pke, PkeBattery.Query.STATUS), "001", null, 4_000)
+                ?.let { PkeBattery.lockedFrom(it) }
+            val action = testAction(locked)
+            onStage(TryStage.FOUND, TryState.OK)
+            for (c in candidates(pke, typed, psw(ctx))) {
+                onStage(c.stage, TryState.RUNNING)
+                var x = exchange(link, pke, mcuId, c.psw, action)
+                // A box that went quiet after a refusal gets one fresh connection before giving up.
+                if (x.failure == Failure.NO_CHALLENGE || x.failure == Failure.NO_ACK) {
+                    close(link)
+                    link = open() ?: return Found(Failure.NO_LINK, c.stage, volts, locked)
+                    x = exchange(link, pke, mcuId, c.psw, action)
+                }
+                volts = x.volts ?: volts
+                when (x.failure) {
+                    null -> {
+                        setPsw(ctx, c.psw)
+                        PkeBattery.save(ctx, PkeBattery.Reading(volts, action.lockValue, System.currentTimeMillis()))
+                        log("pairing: the bike accepted ${c.stage.name.lowercase()}")
+                        onStage(c.stage, TryState.OK)
+                        return Found(null, c.stage, volts, action.lockValue)
+                    }
+                    Failure.REFUSED -> {
+                        refusals++
+                        log("pairing: the bike refused ${c.stage.name.lowercase()}")
+                        onStage(c.stage, TryState.REFUSED)
+                    }
+                    // Challenged twice and never answered the command: some boxes may say no by
+                    // saying nothing, so this one counts as turned down and the next is tried.
+                    Failure.NO_ACK -> {
+                        silences++
+                        log("pairing: no answer to ${c.stage.name.lowercase()} — moving on")
+                        onStage(c.stage, TryState.REFUSED)
+                    }
+                    else -> return Found(x.failure, c.stage, volts, locked)
+                }
+            }
+            // Nothing but silence is a bad link, not a password problem: don't ask for one.
+            if (refusals == 0 && silences > 0) return Found(Failure.NO_ACK, null, volts, locked)
+            return Found(Failure.REFUSED, null, volts, locked)
+        } finally {
+            close(link)
         }
     }
 

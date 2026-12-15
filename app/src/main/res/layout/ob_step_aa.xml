@@ -130,6 +130,16 @@
     </ScrollView>
 
     <TextView
+        android:id="@+id/ob_aa_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="@string/ob_aa_checking"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp" />
+
+    <TextView
         android:id="@+id/ob_aa_open"
         style="@style/Z.Primary"
         android:layout_marginTop="10dp"
@@ -138,5 +148,5 @@
     <TextView
         android:id="@+id/ob_aa_next"
         style="@style/Z.Outline"
-        android:text="@string/z_done_next" />
+        android:text="@string/ob_aa_done" />
 </LinearLayout>

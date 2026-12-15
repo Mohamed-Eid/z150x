@@ -184,6 +184,10 @@
                 android:paddingEnd="20dp"
                 android:paddingBottom="12dp">
 
+                <include layout="@layout/card_setup_home" />
+
+                <include layout="@layout/card_key_home" />
+
                 <LinearLayout
                     android:id="@+id/hus_banner"
                     android:layout_width="match_parent"
@@ -720,69 +724,6 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="@string/z_controls_sub"
-                            android:textColor="@color/text_secondary"
-                            android:textDirection="locale"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:importantForAccessibility="no"
-                        android:scaleX="@integer/z_mirror"
-                        android:src="@drawable/ic_z_chevron"
-                        app:tint="@color/text_secondary" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/card_keyless"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_z_card_ripple"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingStart="16dp"
-                    android:paddingTop="14dp"
-                    android:paddingEnd="16dp"
-                    android:paddingBottom="14dp">
-
-                    <FrameLayout
-                        android:layout_width="46dp"
-                        android:layout_height="46dp"
-                        android:background="@drawable/bg_z_bubble">
-
-                        <ImageView
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_z_key"
-                            app:tint="@color/brand_orange" />
-                    </FrameLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="14dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/z_keyless"
-                            android:textColor="@color/text_primary"
-                            android:textDirection="locale"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/z_keyless_sub"
                             android:textColor="@color/text_secondary"
                             android:textDirection="locale"
                             android:textSize="13sp" />

@@ -138,6 +138,7 @@ object PkeBattery {
         val c = cleanCode(code)
         val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         if (c != p.getString(KEY_CODE, "")) p.edit().putString(KEY_CODE, c).remove(KEY_MAC).apply()
+        KeyWidget.refresh(ctx)
     }
 
     fun last(ctx: Context): Reading? {
@@ -155,6 +156,8 @@ object PkeBattery {
             if (r.volts != null) putFloat(KEY_VOLTS, r.volts) else remove(KEY_VOLTS)
             if (r.locked != null) putBoolean(KEY_LOCKED, r.locked) else remove(KEY_LOCKED)
         }.apply()
+        // The home-screen key shows this reading too.
+        KeyWidget.refresh(ctx)
     }
 
     // ── the read (blocking: call it off the main thread)
