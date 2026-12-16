@@ -94,7 +94,7 @@
     <string name="main_stop">Stop</string>
     <string name="main_setup">Setup</string>
     <string name="main_trip">Trip</string>
-    <string name="qr_point_the_camera_at_the_bike_s_motoplay_qr_if_it">Point the camera at the pairing code on the dash\n\nOn the Z150X: hold ▲ until the code appears. If it won\'t scan, enter the Wi‑Fi manually.</string>
+    <string name="qr_point_the_camera_at_the_bike_s_motoplay_qr_if_it">Point the camera at the pairing code on the dash\n\nOn the Z150X: press SET (the upper button on the left handlebar), open Interface and choose style 3 (the map). If it won\'t scan, enter the Wi‑Fi manually.</string>
     <string name="qr_1x" translatable="false">1x</string>
     <string name="qr_2x" translatable="false">2x</string>
     <string name="qr_3x" translatable="false">3x</string>

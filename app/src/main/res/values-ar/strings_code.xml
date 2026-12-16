@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- User-visible text moved out of Kotlin code (code_ prefix). -->
 <resources>
-    <string name="code_qr_hint_scooter_key">ده QR مفتاح السكوتر، مش QR الشاشة. استخدمه من «مفتاح السكوتر». وعشان توصّل الشاشة، دوس مطوّل على ▲ لحد ما كود الربط يظهر</string>
-    <string name="code_qr_hint_morini">الكود ده مفيهوش بيانات الواي فاي — طلّع كود الربط على الشاشة بدل منه (دوس مطوّل على ▲)</string>
-    <string name="code_qr_hint_bike_info">الكود ده بيانات السكوتر (اللون/رقم الشاسيه)، مش كود الربط — دوس مطوّل على ▲ في الشاشة عشان يظهر كود الربط</string>
-    <string name="code_qr_hint_carbit_download">ده كود تنزيل تطبيق Carbit، مش كود الربط — دوس مطوّل على ▲ في الشاشة لحد ما كود الربط بتاع الواي فاي يظهر</string>
+    <string name="code_qr_hint_scooter_key">ده QR مفتاح السكوتر، مش QR الشاشة. استخدمه من «مفتاح السكوتر». وعشان توصّل الشاشة: دوس على SET، وبعدين Interface ← ستايل 3</string>
+    <string name="code_qr_hint_morini">الكود ده مفيهوش بيانات الواي فاي — طلّع كود الربط على الشاشة بدل منه (دوس على SET، وبعدين Interface ← ستايل 3)</string>
+    <string name="code_qr_hint_bike_info">الكود ده بيانات السكوتر (اللون/رقم الشاسيه)، مش كود الربط. من السكوتر: دوس على SET، وبعدين Interface ← ستايل 3</string>
+    <string name="code_qr_hint_carbit_download">ده كود تنزيل تطبيق Carbit، مش كود الربط. من السكوتر: دوس على SET، وبعدين Interface ← ستايل 3</string>
     <string name="code_qr_hint_carbit_hotspot">الشاشة دي بتتوصل بنقطة الاتصال (هوت سبوت) بتاعة موبايلك — شغّل الهوت سبوت بنفس الـSSID والباسورد اللي على الشاشة، وبعدين دوس وصّل</string>
     <string name="code_qr_hint_carbit_id">ده كود تعريف Carbit — شغّل نقطة الاتصال (هوت سبوت) بالـSSID والباسورد اللي على الشاشة، وبعدين دوس وصّل</string>
-    <string name="code_qr_hint_download_app">ده كود تنزيل تطبيق، مش كود الربط — دوس مطوّل على ▲ في الشاشة عشان يظهر كود الربط، أو اكتب اسم واي فاي السكوتر والباسورد بإيدك</string>
-    <string name="code_qr_hint_url">الكود ده لينك ومفيهوش بيانات الواي فاي — دوس مطوّل على ▲ في الشاشة عشان يظهر كود الربط، أو شغّل الهوت سبوت لو الشاشة طالبة كده</string>
+    <string name="code_qr_hint_download_app">ده كود تنزيل تطبيق، مش كود الربط. من السكوتر: دوس على SET، وبعدين Interface ← ستايل 3. أو اكتب اسم واي فاي السكوتر والباسورد بإيدك</string>
+    <string name="code_qr_hint_url">الكود ده لينك ومفيهوش بيانات الواي فاي. من السكوتر: دوس على SET، وبعدين Interface ← ستايل 3. أو شغّل الهوت سبوت لو الشاشة طالبة كده</string>
     <string name="code_crash_recovery_msg">تطبيق Z150X اتقفل فجأة المرة اللي فاتت. السجل وتقرير العطل اتحفظوا — افتح التشخيص ودوس «شارك السجل» عشان نعرف إيه اللي حصل.</string>
     <string name="code_btn_share_logs">شارك السجل</string>
     <string name="code_btn_keep_logs">سيب السجل</string>

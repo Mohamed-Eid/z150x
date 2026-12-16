@@ -106,8 +106,8 @@
     <string name="key_pairing_title">اقتران المفتاح</string>
     <string name="key_paired_note">الاقتران محفوظ. ممكن تعمل سكان تاني أو تعدّل الأكواد من تحت.</string>
     <string name="key_scan">اعمل سكان للـQR</string>
-    <string name="key_scan_body">الـQR اللي على شاشة السكوتر نفسها، في الإعدادات ← «المعلومات» — نفس اللي تطبيق Zontes Smart بيعمله سكان لما يضيفه. كل حاجة هتتملى لوحدها.</string>
-    <string name="key_wrong_qr">ده مش QR المفتاح. اعمل سكان للـQR اللي في الإعدادات ← «المعلومات» على شاشة السكوتر — مش الـQR بتاع توصيل الشاشة.</string>
+    <string name="key_scan_body">من السكوتر: دوس على SET (الزرار اللي فوق في الهاندل الشمال)، وادخل على Information، وبعدين الصفحة التانية. الـQR جنب «PKE Error». كل حاجة هتتملى لوحدها.</string>
+    <string name="key_wrong_qr">ده مش QR المفتاح. من شاشة السكوتر افتح Information ← الصفحة التانية (جنب «PKE Error») — مش الـQR بتاع توصيل الشاشة.</string>
     <string name="key_manual_toggle">معندكش الكود؟ اكتبهم بنفسك</string>
     <string name="key_manual_where">كود PKE وكود MCU الاتنين موجودين في تطبيق Zontes Smart ← إدارة المركبة، تحت السكوتر.</string>
     <string name="key_pke_label">كود PKE</string>

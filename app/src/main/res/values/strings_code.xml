@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- User-visible text moved out of Kotlin code (code_ prefix). -->
 <resources>
-    <string name="code_qr_hint_scooter_key">That is the scooter key QR, not the screen\'s. Use it in «Scooter key». To connect the screen, hold ▲ on the dash to show the pairing QR</string>
-    <string name="code_qr_hint_morini">This QR has no Wi‑Fi details — show the pairing QR on the dash instead (hold ▲)</string>
-    <string name="code_qr_hint_bike_info">That QR is bike info (colour/VIN), not the pairing QR — hold ▲ on the dash to show the pairing QR</string>
-    <string name="code_qr_hint_carbit_download">That is the Carbit app-download QR, not the pairing QR — hold ▲ on the dash until the Wi‑Fi pairing QR shows</string>
+    <string name="code_qr_hint_scooter_key">That is the scooter key QR, not the screen\'s. Use it in «Scooter key». To connect the screen: press SET, then Interface → style 3</string>
+    <string name="code_qr_hint_morini">This QR has no Wi‑Fi details — show the pairing QR on the dash instead (press SET, then Interface → style 3)</string>
+    <string name="code_qr_hint_bike_info">That QR is bike info (colour/VIN), not the pairing QR. On the dash: press SET, then Interface → style 3</string>
+    <string name="code_qr_hint_carbit_download">That is the Carbit app-download QR, not the pairing QR. On the dash: press SET, then Interface → style 3</string>
     <string name="code_qr_hint_carbit_hotspot">This dash joins your phone hotspot — turn on the hotspot with the SSID/password shown on the dash, then tap Connect</string>
     <string name="code_qr_hint_carbit_id">Carbit ID QR — turn on the phone hotspot with the SSID/password on the dash, then tap Connect</string>
-    <string name="code_qr_hint_download_app">That is an app-download QR, not the pairing QR — hold ▲ on the dash to show the pairing QR, or add the bike Wi‑Fi name and password by hand</string>
-    <string name="code_qr_hint_url">That QR is a web link with no Wi‑Fi details — hold ▲ on the dash to show the pairing QR, or turn on your hotspot if the dash asks for it</string>
+    <string name="code_qr_hint_download_app">That is an app-download QR, not the pairing QR. On the dash: press SET, then Interface → style 3. Or add the bike Wi‑Fi name and password by hand</string>
+    <string name="code_qr_hint_url">That QR is a web link with no Wi‑Fi details. On the dash: press SET, then Interface → style 3. Or turn on your hotspot if the dash asks for it</string>
     <string name="code_crash_recovery_msg">Z150X closed unexpectedly last time. The log and crash report were saved — open Diagnostics and tap Share log so we can see what happened.</string>
     <string name="code_btn_share_logs">Share log</string>
     <string name="code_btn_keep_logs">Keep log</string>

@@ -48,7 +48,8 @@ Privacy: no account, no ads, no analytics; see [PRIVACY.md](PRIVACY.md).
    3. **Android Auto developer switch** (one time): Android Auto settings → tap **Version** 10
       times → ⋮ → **Developer settings** → turn on **Unknown sources**, then ⋮ →
       **Start head unit server**.
-   4. Scan the dash: turn the key, **hold ▲** until the pairing QR shows, scan it.
+   4. Scan the dash: turn the key, **press SET** (upper button, left handlebar) to open the dash menu,
+      then **Interface** → **style 3** (the map). Scan the QR it shows.
 
 **After every phone restart or Android Auto update**, open Android Auto → ⋮ →
 **Start head unit server** again. Android Auto doesn't let other apps start it; Home shows a

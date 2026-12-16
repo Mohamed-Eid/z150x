@@ -49,8 +49,8 @@ Today: %2$d min door to door · usual: %3$d min.</string>
     <string name="nearby_upfront_body">To reach the dash (its Wi‑Fi and Bluetooth), Android asks for «Nearby devices». The app doesn\'t use it for anything else.</string>
     <string name="nearby_upfront_ok">Continue</string>
     <string name="nearby_upfront_later">Later</string>
-    <string name="conn_detail_dash_no_media">The dash isn\'t asking for the picture: bring up its pairing code (hold ▲) and tap Connect (if it still won\'t, switch the ignition off and on)</string>
-    <string name="conn_detail_dash_no_media_retry">Waiting for the dash: bring up its pairing code (hold ▲)</string>
+    <string name="conn_detail_dash_no_media">The dash isn\'t asking for the picture: bring up its pairing code (press SET, then Interface → style 3) and tap Connect (if it still won\'t, switch the ignition off and on)</string>
+    <string name="conn_detail_dash_no_media_retry">Waiting for the dash: bring up its pairing code (press SET, then Interface → style 3)</string>
     <string name="ext_control_title">Remote with Key Mapper or Tasker</string>
     <string name="ext_control_desc">For a handlebar remote that only drives Android Auto (the intercom keeps the music): in Key Mapper (Play Store), turn on Expert mode with Shizuku so it works with the screen off, and map each button to the action Intent → Broadcast receiver with one of these names. Z150X only obeys them while Android Auto is on the dash. Tasker and MacroDroid work too.</string>
     <string name="ext_control_switch">Accept actions from other apps</string>
@@ -108,8 +108,8 @@ Today: %2$d min door to door · usual: %3$d min.</string>
     <string name="key_pairing_title">Key pairing</string>
     <string name="key_paired_note">Pairing saved. You can scan again or edit the codes below.</string>
     <string name="key_scan">Scan the bike\'s QR</string>
-    <string name="key_scan_body">The QR on the scooter\'s own screen, under Settings → Information — the same one the Zontes Smart app scans to add it. Everything fills in by itself.</string>
-    <string name="key_wrong_qr">That\'s not the key QR. Use the one on the scooter\'s screen under Settings → Information — not the QR that connects the screen to Android Auto.</string>
+    <string name="key_scan_body">On the scooter: press SET (the upper button on the left handlebar), open Information, then go to its second page. The QR is beside «PKE Error». Everything fills in by itself.</string>
+    <string name="key_wrong_qr">That\'s not the key QR. On the scooter, open Information → second page (beside «PKE Error») — not the QR that connects the screen to Android Auto.</string>
     <string name="key_manual_toggle">No QR at hand? Type the codes</string>
     <string name="key_manual_where">The PKE code and the MCU ID are both shown in Zontes Smart → vehicle management, under the bike.</string>
     <string name="key_pke_label">PKE code</string>

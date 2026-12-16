@@ -125,7 +125,7 @@
     <string name="z_ob_scan">SCAN THE DASH.</string>
     <string name="z_ob_scan_sub">Switch the bike on and bring up the pairing code on the dash. You only do this once.</string>
     <string name="z_scan_step1">Turn the key and wait for the dash</string>
-    <string name="z_scan_step2">Hold ▲ until the code appears</string>
+    <string name="z_scan_step2">Press SET (the upper button on the left handlebar), open Interface and choose style 3 (the map)</string>
     <string name="z_scan_start">Open the camera</string>
     <string name="z_scan_later">I\'ll do it later</string>
 

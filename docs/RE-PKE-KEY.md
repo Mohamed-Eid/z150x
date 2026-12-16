@@ -79,9 +79,10 @@ Two details the decompile makes obvious only if you read it twice:
 | MCU ID | factory serial of the box's microcontroller (32 hex) — the per-bike crypto secret | bind QR field 7; same screen in the official app |
 | BT password | pairing password set in the official app (≥6 chars) | the rider's own; empty = old token variant |
 
-No card ships with the scooter: the bind QR is shown on the dash itself, under Settings →
-Information (told by the owner, 2026-12-15). It is a different QR from the one that pairs the dash
-with Android Auto (hold ▲).
+No card ships with the scooter: the bind QR is shown on the dash itself. Press SET (upper button, left handlebar) →
+main menu → Information → second page, beside «PKE Error». The QR that pairs the dash with Android
+Auto is a different one: main menu → Interface → style 3 (the map). Both seen on the owner's videos,
+2026-12-16. That second screen says to scan with the Zontes Smart app, so riders mix the two up.
 
 The **bind QR** the official app scans at add-vehicle time is semicolon-separated
 (`BindMotorActivity` "scandata", split on `BaseHolder.SEPARATOR`):

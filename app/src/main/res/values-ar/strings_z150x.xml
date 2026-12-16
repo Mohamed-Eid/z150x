@@ -116,7 +116,7 @@
     <string name="z_ob_scan">اعمل سكان للـQR</string>
     <string name="z_ob_scan_sub">شغّل السكوتر وطلّع كود الربط على الشاشة. هتعملها مرة واحدة بس.</string>
     <string name="z_scan_step1">دوّر المفتاح واستنى الشاشة تفتح</string>
-    <string name="z_scan_step2">دوس مطوّل على زرار ▲ لحد ما الكود يظهر</string>
+    <string name="z_scan_step2">دوس على SET (الزرار اللي فوق في الهاندل الشمال)، وادخل على Interface واختار ستايل 3 (الخريطة)</string>
     <string name="z_scan_start">افتح الكاميرا</string>
     <string name="z_scan_later">بعدين</string>
 
@@ -140,11 +140,11 @@
     <string name="conn_detail_need_nearby">اسمح بالأجهزة القريبة — أندرويد أوتو محتاجها عشان يشتغل على الشاشة</string>
     <string name="conn_detail_need_bt_on">شغّل البلوتوث — أندرويد أوتو محتاجه عشان يشتغل على الشاشة</string>
     <string name="conn_detail_wifi_off">الواي فاي في الموبايل مقفول — افتحه عشان توصّل</string>
-    <string name="conn_detail_bike_wifi_not_found">مش لاقي واي فاي السكوتر: شغّل السكوتر وطلّع كود الربط على الشاشة (دوس مطوّل على ▲)، وبعدين وصّل</string>
+    <string name="conn_detail_bike_wifi_not_found">مش لاقي واي فاي السكوتر: شغّل السكوتر وطلّع كود الربط على الشاشة (دوس على SET، وبعدين Interface ← ستايل 3)، وبعدين وصّل</string>
     <string name="conn_detail_aa_not_started">أندرويد أوتو ماشتغلش. افتح أندرويد أوتو، دوس على Version 10 مرات، وبعدين ⋮ ← Start head unit server، وجرّب توصّل تاني.</string>
     <string name="conn_detail_aa_dropped">أندرويد أوتو اشتغل وبعدين وقع. واي فاي السكوتر شغال — دوس وصّل تاني.</string>
-    <string name="conn_detail_dash_no_media">الشاشة مش طالبة الصورة: طلّع كود الربط على الشاشة ودوس وصّل (لو لسه، اقفل المفتاح وافتحه تاني)</string>
-    <string name="conn_detail_dash_no_media_retry">مستني الشاشة: طلّع كود الربط عليها</string>
+    <string name="conn_detail_dash_no_media">الشاشة مش طالبة الصورة: طلّع كود الربط على الشاشة (دوس على SET، وبعدين Interface ← ستايل 3) ودوس وصّل (لو لسه، اقفل المفتاح وافتحه تاني)</string>
+    <string name="conn_detail_dash_no_media_retry">مستني الشاشة: طلّع كود الربط عليها (دوس على SET، وبعدين Interface ← ستايل 3)</string>
 
     <!-- Rides: naming from the map, save failure, map attribution -->
     <string name="z_set_name_rides">سمّي مشاويري من الخريطة</string>

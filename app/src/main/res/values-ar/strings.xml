@@ -89,7 +89,7 @@
     <string name="main_stop">وقّف</string>
     <string name="main_setup">الإعداد</string>
     <string name="main_trip">المشوار</string>
-    <string name="qr_point_the_camera_at_the_bike_s_motoplay_qr_if_it">وجّه الكاميرا على كود الربط اللي على الشاشة\n\nفي الـZ150X: دوس مطوّل على ▲ لحد ما الكود يظهر. لو السكان مش راضي يشتغل، اكتب الواي فاي يدوي.</string>
+    <string name="qr_point_the_camera_at_the_bike_s_motoplay_qr_if_it">وجّه الكاميرا على كود الربط اللي على الشاشة\n\nفي الـZ150X: دوس على SET (الزرار اللي فوق في الهاندل الشمال)، وادخل على Interface واختار ستايل 3 (الخريطة). لو السكان مش راضي يشتغل، اكتب الواي فاي يدوي.</string>
     <string name="margins_screen_margins">هوامش الشاشة</string>
     <string name="margins_inset_android_auto_from_each_edge_of_the_dash_pi">بعّد أندرويد أوتو عن كل حافة من حواف الشاشة (بالبكسل).</string>
     <string name="margins_top">فوق</string>
