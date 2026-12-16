@@ -79,4 +79,23 @@ class PkeBatteryTest {
         c.append(",129#AT+SET_PARAM_OK\r\n")
         assertEquals(listOf("*AT,x,y,008,129#", "AT+SET_PARAM_OK"), PkeBattery.takeFrames(c))
     }
+
+    @Test fun aWriteThePhoneForbidsDoesNotCrash() {
+        assertEquals(PkeBattery.Sent.OK, PkeBattery.attempt { true })
+        assertEquals(PkeBattery.Sent.REFUSED, PkeBattery.attempt { false })
+        // OPPO CPH2235, Android 13 (crash log of 15 Dec 2026).
+        assertEquals(PkeBattery.Sent.BLOCKED, PkeBattery.attempt { throw SecurityException("Need BLUETOOTH PRIVILEGED permission") })
+    }
+
+    @Test fun aBlockedRoundIsTriedOnceMoreAndNoMore() {
+        var rounds = 0
+        assertEquals("ok", PkeBattery.retryIfBlocked({ it == "blocked" }) { if (++rounds == 1) "blocked" else "ok" })
+        assertEquals(2, rounds)
+        rounds = 0
+        assertEquals("blocked", PkeBattery.retryIfBlocked({ it == "blocked" }) { rounds++; "blocked" })
+        assertEquals(2, rounds)
+        rounds = 0
+        assertEquals("ok", PkeBattery.retryIfBlocked({ it == "blocked" }) { rounds++; "ok" })
+        assertEquals(1, rounds)
+    }
 }

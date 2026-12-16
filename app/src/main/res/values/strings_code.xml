@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- User-visible text moved out of Kotlin code (code_ prefix). -->
 <resources>
+    <string name="code_qr_hint_scooter_key">That is the scooter key QR, not the screen\'s. Use it in «Scooter key». To connect the screen, hold ▲ on the dash to show the pairing QR</string>
     <string name="code_qr_hint_morini">This QR has no Wi‑Fi details — show the pairing QR on the dash instead (hold ▲)</string>
     <string name="code_qr_hint_bike_info">That QR is bike info (colour/VIN), not the pairing QR — hold ▲ on the dash to show the pairing QR</string>
     <string name="code_qr_hint_carbit_download">That is the Carbit app-download QR, not the pairing QR — hold ▲ on the dash until the Wi‑Fi pairing QR shows</string>

@@ -248,6 +248,7 @@ data class QrData(
          * Hint for failed scans (vehicle-info QR, app-download QR, etc.) — not a pairing code.
          */
         fun parseFailureHint(raw: String): String? = when (parseFailureHintRes(raw)) {
+            R.string.code_qr_hint_scooter_key -> "that is the scooter-key QR (Settings → Information), not the Wi‑Fi pairing QR"
             R.string.code_qr_hint_morini -> "Moto Morini QR has no Wifi= field — open the phone-link / MotoFun QR on the dash"
             R.string.code_qr_hint_bike_info -> "that QR is bike info (color/VIN), not Wi‑Fi pairing — show the pairing QR on the dash"
             R.string.code_qr_hint_carbit_download -> "that is the Carbit app-download QR, not pairing — show the Wi-Fi pairing QR (SSID + password) on the dash"
@@ -263,6 +264,7 @@ data class QrData(
         fun parseFailureHintRes(raw: String): Int? {
             val t = raw.trim()
             when {
+                PkeCommand.bindQr(t) != null -> return R.string.code_qr_hint_scooter_key
                 t.contains("motomorini.com", ignoreCase = true) &&
                     !t.contains("Wifi=", ignoreCase = true) ->
                     return R.string.code_qr_hint_morini

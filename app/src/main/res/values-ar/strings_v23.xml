@@ -68,6 +68,7 @@
     <string name="pke_bt_off">البلوتوث مقفول — شغّله وجرّب تاني.</string>
     <string name="pke_fail_no_code">لسه مفيش كود PKE.</string>
     <string name="pke_fail_not_found">مش لاقي علبة المفتاح الذكي. قرّب من السكوتر، واتأكد إن التطبيق الرسمي مش متوصل بيه، وجرّب تاني.</string>
+    <string name="pke_fail_blocked">بلوتوث الموبايل منع التطبيق يكلّم علبة المفتاح الذكي. اقفل البلوتوث وشغّله وجرّب تاني. ولو فضلت تحصل، ابعتلي السجل لو سمحت.</string>
     <string name="pke_fail_no_answer">العلبة ردت بس مابعتتش الجهد. ابعتلي السجل لو سمحت.</string>
     <string name="key_pairing">الاقتران</string>
     <string name="key_state_locked">مقفول</string>

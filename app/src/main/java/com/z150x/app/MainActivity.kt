@@ -63,7 +63,8 @@ class MainActivity : AppCompatActivity() {
             log("QR scan cancelled")
             return@registerForActivityResult
         }
-        log("QR raw: $raw")
+        // The key QR carries the code that opens the scooter: it must never reach a log riders share.
+        log(if (PkeCommand.bindQr(raw) != null) "QR: the scooter key's, not the dash's (contents not logged)" else "QR raw: $raw")
         val qr = QrData.parse(raw)
         if (qr == null) {
             val hint = QrData.parseFailureHintRes(raw)?.let { getString(it) }

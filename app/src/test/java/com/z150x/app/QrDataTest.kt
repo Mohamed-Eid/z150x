@@ -111,4 +111,15 @@ class QrDataTest {
         assertNotNull(hint)
         assertTrue(hint!!.contains("Thinkerride", ignoreCase = true) || hint.contains("Kove", ignoreCase = true))
     }
+
+    @Test
+    fun namesTheScooterKeyQrInsteadOfReadingItAsTheDash() {
+        // The layout a Z150X shows, line breaks and empty fields included; the codes are made up.
+        val raw = "125;010;050223176394404;\n0a1b2c3d;4e5f6071;;;\na1b2c3d4e5f60718293a4b5c6d7e8f90;\n;0badcafe"
+        assertNull(QrData.parse(raw))
+        assertEquals(R.string.code_qr_hint_scooter_key, QrData.parseFailureHintRes(raw))
+        assertEquals("050223176394404", PkeCommand.bindQr(raw)!!.pke)
+        // The dash's own QR is untouched.
+        assertNull(PkeCommand.bindQr("http://www.carbit.com.cn/down6/645/644/_ylqxos?action=8&ssid=ZT5Gcf3b&pwd=secret"))
+    }
 }

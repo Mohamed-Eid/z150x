@@ -44,7 +44,7 @@ object PkeCommand {
         val lockValue: Boolean? get() = when (this) { LOCK -> true; UNLOCK -> false; else -> null }
     }
 
-    enum class Failure { NO_CODE, NO_MCU, NO_PERMISSION, BLUETOOTH_OFF, NOT_FOUND, NO_LINK, NO_CHALLENGE, NO_TOKEN, NO_ACK, REFUSED }
+    enum class Failure { NO_CODE, NO_MCU, NO_PERMISSION, BLUETOOTH_OFF, NOT_FOUND, NO_LINK, BLOCKED, NO_CHALLENGE, NO_TOKEN, NO_ACK, REFUSED }
 
     class Result(val ok: Boolean, val failure: Failure?, val volts: Float?)
 
@@ -181,6 +181,11 @@ object PkeCommand {
         val adapter = ctx.getSystemService(BluetoothManager::class.java)?.adapter
         if (adapter == null || !adapter.isEnabled) return Result(false, Failure.BLUETOOTH_OFF, null)
         log("asking the keyless box to ${action.name.lowercase()} for PKE …${pke.takeLast(4)}")
+        // A blocked write never reached the bike, so the second round can't repeat an action.
+        return PkeBattery.retryIfBlocked({ it.failure == Failure.BLOCKED }) { sendOnce(ctx, adapter, pke, mcuId, btPsw, action) }
+    }
+
+    private fun sendOnce(ctx: Context, adapter: android.bluetooth.BluetoothAdapter, pke: String, mcuId: String, btPsw: String, action: Action): Result {
         val c = PkeBattery.connect(ctx, adapter, pke)
         val link = c.link ?: return Result(false, when (c.failure) {
             PkeBattery.Failure.NOT_FOUND -> Failure.NOT_FOUND
@@ -207,13 +212,14 @@ object PkeCommand {
 
     private fun exchange(link: PkeBattery.Link, pke: String, mcuId: String, btPsw: String, action: Action): Exchange {
         val challenge = ask(link, pke, PkeBattery.frame(pke, PkeBattery.Query.HANDSHAKE), "008", null, 6_000)
-            ?: return Exchange(Failure.NO_CHALLENGE, null)
+            ?: return Exchange(if (link.blocked) Failure.BLOCKED else Failure.NO_CHALLENGE, null)
         val volts = PkeBattery.voltsFrom(challenge)
         val p = challenge.trim().removeSuffix("#").split(",")
         val i = p.indexOf("008")
         val nonce = p.getOrNull(i + 1)?.trim()?.removePrefix("0x").orEmpty()
         val tok = token(mcuId, pke, btPsw, nonce) ?: return Exchange(Failure.NO_TOKEN, volts)
-        val ack = ask(link, pke, frame(pke, action, tok), "001", action, 8_000) ?: return Exchange(Failure.NO_ACK, volts)
+        val ack = ask(link, pke, frame(pke, action, tok), "001", action, 8_000)
+            ?: return Exchange(if (link.blocked) Failure.BLOCKED else Failure.NO_ACK, volts)
         return Exchange(if (ackFrom(ack, action) == true) null else Failure.REFUSED, volts)
     }
 
@@ -279,15 +285,23 @@ object PkeCommand {
         var refusals = 0
         var silences = 0
         try {
-            val locked = ask(link, pke, PkeBattery.frame(pke, PkeBattery.Query.STATUS), "001", null, 4_000)
+            fun status(l: PkeBattery.Link) = ask(l, pke, PkeBattery.frame(pke, PkeBattery.Query.STATUS), "001", null, 4_000)
                 ?.let { PkeBattery.lockedFrom(it) }
+            var locked = status(link)
+            // Blocked is not "unreadable": guessing «locked» here could lock an unlocked bike.
+            if (link.blocked) {
+                close(link)
+                link = open() ?: return Found(Failure.NO_LINK, null, null, null)
+                locked = status(link)
+                if (link.blocked) return Found(Failure.BLOCKED, null, null, null)
+            }
             val action = testAction(locked)
             onStage(TryStage.FOUND, TryState.OK)
             for (c in candidates(pke, typed, psw(ctx))) {
                 onStage(c.stage, TryState.RUNNING)
                 var x = exchange(link, pke, mcuId, c.psw, action)
                 // A box that went quiet after a refusal gets one fresh connection before giving up.
-                if (x.failure == Failure.NO_CHALLENGE || x.failure == Failure.NO_ACK) {
+                if (x.failure == Failure.NO_CHALLENGE || x.failure == Failure.NO_ACK || x.failure == Failure.BLOCKED) {
                     close(link)
                     link = open() ?: return Found(Failure.NO_LINK, c.stage, volts, locked)
                     x = exchange(link, pke, mcuId, c.psw, action)
@@ -329,6 +343,7 @@ object PkeCommand {
         link.replies.clear()
         val ok = PkeBattery.write(link, bytes)
         log("→ ${masked(String(bytes, Charsets.US_ASCII), pke)}${if (ok) "" else " (write refused)"}")
+        if (link.blocked) return null
         val until = System.currentTimeMillis() + timeoutMs
         while (true) {
             val left = until - System.currentTimeMillis()

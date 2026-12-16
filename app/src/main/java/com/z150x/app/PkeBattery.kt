@@ -55,7 +55,8 @@ object PkeBattery {
 
     data class Reading(val volts: Float?, val locked: Boolean?, val atMs: Long)
 
-    enum class Failure { NO_CODE, NO_PERMISSION, BLUETOOTH_OFF, NOT_FOUND, NO_LINK, NO_ANSWER }
+    /** BLOCKED: the phone itself refused the write to the box (see [attempt]). */
+    enum class Failure { NO_CODE, NO_PERMISSION, BLUETOOTH_OFF, NOT_FOUND, NO_LINK, BLOCKED, NO_ANSWER }
 
     class Result(val reading: Reading?, val failure: Failure?)
 
@@ -130,6 +131,26 @@ object PkeBattery {
         }
     }
 
+    /** How one write went: handed to the radio, turned down for now, or forbidden by the phone. */
+    internal enum class Sent { OK, REFUSED, BLOCKED }
+
+    /**
+     * Runs one GATT write without letting it take the app down. Some phones answer it with a
+     * SecurityException ("Need BLUETOOTH PRIVILEGED permission") although the app holds every
+     * permission it can ask for: OPPO CPH2235, Android 13, crash log of 15 Dec 2026.
+     */
+    internal fun attempt(write: () -> Boolean): Sent = try {
+        if (write()) Sent.OK else Sent.REFUSED
+    } catch (_: SecurityException) {
+        Sent.BLOCKED
+    }
+
+    /** Runs [round]; if the phone blocked it, once more, so the retry gets a fresh connection. */
+    internal fun <T> retryIfBlocked(blocked: (T) -> Boolean, round: () -> T): T {
+        val first = round()
+        return if (blocked(first)) round() else first
+    }
+
     // ── storage
 
     fun code(ctx: Context): String = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_CODE, "").orEmpty()
@@ -172,11 +193,16 @@ object PkeBattery {
         val adapter = ctx.getSystemService(BluetoothManager::class.java)?.adapter
         if (adapter == null || !adapter.isEnabled) return Result(null, Failure.BLUETOOTH_OFF)
         log("reading the keyless box (read only: 008 + 001,7) for PKE …${pke.takeLast(4)}")
+        return retryIfBlocked({ it.failure == Failure.BLOCKED }) { readOnce(ctx, adapter, pke) }
+    }
+
+    private fun readOnce(ctx: Context, adapter: android.bluetooth.BluetoothAdapter, pke: String): Result {
         val c = connect(ctx, adapter, pke)
         val link = c.link ?: return Result(null, c.failure)
         try {
             val volts = ask(link, pke, Query.HANDSHAKE, 6_000)?.let { voltsFrom(it) }
-            val locked = ask(link, pke, Query.STATUS, 4_000)?.let { lockedFrom(it) }
+            val locked = if (link.blocked) null else ask(link, pke, Query.STATUS, 4_000)?.let { lockedFrom(it) }
+            if (volts == null && locked == null && link.blocked) return Result(null, Failure.BLOCKED)
             if (volts == null && locked == null) return Result(null, Failure.NO_ANSWER)
             val r = Reading(volts, locked, System.currentTimeMillis())
             save(ctx, r)
@@ -188,7 +214,10 @@ object PkeBattery {
     }
 
     /** The box the commands go to — the link is shared with [PkeCommand]. */
-    internal class Link(val gatt: BluetoothGatt, val rx: BluetoothGattCharacteristic, val replies: LinkedBlockingQueue<String>)
+    internal class Link(val gatt: BluetoothGatt, val rx: BluetoothGattCharacteristic, val replies: LinkedBlockingQueue<String>) {
+        /** The phone forbade a write on this link: no answer will come, so don't wait for one. */
+        @Volatile var blocked = false
+    }
 
     /** Result of [connect]: a live [Link], or which stage failed. */
     internal class Connect(val link: Link?, val failure: Failure?)
@@ -212,12 +241,18 @@ object PkeBattery {
 
     /** One write to the box's UART characteristic (the API-33 split kept out of the callers' way). */
     internal fun write(link: Link, bytes: ByteArray): Boolean {
-        val ok = if (Build.VERSION.SDK_INT >= 33) {
-            link.gatt.writeCharacteristic(link.rx, bytes, writeType(link.rx)) == android.bluetooth.BluetoothStatusCodes.SUCCESS
-        } else {
-            @Suppress("DEPRECATION") run { link.rx.writeType = writeType(link.rx); link.rx.value = bytes; link.gatt.writeCharacteristic(link.rx) }
+        val sent = attempt {
+            if (Build.VERSION.SDK_INT >= 33) {
+                link.gatt.writeCharacteristic(link.rx, bytes, writeType(link.rx)) == android.bluetooth.BluetoothStatusCodes.SUCCESS
+            } else {
+                @Suppress("DEPRECATION") run { link.rx.writeType = writeType(link.rx); link.rx.value = bytes; link.gatt.writeCharacteristic(link.rx) }
+            }
         }
-        return ok
+        if (sent == Sent.BLOCKED) {
+            link.blocked = true
+            log("the phone's Bluetooth blocked the write to the box (Android ${Build.VERSION.SDK_INT}, ${Build.MANUFACTURER})")
+        }
+        return sent == Sent.OK
     }
 
     /** Sends one allowed query and waits for the reply to it (other frames are logged and skipped). */
@@ -226,6 +261,7 @@ object PkeBattery {
         val bytes = frame(pke, q)
         val ok = write(link, bytes)
         log("→ ${masked(String(bytes, Charsets.US_ASCII), pke)}${if (ok) "" else " (write refused)"}")
+        if (link.blocked) return null
         val want = q.cmd.substringBefore(",")
         val until = System.currentTimeMillis() + timeoutMs
         while (true) {

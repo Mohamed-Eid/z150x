@@ -212,6 +212,7 @@ class KeylessActivity : AppCompatActivity() {
         PkeBattery.Failure.BLUETOOTH_OFF -> getString(R.string.pke_bt_off)
         PkeBattery.Failure.NOT_FOUND -> getString(R.string.pke_fail_not_found)
         PkeBattery.Failure.NO_LINK -> getString(R.string.pke_fail_not_found)
+        PkeBattery.Failure.BLOCKED -> getString(R.string.pke_fail_blocked)
         PkeBattery.Failure.NO_ANSWER -> getString(R.string.pke_fail_no_answer)
         null -> ""
     }

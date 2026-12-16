@@ -70,6 +70,7 @@ Today: %2$d min door to door · usual: %3$d min.</string>
     <string name="pke_bt_off">Bluetooth is off — turn it on and try again.</string>
     <string name="pke_fail_no_code">No PKE code set yet.</string>
     <string name="pke_fail_not_found">Couldn\'t find the keyless box. Get closer to the bike, make sure the official app isn\'t connected to it, and try again.</string>
+    <string name="pke_fail_blocked">This phone\'s Bluetooth stopped the app from talking to the keyless box. Turn Bluetooth off and on, then try again. If it keeps happening, please send me the log.</string>
     <string name="pke_fail_no_answer">The box answered but didn\'t report the voltage. Please send me the log.</string>
     <string name="key_pairing">Pairing</string>
     <string name="key_state_locked">Locked</string>

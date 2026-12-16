@@ -41,7 +41,7 @@ object PkeParams {
     /** The box's factory defaults — the official app's own initial values (BlueToothSetParamActivity). */
     val FACTORY_DEFAULTS = Params(mode = 0, idleOffMin = 15, essAlarm = false, dblClickSeat = true, brakeAlarm = true)
 
-    enum class Failure { NO_CODE, NO_PERMISSION, BLUETOOTH_OFF, NOT_FOUND, NO_LINK, NO_REPLY, BAD_VALUES, REFUSED }
+    enum class Failure { NO_CODE, NO_PERMISSION, BLUETOOTH_OFF, NOT_FOUND, NO_LINK, BLOCKED, NO_REPLY, BAD_VALUES, REFUSED }
 
     class ReadResult(val params: Params?, val failure: Failure?)
 
@@ -77,10 +77,14 @@ object PkeParams {
         val pre = precheck(ctx)
         if (pre != null) return ReadResult(null, pre)
         log("reading the keyless box settings")
+        return PkeBattery.retryIfBlocked({ it.failure == Failure.BLOCKED }) { readOnce(ctx) }
+    }
+
+    private fun readOnce(ctx: Context): ReadResult {
         val link = connect(ctx) ?: return ReadResult(null, lastConnectFailure)
         try {
             val reply = ask(link, READ_FRAME.toByteArray(Charsets.US_ASCII), { it.contains("READ_PARAM") }, 6_000)
-                ?: return ReadResult(null, Failure.NO_REPLY)
+                ?: return ReadResult(null, if (link.blocked) Failure.BLOCKED else Failure.NO_REPLY)
             val p = readFrom(reply)
             if (p == null) { log("unrecognised settings reply: $reply"); return ReadResult(null, Failure.NO_REPLY) }
             log("settings: mode ${p.mode} · idle-off ${p.idleOffMin} min · ESS ${on(p.essAlarm)} · double-click-seat ${on(p.dblClickSeat)} · brake alarm ${on(p.brakeAlarm)}")
@@ -95,11 +99,15 @@ object PkeParams {
         val pre = precheck(ctx)
         if (pre != null) return ApplyResult(false, pre)
         log("applying settings to the keyless box")
+        return PkeBattery.retryIfBlocked({ it.failure == Failure.BLOCKED }) { applyOnce(ctx, p) }
+    }
+
+    private fun applyOnce(ctx: Context, p: Params): ApplyResult {
         val link = connect(ctx) ?: return ApplyResult(false, lastConnectFailure)
         try {
             val bytes = applyFrame(p)
             val reply = ask(link, bytes, { it.contains("SET_PARAM_OK") || it.contains("SET_PARAM_FAIL") }, 8_000)
-                ?: return ApplyResult(false, Failure.NO_REPLY)
+                ?: return ApplyResult(false, if (link.blocked) Failure.BLOCKED else Failure.NO_REPLY)
             return if (reply.contains("SET_PARAM_OK")) ApplyResult(true, null)
             else ApplyResult(false, Failure.REFUSED)
         } finally {
@@ -141,6 +149,7 @@ object PkeParams {
         link.replies.clear()
         val ok = PkeBattery.write(link, bytes)
         log("→ ${String(bytes, Charsets.US_ASCII).trim()}${if (ok) "" else " (write refused)"}")
+        if (link.blocked) return null
         val until = System.currentTimeMillis() + timeoutMs
         while (true) {
             val left = until - System.currentTimeMillis()

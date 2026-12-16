@@ -52,6 +52,7 @@ internal object KeyUi {
         PkeCommand.Failure.BLUETOOTH_OFF -> ctx.getString(R.string.pke_bt_off)
         PkeCommand.Failure.NOT_FOUND -> ctx.getString(R.string.pke_fail_not_found)
         PkeCommand.Failure.NO_LINK -> ctx.getString(R.string.pke_fail_not_found)
+        PkeCommand.Failure.BLOCKED -> ctx.getString(R.string.pke_fail_blocked)
         PkeCommand.Failure.NO_CHALLENGE -> ctx.getString(R.string.key_no_challenge)
         PkeCommand.Failure.NO_TOKEN -> ctx.getString(R.string.key_mcu_invalid)
         PkeCommand.Failure.NO_ACK -> ctx.getString(R.string.key_no_ack)

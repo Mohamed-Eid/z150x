@@ -230,6 +230,7 @@ class KeylessSettingsActivity : AppCompatActivity() {
         PkeParams.Failure.BLUETOOTH_OFF -> getString(R.string.pke_bt_off)
         PkeParams.Failure.NOT_FOUND -> getString(R.string.key_settings_read_fail)
         PkeParams.Failure.NO_LINK -> getString(R.string.key_settings_read_fail)
+        PkeParams.Failure.BLOCKED -> getString(R.string.pke_fail_blocked)
         PkeParams.Failure.NO_REPLY -> getString(R.string.key_settings_read_fail)
         PkeParams.Failure.BAD_VALUES -> getString(R.string.key_settings_refused)
         PkeParams.Failure.REFUSED -> getString(R.string.key_settings_refused)
