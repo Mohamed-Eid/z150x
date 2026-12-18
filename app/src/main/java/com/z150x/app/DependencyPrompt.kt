@@ -91,7 +91,9 @@ object DependencyPrompt {
                 ),
             )
         }
-        if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO)
+        // Only a rider who switched Google Assistant on is told about the microphone.
+        if (AppSettings.voiceAssistant(ctx) &&
+            ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO)
             != PackageManager.PERMISSION_GRANTED
         ) {
             add(
@@ -196,8 +198,8 @@ object DependencyPrompt {
             Action.INSTALL_PLAY_SERVICES -> openPlay(activity, SetupHelper.PLAY_SERVICES_PACKAGE)
             Action.GRANT_PERMISSIONS -> {
                 val mic = Manifest.permission.RECORD_AUDIO
-                val needMic = ContextCompat.checkSelfPermission(activity, mic) !=
-                    PackageManager.PERMISSION_GRANTED
+                val needMic = AppSettings.voiceAssistant(activity) &&
+                    ContextCompat.checkSelfPermission(activity, mic) != PackageManager.PERMISSION_GRANTED
                 val missing = (
                     SetupHelper.missingConnectPermissions(activity) +
                         SetupHelper.missingScanPermissions(activity) +

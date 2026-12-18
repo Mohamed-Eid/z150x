@@ -16,6 +16,23 @@ class AndroidAutoServiceTest {
     }
 
     @Test
+    fun micNoticeShowsOnlyWhileListeningAndNeverOverTheResumePrompt() {
+        assertTrue(AndroidAutoService.micNoticeShown(micLive = true, resume = false))
+        assertFalse(AndroidAutoService.micNoticeShown(micLive = false, resume = false))
+        assertFalse(AndroidAutoService.micNoticeShown(micLive = true, resume = true))
+    }
+
+    @Test
+    fun voiceIsOffUntilChosenUnlessTheMicWasAlreadyAllowed() {
+        // Never chosen: a rider who allowed the mic before the setting existed keeps voice.
+        assertTrue(AppSettings.voiceAssistantOn(stored = null, micGranted = true))
+        assertFalse(AppSettings.voiceAssistantOn(stored = null, micGranted = false))
+        // Once chosen, the choice wins either way.
+        assertFalse(AppSettings.voiceAssistantOn(stored = false, micGranted = true))
+        assertTrue(AppSettings.voiceAssistantOn(stored = true, micGranted = false))
+    }
+
+    @Test
     fun aaRetriggerOnlyWhileDashPullsFrames() {
         // Static screen: the idle redraw sends a frame every ~2 s.
         assertTrue(AndroidAutoService.dashStillPulling(true, 2_000L))

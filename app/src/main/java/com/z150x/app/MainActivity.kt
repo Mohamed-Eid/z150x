@@ -444,10 +444,13 @@ class MainActivity : AppCompatActivity() {
     private fun ensureMicForAaConnect(): Boolean {
         if (micPromptDone) return true
         val mic = Manifest.permission.RECORD_AUDIO
+        // Google Assistant switched off (Settings, or "Not now" here): never ask for the microphone.
+        val chosen = AppSettings.voiceAssistantChosen(this)
+        if (chosen && !AppSettings.voiceAssistant(this)) return true
         if (ContextCompat.checkSelfPermission(this, mic) == PackageManager.PERMISSION_GRANTED) return true
         val prefs = getSharedPreferences(PREFS_PERMS, MODE_PRIVATE)
         val declinedAt = prefs.getLong(KEY_MIC_DECLINED, 0L)
-        if (System.currentTimeMillis() - declinedAt < 14L * 24 * 3600_000L) return true
+        if (!chosen && System.currentTimeMillis() - declinedAt < 14L * 24 * 3600_000L) return true
         micPromptDone = true
         if (isFinishing || isDestroyed) return true
         val asked = prefs.getBoolean(KEY_MIC_ASKED, false)
@@ -457,6 +460,7 @@ class MainActivity : AppCompatActivity() {
             .setMessage(R.string.mic_perm_message)
             .setPositiveButton(if (blocked) R.string.mic_perm_settings else R.string.mic_perm_allow) { _, _ ->
                 prefs.edit().putBoolean(KEY_MIC_ASKED, true).apply()
+                AppSettings.setVoiceAssistant(this, true)
                 if (blocked) {
                     try {
                         startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
@@ -469,7 +473,8 @@ class MainActivity : AppCompatActivity() {
             }
             .setNegativeButton(R.string.mic_perm_not_now) { _, _ ->
                 prefs.edit().putLong(KEY_MIC_DECLINED, System.currentTimeMillis()).apply()
-                log("→ microphone not allowed — voice commands won't work while connected")
+                AppSettings.setVoiceAssistant(this, false)
+                log("→ Google Assistant left off — the microphone won't be asked for (Settings turns it on)")
                 resumePendingAaConnect("mic skipped")
             }
             .setCancelable(false)
@@ -481,7 +486,8 @@ class MainActivity : AppCompatActivity() {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == REQ_MIC_FOR_AA) {
             val ok = grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED
-            log(if (ok) "→ microphone allowed — voice commands will work" else "→ microphone denied — voice commands won't work")
+            log(if (ok) "→ microphone allowed — voice commands will work" else "→ microphone denied — Google Assistant switched off")
+            if (!ok) AppSettings.setVoiceAssistant(this, false)
             resumePendingAaConnect("mic answered")
             return
         }

@@ -130,6 +130,10 @@
     <string name="z_scan_later">I\'ll do it later</string>
 
     <!-- Rides: naming from the map, save failure, map attribution -->
+    <string name="z_set_voice">Google Assistant (voice commands)</string>
+    <string name="z_set_voice_sub">Speak to Android Auto on the dash. The microphone is used only while the Assistant is listening. When off, Z150X never asks for the microphone.</string>
+    <string name="z_voice_off_toast">Google Assistant is off. Turn it on in Settings.</string>
+    <string name="z_voice_mic_blocked">Allow the microphone for Z150X here to use voice commands.</string>
     <string name="z_set_name_rides">Name my rides from the map</string>
     <string name="z_set_name_rides_sub">Sends the area where each ride starts and ends to OpenStreetMap\'s Nominatim service to get a place name. When off, rides are named by date.</string>
     <string name="z_trips_save_failed">Couldn\'t save the ride. Check the free space on your phone.</string>

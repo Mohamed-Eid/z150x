@@ -306,6 +306,8 @@
     <string name="notif_aa_title">Z150X — أندرويد أوتو</string>
     <string name="notif_aa_reconnecting">بيرجع يتوصل بشاشة السكوتر…</string>
     <string name="notif_aa_receiving">بيستقبل أندرويد أوتو لشاشة السكوتر — دوس عشان تفتح</string>
+    <string name="notif_mic_on_title">Z150X — المايك شغال</string>
+    <string name="notif_mic_on_text">مساعد جوجل بيسمع أمرك الصوتي. المايك بيقفل أول ما يخلص.</string>
     <string name="notif_bike_reconnected">السكوتر رجع اتوصل</string>
     <string name="notif_tap_resume">دوس عشان ترجّع العرض على الشاشة</string>
     <string name="notif_media_channel">التحكم بزراير السكوتر</string>

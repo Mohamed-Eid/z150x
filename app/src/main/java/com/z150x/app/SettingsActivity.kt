@@ -41,6 +41,7 @@ class SettingsActivity : AppCompatActivity() {
 
         bindSwitch(R.id.set_safe, DashSafeArea.on(this)) { DashSafeArea.setOn(this, it); renderSafeArea() }
         bindSwitch(R.id.set_auto_connect, AppSettings.autoConnect(this)) { AppSettings.setAutoConnect(this, it) }
+        bindVoice()
         bindSwitch(R.id.set_log_rides, AppSettings.logTrips(this)) { AppSettings.setLogTrips(this, it) }
         bindSwitch(R.id.set_name_rides, AppSettings.nameRides(this)) { AppSettings.setNameRides(this, it) }
         bindSwitch(R.id.set_parking, RideExtras.parking(this)) { RideExtras.setParking(this, it) }
@@ -65,6 +66,66 @@ class SettingsActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         renderSegments()
+        // Back from the phone's settings, where the rider was sent to allow a blocked microphone.
+        if (voiceAwaitingPhoneSettings) {
+            voiceAwaitingPhoneSettings = false
+            if (AppSettings.micGranted(this)) setVoice(true)
+        }
+        renderVoice()
+    }
+
+    private var voiceAwaitingPhoneSettings = false
+    private var voiceRendering = false
+
+    /** Google Assistant by voice: the microphone is asked for here, and only when this goes on. */
+    private fun bindVoice() {
+        renderVoice()
+        findViewById<MaterialSwitch>(R.id.set_voice).setOnCheckedChangeListener { _, on ->
+            if (voiceRendering) return@setOnCheckedChangeListener
+            if (!on) {
+                setVoice(false)
+            } else if (AppSettings.micGranted(this)) {
+                setVoice(true)
+            } else {
+                requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), REQ_VOICE_MIC)
+            }
+        }
+    }
+
+    private fun setVoice(on: Boolean) {
+        AppSettings.setVoiceAssistant(this, on)
+        LogBus.log("[settings] Google Assistant (voice) → ${if (on) "on" else "off"}")
+        // A live session takes or gives up the microphone service type straight away.
+        if (AndroidAutoService.isRunning) AndroidAutoService.updateForegroundType()
+        renderVoice()
+    }
+
+    private fun renderVoice() {
+        voiceRendering = true
+        findViewById<MaterialSwitch>(R.id.set_voice).isChecked = AppSettings.voiceReady(this)
+        voiceRendering = false
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != REQ_VOICE_MIC) return
+        val mic = android.Manifest.permission.RECORD_AUDIO
+        if (grantResults.isNotEmpty() && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            setVoice(true)
+            return
+        }
+        setVoice(false)
+        // Android no longer shows its question (denied twice): the phone's settings are the only way.
+        if (!shouldShowRequestPermissionRationale(mic)) {
+            android.widget.Toast.makeText(this, R.string.z_voice_mic_blocked, android.widget.Toast.LENGTH_LONG).show()
+            voiceAwaitingPhoneSettings = true
+            try {
+                startActivity(
+                    Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        android.net.Uri.fromParts("package", packageName, null))
+                )
+            } catch (_: Exception) { voiceAwaitingPhoneSettings = false }
+        }
     }
 
     private fun bindSwitch(id: Int, value: Boolean, onChange: (Boolean) -> Unit) {
@@ -123,6 +184,7 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     companion object {
+        private const val REQ_VOICE_MIC = 72
         fun start(ctx: Context) = ctx.startActivity(Intent(ctx, SettingsActivity::class.java))
     }
 }

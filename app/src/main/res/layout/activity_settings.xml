@@ -173,6 +173,19 @@
             </LinearLayout>
             <View style="@style/Z.Divider" />
             <LinearLayout style="@style/Z.SetRow">
+                <LinearLayout style="@style/Z.RowText">
+                    <TextView style="@style/Z.RowTitle" android:text="@string/z_set_voice" />
+                    <TextView style="@style/Z.RowSub" android:text="@string/z_set_voice_sub" />
+                </LinearLayout>
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/set_voice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:contentDescription="@string/z_set_voice" />
+            </LinearLayout>
+            <View style="@style/Z.Divider" />
+            <LinearLayout style="@style/Z.SetRow">
                 <TextView style="@style/Z.RowTitle" android:layout_width="0dp" android:layout_weight="1" android:text="@string/z_set_log_rides" />
                 <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/set_log_rides"

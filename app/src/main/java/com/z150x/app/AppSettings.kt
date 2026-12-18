@@ -35,9 +35,36 @@ object AppSettings {
     private const val KEY_CLOCK_RESYNC_MODE = "clock_resync_mode"
     private const val KEY_BT_TRIGGER_MAC = "bt_trigger_mac"
     private const val KEY_BT_TRIGGER_NAME = "bt_trigger_name"
+    private const val KEY_VOICE_ASSISTANT = "voice_assistant"
 
     private fun prefs(ctx: Context) =
         ctx.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    /**
+     * Google Assistant by voice through the dash. Only while this is on does the app ask for the
+     * microphone, claim the microphone foreground-service type or open the mic for Android Auto.
+     * Never chosen yet: on for a rider who had already allowed the microphone, off for everyone else.
+     */
+    fun voiceAssistant(ctx: Context): Boolean {
+        val p = prefs(ctx)
+        val stored = if (p.contains(KEY_VOICE_ASSISTANT)) p.getBoolean(KEY_VOICE_ASSISTANT, false) else null
+        return voiceAssistantOn(stored, micGranted(ctx))
+    }
+
+    /** False until the rider has answered the question (the Connect dialog or the Settings switch). */
+    fun voiceAssistantChosen(ctx: Context): Boolean = prefs(ctx).contains(KEY_VOICE_ASSISTANT)
+
+    fun setVoiceAssistant(ctx: Context, on: Boolean) =
+        prefs(ctx).edit().putBoolean(KEY_VOICE_ASSISTANT, on).apply()
+
+    internal fun voiceAssistantOn(stored: Boolean?, micGranted: Boolean): Boolean = stored ?: micGranted
+
+    fun micGranted(ctx: Context): Boolean =
+        androidx.core.content.ContextCompat.checkSelfPermission(ctx, android.Manifest.permission.RECORD_AUDIO) ==
+            android.content.pm.PackageManager.PERMISSION_GRANTED
+
+    /** Voice can work right now: switched on and the microphone allowed. */
+    fun voiceReady(ctx: Context): Boolean = voiceAssistant(ctx) && micGranted(ctx)
 
     fun autoConnect(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_AUTO_CONNECT, true)
     fun setAutoConnect(ctx: Context, on: Boolean) =

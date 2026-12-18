@@ -411,6 +411,11 @@ class AndroidAutoService : Service() {
 
     /** Content intent → open MainActivity; [resume] adds the flag that makes it re-project on open. */
     private fun buildNotification(title: String, text: String, resume: Boolean): Notification {
+        lastNotifTitle = title; lastNotifText = text; lastNotifResume = resume
+        // While the Assistant is listening the rider must be able to see that the mic is on.
+        val mic = micNoticeShown(micLive, resume)
+        val shownTitle = if (mic) getString(R.string.notif_mic_on_title) else title
+        val shownText = if (mic) getString(R.string.notif_mic_on_text) else text
         val open = Intent(this, MainActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             if (resume) putExtra(EXTRA_RESUME, true)
@@ -419,9 +424,10 @@ class AndroidAutoService : Service() {
         val stopIntent = Intent(this, AndroidAutoService::class.java).apply { action = ACTION_STOP }
         val stopPi = PendingIntent.getService(this, 2, stopIntent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         return Notification.Builder(this, CHANNEL_ID)
-            .setContentTitle(title)
-            .setContentText(text)
-            .setSmallIcon(android.R.drawable.ic_menu_compass)
+            .setContentTitle(shownTitle)
+            .setContentText(shownText)
+            .setStyle(Notification.BigTextStyle().bigText(shownText))
+            .setSmallIcon(if (mic) R.drawable.ic_z_mic else android.R.drawable.ic_menu_compass)
             .setContentIntent(pi)
             .setOnlyAlertOnce(true)
             .addAction(
@@ -430,6 +436,20 @@ class AndroidAutoService : Service() {
                 ).build(),
             )
             .build()
+    }
+
+    private var lastNotifTitle: String? = null
+    private var lastNotifText: String? = null
+    private var lastNotifResume = false
+
+    /** The mic opened or closed: redraw the session notification so it says so (or stops saying so). */
+    private fun refreshNotificationForMic() {
+        if (!isRunning) return
+        updateNotification(
+            lastNotifTitle ?: getString(R.string.notif_aa_title),
+            lastNotifText ?: getString(R.string.notif_aa_receiving),
+            lastNotifResume,
+        )
     }
 
     private fun updateNotification(title: String, text: String, resume: Boolean = false) {
@@ -492,8 +512,8 @@ class AndroidAutoService : Service() {
         )
         val hasLocation = checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) ==
             PackageManager.PERMISSION_GRANTED
-        val hasMicrophone = allowMicrophone &&
-            checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+        // Only a rider who switched Google Assistant on (and allowed the mic) gets the microphone type.
+        val hasMicrophone = allowMicrophone && AppSettings.voiceReady(this)
 
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             startForeground(NOTIF_ID, notification)
@@ -551,7 +571,7 @@ class AndroidAutoService : Service() {
 
     /** Re-promote with mic when the rider/session is clearly foreground-eligible (AA live). */
     fun upgradeForegroundForMicrophone() {
-        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) return
+        if (!AppSettings.voiceReady(this)) return
         updateForegroundType(allowMicrophone = true)
     }
 
@@ -697,6 +717,7 @@ class AndroidAutoService : Service() {
         if (isRunning) clearSessionHeartbeat(this)
         isRunning = false
         aaParked = false
+        micLive = false
         if (active === this) active = null
         watchdogHandler.removeCallbacksAndMessages(null)
         try { TripAutoLog.sync(this) } catch (_: Exception) {}
@@ -821,6 +842,21 @@ class AndroidAutoService : Service() {
         fun upgradeForegroundForMicrophone() {
             active?.upgradeForegroundForMicrophone()
         }
+
+        /** True while the phone's mic is being passed to Android Auto's Assistant. */
+        @Volatile var micLive = false
+            private set
+
+        /** Called by [com.z150x.app.aa.AaMicrophone] when it starts or stops recording. */
+        fun onMicrophoneState(live: Boolean) {
+            if (micLive == live) return
+            micLive = live
+            val svc = active ?: return
+            svc.watchdogHandler.post { svc.refreshNotificationForMic() }
+        }
+
+        /** The "microphone on" notice replaces the session text, never the tap-to-resume prompt. */
+        internal fun micNoticeShown(micLive: Boolean, resume: Boolean): Boolean = micLive && !resume
 
         const val ACTION_STOP = "com.z150x.app.ACTION_STOP_AA"
         private const val ACTION_TRUST_AA = "com.z150x.app.ACTION_TRUST_AA"

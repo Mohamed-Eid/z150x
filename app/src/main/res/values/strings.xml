@@ -354,6 +354,8 @@
     <string name="notif_aa_title">Z150X — Android Auto</string>
     <string name="notif_aa_reconnecting">Reconnecting to the bike dash…</string>
     <string name="notif_aa_receiving">Receiving Android Auto for the bike dash — tap to open</string>
+    <string name="notif_mic_on_title">Z150X — microphone on</string>
+    <string name="notif_mic_on_text">Google Assistant is listening to your voice command. The microphone turns off as soon as it finishes.</string>
     <string name="notif_bike_reconnected">Bike reconnected</string>
     <string name="notif_tap_resume">Tap to resume projection to the dash</string>
     <string name="notif_media_channel">Bike button control</string>

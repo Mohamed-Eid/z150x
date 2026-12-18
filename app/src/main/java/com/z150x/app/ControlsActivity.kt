@@ -106,8 +106,12 @@ class ControlsActivity : AppCompatActivity() {
         findViewById<View>(R.id.btn_back).setOnClickListener { key(AaInput.KEY_BACK) }
         findViewById<View>(R.id.btn_home).setOnClickListener { key(AaInput.KEY_HOME) }
         findViewById<View>(R.id.btn_assistant).setOnClickListener {
-            ensureMicPermission()
-            key(AaInput.KEY_ASSISTANT)
+            if (!AppSettings.voiceAssistant(this)) {
+                Toast.makeText(this, R.string.z_voice_off_toast, Toast.LENGTH_LONG).show()
+            } else {
+                ensureMicPermission()
+                key(AaInput.KEY_ASSISTANT)
+            }
         }
 
         // Touchscreen dashes (800MT, 1000 MT-X) run Android Auto's touch UI, which has no focus
@@ -133,7 +137,7 @@ class ControlsActivity : AppCompatActivity() {
             ButtonMode.set(this, checked)
             MediaButtonBridge.instance?.setCaptureActive(checked)
             LogBus.log("→ handlebar buttons ${if (checked) "control Android Auto" else "control media"}")
-            if (checked) ensureMicPermission()
+            if (checked && AppSettings.voiceAssistant(this)) ensureMicPermission()
         }
 
         findViewById<MaterialButton>(R.id.btn_customize).setOnClickListener {

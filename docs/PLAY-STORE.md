@@ -183,7 +183,28 @@ The support log leaves the phone only when the rider shares it by hand, so it is
 |---|---|
 | `connectedDevice` | "Keeps the wireless link to the scooter's dashboard (Wi‑Fi and Bluetooth) while the rider is riding with the phone in a pocket and the screen off." |
 | `location` | "Records the ride the rider started (distance, route) and adjusts media volume with speed, while projecting to the dashboard. Starts only after the rider connects; shows a notification with a Stop button." |
-| `microphone` | "Passes the rider's voice to Android Auto's Google Assistant when the rider starts a voice command, so a destination can be set hands-free. Audio is not recorded or stored." |
+| `microphone` | "The rider starts a voice command (the handlebar voice button, or the Voice button in the app) and the app passes the phone or helmet microphone to Android Auto's Google Assistant, so a destination can be set hands-free while the phone is in a pocket. It is off until the rider switches on \"Google Assistant (voice commands)\" (asked at the first Connect, and in Settings), and only then does the app ask for the microphone; it runs only after the rider taps Connect. While the Assistant is listening the app's notification reads \"Z150X — microphone on\" and it goes back to the usual text when the Assistant closes. Audio is not recorded, stored or sent anywhere by the app." |
+
+**Microphone rejection, 19 December 2026.** Google rejected 10902 (1.9.2) on the microphone type
+only: the video did not show the declared use ("Background audio input"), and nothing on screen told
+the rider the microphone was on. From 1.9.3 the session notification changes to "Z150X — microphone
+on" for as long as the Assistant is listening (`AndroidAutoService.onMicrophoneState`), and voice is
+a setting the rider turns on (`AppSettings.voiceAssistant`): while it is off the app never asks for
+the microphone and the service does not claim the microphone type. The
+declaration needs its own video for the microphone type, showing in this order:
+
+0. Settings → **Google Assistant (voice commands)** is switched on and Android's microphone question
+   is answered (the rider chooses the feature).
+1. The rider taps **Connect** in the app (the feature is started by the rider), and the app's
+   notification appears.
+2. The app is left (home screen or screen off), with Android Auto on the dash.
+3. The rider starts a voice command with the handlebar voice button and speaks a destination.
+4. The notification shade is opened while the Assistant listens: "Z150X — microphone on", plus
+   Android's own green microphone dot.
+5. The Assistant answers on the dash, and the notification is back to its usual text.
+
+The rejection lists 10902 on Production, Closed testing and Internal testing, so the fixed bundle has
+to replace it on all three tracks before the changes are sent for review again.
 
 **Sensitive permissions**
 

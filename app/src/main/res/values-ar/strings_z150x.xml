@@ -147,6 +147,10 @@
     <string name="conn_detail_dash_no_media_retry">مستني الشاشة: طلّع كود الربط عليها (دوس على SET، وبعدين Interface ← ستايل 3)</string>
 
     <!-- Rides: naming from the map, save failure, map attribution -->
+    <string name="z_set_voice">مساعد جوجل (الأوامر الصوتية)</string>
+    <string name="z_set_voice_sub">كلّم أندرويد أوتو على شاشة السكوتر. المايك بيشتغل بس والمساعد بيسمعك. لو قفلته، Z150X مش هيطلب إذن المايك خالص.</string>
+    <string name="z_voice_off_toast">مساعد جوجل مقفول. شغّله من الإعدادات.</string>
+    <string name="z_voice_mic_blocked">اسمح بالمايك لـ Z150X من هنا عشان الأوامر الصوتية تشتغل.</string>
     <string name="z_set_name_rides">سمّي مشاويري من الخريطة</string>
     <string name="z_set_name_rides_sub">بيبعت منطقة بداية ونهاية كل مشوار لخدمة Nominatim بتاعة OpenStreetMap عشان يجيب اسم المكان. لو قفلته، المشاوير هتتسمّى بالتاريخ.</string>
     <string name="z_trips_save_failed">ماقدرتش أحفظ المشوار. اتأكد إن فيه مساحة فاضية على الموبايل.</string>

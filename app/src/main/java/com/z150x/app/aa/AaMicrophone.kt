@@ -76,6 +76,10 @@ class AaMicrophone(
             log("[MIC] refused — this session's peer is not the Android Auto seen before (allow it from the notification)")
             return
         }
+        if (!com.z150x.app.AppSettings.voiceAssistant(context)) {
+            log("[MIC] refused — Google Assistant is switched off in Settings")
+            return
+        }
         if (!hasPermission()) {
             log("[MIC] no RECORD_AUDIO permission — voice won't work. Grant it in the app.")
             return
@@ -111,6 +115,7 @@ class AaMicrophone(
                 return
             }
             thread = thread(name = "aa-mic", isDaemon = true) { pump(r) }
+            com.z150x.app.AndroidAutoService.onMicrophoneState(true)
             log("[MIC] recording started (${SAMPLE_RATE}Hz mono) → Android Auto")
         } catch (e: Exception) {
             log("[MIC] start failed: $e")
@@ -213,6 +218,7 @@ class AaMicrophone(
         try { recorder?.release() } catch (_: Exception) {}
         recorder = null
         releaseBluetoothMic()
+        com.z150x.app.AndroidAutoService.onMicrophoneState(false)
         log("[MIC] stopped ($reason)")
     }
 }

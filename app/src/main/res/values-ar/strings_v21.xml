@@ -56,7 +56,7 @@
     <string name="bt_trigger_title">%1$s اشتغل</string>
     <string name="bt_trigger_text">دوس عشان توصّل بالشاشة</string>
     <string name="mic_perm_title">المايك للأوامر الصوتية</string>
-    <string name="mic_perm_message">عشان تستخدم «Ok Google» أو زرار الصوت في الإنتركوم أو الساعة وانت متوصل، Z150X محتاج المايك.\n\nاختار «أثناء استخدام التطبيق». لو اخترت «المرة دي بس» أو «اسأل كل مرة» الصوت ممكن يقف في نص المشوار.</string>
+    <string name="mic_perm_message">عشان تستخدم «Ok Google» أو زرار الصوت في الإنتركوم أو الساعة وانت متوصل، Z150X محتاج المايك.\n\nاختار «أثناء استخدام التطبيق». لو اخترت «المرة دي بس» أو «اسأل كل مرة» الصوت ممكن يقف في نص المشوار.\n\nتقدر تقفل الأوامر الصوتية في أي وقت من الإعدادات.</string>
     <string name="mic_perm_allow">اسمح</string>
     <string name="mic_perm_settings">افتح الإعدادات</string>
     <string name="mic_perm_not_now">مش دلوقتي</string>
