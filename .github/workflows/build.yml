@@ -32,6 +32,8 @@ jobs:
         run: ./gradlew :app:lintGithubDebug --console=plain
       - name: Debug APK (sideload flavor) and Play flavor compile
         run: ./gradlew :app:assembleGithubDebug :app:assemblePlayDebug -PversionSuffix="-ci.${GITHUB_RUN_NUMBER}" --console=plain
+      - name: Wear OS app (lint and debug APK)
+        run: ./gradlew :wear:lintDebug :wear:assembleDebug -PversionSuffix="-ci.${GITHUB_RUN_NUMBER}" --console=plain
       - uses: actions/upload-artifact@v4
         if: always()
         with:

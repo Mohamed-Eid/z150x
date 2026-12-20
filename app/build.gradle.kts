@@ -151,6 +151,8 @@ dependencies {
     implementation(libs.conscrypt.android)
     // Trip route / heat map (TripMapActivity): OpenStreetMap raster tiles, no API key.
     implementation(libs.osmdroid)
+    // Hands the scooter key to the rider's Wear OS watch (WatchKeySync, the :wear app).
+    implementation(libs.play.services.wearable)
     testImplementation(libs.junit)
     testImplementation("org.json:json:20240303") // real org.json for JVM unit tests (Android's is a stub)
     androidTestImplementation(libs.androidx.espresso.core)

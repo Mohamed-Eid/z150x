@@ -31,6 +31,7 @@ class Z150XApp : Application() {
         AppHttp.init(this)
         ConnectSound.init(this)
         ConnectWidget.init(this)
+        try { WatchKeySync.install(this) } catch (_: Exception) {}
         try { cleanUpRemovedCrashAlert() } catch (_: Exception) {}
     }
 

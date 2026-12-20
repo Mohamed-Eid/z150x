@@ -24,4 +24,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "Z150X"
 include(":app")
+// The scooter key on a Wear OS watch (Galaxy Watch 4 and later); shares the key protocol with :app.
+include(":wear")
  

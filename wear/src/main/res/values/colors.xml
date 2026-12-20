@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The phone app's "mix" look on a watch: true black ground (OLED), Zontes red for opening. -->
+    <color name="bg">#000000</color>
+    <color name="surface">#1F1F23</color>
+    <color name="surface_high">#2A2A2F</color>
+    <color name="brand">#E0261C</color>
+    <color name="text_primary">#F4F4F5</color>
+    <color name="text_secondary">#A1A1AA</color>
+    <color name="status_live">#22C55E</color>
+    <color name="status_busy">#F5B547</color>
+    <color name="status_error">#FF6B5E</color>
+</resources>

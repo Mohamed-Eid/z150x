@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- المفتاح -->
+    <string name="state_locked">مقفول</string>
+    <string name="state_unlocked">مفتوح</string>
+    <string name="state_unknown">دوس عشان تقرا</string>
+    <string name="state_read_again">بيقرا حالة السكوتر تاني</string>
+    <string name="unlock">افتح</string>
+    <string name="lock">اقفل</string>
+    <string name="seat">الكرسي</string>
+    <string name="fuel">البنزين</string>
+    <string name="hint_hold">دوس مطوّل عشان تفتح</string>
+    <string name="volts">%1$s فولت</string>
+
+    <!-- وهو بيكلم السكوتر، والنتيجة -->
+    <string name="working_lock">بيقفل السكوتر…</string>
+    <string name="working_unlock">بيفتح السكوتر…</string>
+    <string name="working_seat">بيفتح الكرسي…</string>
+    <string name="working_tank">بيفتح شنطة البنزين…</string>
+    <string name="working_read">بيقرا حالة السكوتر…</string>
+    <string name="working_body">خلّي السكوتر قريب.</string>
+    <string name="done_lock">السكوتر اتقفل</string>
+    <string name="done_unlock">السكوتر اتفتح</string>
+    <string name="done_seat">الكرسي اتفتح</string>
+    <string name="done_tank">شنطة البنزين اتفتحت</string>
+    <string name="failed_lock">السكوتر ماتقفلش</string>
+    <string name="failed_unlock">السكوتر ماتفتحش</string>
+    <string name="failed_seat">الكرسي ماتفتحش</string>
+    <string name="failed_tank">شنطة البنزين ماتفتحتش</string>
+    <string name="failed_read">مقدرناش نقرا حالة السكوتر</string>
+
+    <!-- إيه اللي حصل -->
+    <string name="fail_no_key">اربط المفتاح من Z150X على الموبايل الأول.</string>
+    <string name="fail_permission">اسمح بـ«الأجهزة القريبة» لـZ150X من إعدادات الساعة.</string>
+    <string name="fail_permission_location">اسمح بـ«الموقع» لـZ150X من إعدادات الساعة. الساعة دي محتاجاه عشان تلاقي السكوتر بالبلوتوث.</string>
+    <string name="fail_bt_off">شغّل البلوتوث.</string>
+    <string name="fail_not_found">مش لاقي السكوتر. قرّب منه، واقفل تطبيق Zontes Smart.</string>
+    <string name="fail_no_link">مقدرناش نتصل بالسكوتر. جرّب تاني.</string>
+    <string name="fail_blocked">بلوتوث الساعة منع الأمر. اقفل البلوتوث وشغّله وجرّب تاني.</string>
+    <string name="fail_no_answer">مفيش رد من السكوتر. جرّب تاني وانت قريب منه.</string>
+    <string name="fail_codes">الأكواد شكلها غلط. اربط المفتاح من الموبايل تاني.</string>
+    <string name="fail_refused">السكوتر رفض الأمر. راجع كلمة سر البلوتوث من الموبايل.</string>
+
+    <!-- قبل ما المفتاح يوصل -->
+    <string name="setup_title">خلّي ساعتك مفتاح السكوتر</string>
+    <string name="setup_body">اربط المفتاح من Z150X على الموبايل، وهيوصل هنا لوحده.</string>
+    <string name="setup_waiting">مستني الموبايل…</string>
+    <string name="setup_no_phone">الموبايل مش متوصل بالساعة.</string>
+    <string name="setup_unavailable">مقدرناش نوصل للموبايل. جرّب تاني.</string>
+    <string name="setup_retry">جرّب تاني</string>
+</resources>

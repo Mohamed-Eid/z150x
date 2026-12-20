@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Z150X</string>
+
+    <!-- The key -->
+    <string name="state_locked">Locked</string>
+    <string name="state_unlocked">Unlocked</string>
+    <string name="state_unknown">Tap to read</string>
+    <string name="state_read_again">Reads the bike\'s state again</string>
+    <string name="unlock">Unlock</string>
+    <string name="lock">Lock</string>
+    <string name="seat">Seat</string>
+    <string name="fuel">Fuel</string>
+    <string name="hint_hold">Hold to open</string>
+    <string name="volts">%1$s V</string>
+
+    <!-- While it talks to the bike, and how it went -->
+    <string name="working_lock">Locking the bike…</string>
+    <string name="working_unlock">Unlocking the bike…</string>
+    <string name="working_seat">Opening the seat…</string>
+    <string name="working_tank">Opening the fuel tank…</string>
+    <string name="working_read">Reading the bike…</string>
+    <string name="working_body">Keep the bike nearby.</string>
+    <string name="done_lock">Bike locked</string>
+    <string name="done_unlock">Bike unlocked</string>
+    <string name="done_seat">Seat opened</string>
+    <string name="done_tank">Fuel tank opened</string>
+    <string name="failed_lock">The bike didn\'t lock</string>
+    <string name="failed_unlock">The bike didn\'t unlock</string>
+    <string name="failed_seat">The seat didn\'t open</string>
+    <string name="failed_tank">The fuel tank didn\'t open</string>
+    <string name="failed_read">Couldn\'t read the bike</string>
+
+    <!-- What went wrong -->
+    <string name="fail_no_key">Pair the key in Z150X on your phone first.</string>
+    <string name="fail_permission">Allow «Nearby devices» for Z150X in the watch\'s Settings.</string>
+    <string name="fail_permission_location">Allow «Location» for Z150X in the watch\'s Settings. This watch needs it to find the bike over Bluetooth.</string>
+    <string name="fail_bt_off">Turn Bluetooth on.</string>
+    <string name="fail_not_found">Bike not found. Stand closer, and close Zontes Smart.</string>
+    <string name="fail_no_link">Couldn\'t connect to the bike. Try again.</string>
+    <string name="fail_blocked">The watch\'s Bluetooth stopped the command. Turn Bluetooth off and on, then try again.</string>
+    <string name="fail_no_answer">No answer from the bike. Try again, closer.</string>
+    <string name="fail_codes">The codes look wrong. Pair the key again on your phone.</string>
+    <string name="fail_refused">The bike refused. Check the Bluetooth password on your phone.</string>
+
+    <!-- Before the key has arrived -->
+    <string name="setup_title">Make your watch the bike\'s key</string>
+    <string name="setup_body">Pair the key in Z150X on your phone. It arrives here by itself.</string>
+    <string name="setup_waiting">Waiting for your phone…</string>
+    <string name="setup_no_phone">Your phone isn\'t connected to the watch.</string>
+    <string name="setup_unavailable">Couldn\'t reach your phone. Try again.</string>
+    <string name="setup_retry">Try again</string>
+</resources>
