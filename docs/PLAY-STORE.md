@@ -183,7 +183,21 @@ The support log leaves the phone only when the rider shares it by hand, so it is
 |---|---|
 | `connectedDevice` | "Keeps the wireless link to the scooter's dashboard (Wi‑Fi and Bluetooth) while the rider is riding with the phone in a pocket and the screen off." |
 | `location` | "Records the ride the rider started (distance, route) and adjusts media volume with speed, while projecting to the dashboard. Starts only after the rider connects; shows a notification with a Stop button." |
-| `microphone` | "The rider starts a voice command (the handlebar voice button, or the Voice button in the app) and the app passes the phone or helmet microphone to Android Auto's Google Assistant, so a destination can be set hands-free while the phone is in a pocket. It is off until the rider switches on \"Google Assistant (voice commands)\" (asked at the first Connect, and in Settings), and only then does the app ask for the microphone; it runs only after the rider taps Connect. While the Assistant is listening the app's notification reads \"Z150X — microphone on\" and it goes back to the usual text when the Assistant closes. Audio is not recorded, stored or sent anywhere by the app." |
+| `microphone` | Not declared since 1.9.4 (see below). To bring it back, use: "The rider starts a voice command (the handlebar voice button, or the Voice button in the app) and the app passes the phone or helmet microphone to Android Auto's Google Assistant, so a destination can be set hands-free while the phone is in a pocket. It is off until the rider switches on \"Google Assistant (voice commands)\" (asked at the first Connect, and in Settings), and only then does the app ask for the microphone; it runs only after the rider taps Connect. While the Assistant is listening the app's notification reads \"Z150X — microphone on\" and it goes back to the usual text when the Assistant closes. Audio is not recorded, stored or sent anywhere by the app." |
+
+**1.9.4 has no microphone type.** On the owner's request (22 December 2026) the permission
+`FOREGROUND_SERVICE_MICROPHONE` and the service's `microphone` type were removed so the release needs
+no microphone video; only `connectedDevice` and `location` are left to declare, and Google did not
+object to either. `RECORD_AUDIO` stays, behind the "Google Assistant (voice commands)" setting. The
+cost: Android passes the mic to Android Auto only while Z150X is open on the phone's screen, so voice
+does not work with the phone locked or in a pocket. To bring it back: restore the permission and the
+type in the manifest, set `AndroidAutoService.MICROPHONE_SERVICE_TYPE` to true, and file the
+declaration with the video described below.
+
+Sent on 22 December 2026: 10904 (1.9.4) replaced 10902 on Internal testing (live at once), Closed
+testing - Alpha and Production (both sent for review, full rollout). Once no draft or active bundle
+asked for the microphone, the Console's declaration form dropped its Microphone section by itself,
+and the declaration was saved with `connectedDevice` and `location` only.
 
 **Microphone rejection, 19 December 2026.** Google rejected 10902 (1.9.2) on the microphone type
 only: the video did not show the declared use ("Background audio input"), and nothing on screen told

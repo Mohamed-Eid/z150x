@@ -148,7 +148,7 @@
 
     <!-- Rides: naming from the map, save failure, map attribution -->
     <string name="z_set_voice">مساعد جوجل (الأوامر الصوتية)</string>
-    <string name="z_set_voice_sub">كلّم أندرويد أوتو على شاشة السكوتر. المايك بيشتغل بس والمساعد بيسمعك. لو قفلته، Z150X مش هيطلب إذن المايك خالص.</string>
+    <string name="z_set_voice_sub">كلّم أندرويد أوتو على شاشة السكوتر. بيشتغل والتطبيق مفتوح على شاشة الموبايل، والمايك بيشتغل بس والمساعد بيسمعك. لو قفلته، Z150X مش هيطلب إذن المايك خالص.</string>
     <string name="z_voice_off_toast">مساعد جوجل مقفول. شغّله من الإعدادات.</string>
     <string name="z_voice_mic_blocked">اسمح بالمايك لـ Z150X من هنا عشان الأوامر الصوتية تشتغل.</string>
     <string name="z_set_name_rides">سمّي مشاويري من الخريطة</string>

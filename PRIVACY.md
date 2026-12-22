@@ -73,7 +73,7 @@ developer or to anyone else.
 | Nearby devices / Wi‑Fi | Finding and joining the dash's Wi‑Fi |
 | Location | Recording your rides, the parked-bike spot, the rain alert, the weather, speed-dependent volume. On Android 12 and older it is also what Android requires to see Wi‑Fi networks. Used only while the app or its ride notification is running |
 | Bluetooth | Noticing that the bike was switched on, handlebar buttons, the keyless-box battery level (read only) |
-| Microphone | Only when Android Auto asks for it, so the Google Assistant can hear you ("Hey Google" or the voice button). The sound goes to Android Auto on the phone and nowhere else; the app does not record or store it |
+| Microphone | Only if you switch on "Google Assistant (voice commands)", and then only when Android Auto asks for it, so the Google Assistant can hear you ("Hey Google" or the voice button), while Z150X is open on the screen. The sound goes to Android Auto on the phone and nowhere else; the app does not record or store it |
 | Camera | Scanning the dash's QR code and taking the parked-bike photo |
 | Notifications | The "connected" notification with its Stop button, and reminders |
 | Display over other apps (optional) | Lets the app open Android Auto by itself when the bike is switched on while the phone is in your pocket |

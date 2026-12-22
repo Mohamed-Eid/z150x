@@ -36,14 +36,15 @@
     <uses-permission
         android:name="android.permission.BLUETOOTH_CONNECT" />
     <!-- Streams the phone/helmet mic to Android Auto so the Assistant can hear you (voice
-         destination entry). Optional: only used when you tap the Voice control. -->
+         destination entry). Optional: asked for only when the rider switches Google Assistant on.
+         There is no microphone foreground-service type (Play rejected its declaration on
+         19 Dec 2026), so Android only lets the mic through while Z150X is open on the screen. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- BLE wake-up is dormant/optional, so don't block installs on devices without BLE. -->
     <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Optional: grants a background-activity-launch exemption so the service can relaunch Google
@@ -189,7 +190,7 @@
         <service
             android:name=".AndroidAutoService"
             android:exported="false"
-            android:foregroundServiceType="connectedDevice|location|microphone" />
+            android:foregroundServiceType="connectedDevice|location" />
         <meta-data
             android:name="com.google.mlkit.vision.DEPENDENCIES"
             android:value="barcode" />

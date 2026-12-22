@@ -84,10 +84,14 @@ class AaMicrophone(
             log("[MIC] no RECORD_AUDIO permission — voice won't work. Grant it in the app.")
             return
         }
-        try {
-            com.z150x.app.AndroidAutoService.updateForegroundType()
-        } catch (e: Exception) {
-            log("[MIC] failed to update service foreground type: $e")
+        if (com.z150x.app.AndroidAutoService.MICROPHONE_SERVICE_TYPE) {
+            try {
+                com.z150x.app.AndroidAutoService.updateForegroundType()
+            } catch (e: Exception) {
+                log("[MIC] failed to update service foreground type: $e")
+            }
+        } else {
+            log("[MIC] no microphone service type in this build: Android only passes sound while Z150X is open on the screen")
         }
         try {
             val btIn = preferBluetoothMic()

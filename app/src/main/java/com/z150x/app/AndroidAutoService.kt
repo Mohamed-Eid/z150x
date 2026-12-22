@@ -512,8 +512,9 @@ class AndroidAutoService : Service() {
         )
         val hasLocation = checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) ==
             PackageManager.PERMISSION_GRANTED
-        // Only a rider who switched Google Assistant on (and allowed the mic) gets the microphone type.
-        val hasMicrophone = allowMicrophone && AppSettings.voiceReady(this)
+        // The microphone type is not declared at the moment (see MICROPHONE_SERVICE_TYPE). When it is,
+        // only a rider who switched Google Assistant on (and allowed the mic) gets it.
+        val hasMicrophone = MICROPHONE_SERVICE_TYPE && allowMicrophone && AppSettings.voiceReady(this)
 
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             startForeground(NOTIF_ID, notification)
@@ -842,6 +843,15 @@ class AndroidAutoService : Service() {
         fun upgradeForegroundForMicrophone() {
             active?.upgradeForegroundForMicrophone()
         }
+
+        /**
+         * Whether the manifest declares the microphone foreground-service type (and its permission).
+         * Off since 1.9.4: Google Play rejected the declaration on 19 Dec 2026, and getting it accepted
+         * needs a video of a voice command (docs/PLAY-STORE.md). Without the type Android passes the
+         * mic to Android Auto only while Z150X is open on the phone's screen. Turn this on together
+         * with the manifest's permission and `microphone` type, never alone.
+         */
+        const val MICROPHONE_SERVICE_TYPE = false
 
         /** True while the phone's mic is being passed to Android Auto's Assistant. */
         @Volatile var micLive = false
