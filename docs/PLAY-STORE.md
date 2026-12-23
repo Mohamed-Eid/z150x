@@ -109,6 +109,14 @@ music and calls on the scooter's screen, over Wi‑Fi, with no cable.
 • Arabic (Egyptian) and English
 • No account, no ads, no tracking
 
+What keeps running while you ride, with the phone in your pocket:
+• Dash link: after you tap Connect, Z150X keeps the wireless link to the dash (Wi‑Fi and Bluetooth)
+  open and keeps sending Android Auto to it, even with the screen off. A notification with a Stop
+  button stays up the whole time, and Stop ends it at once.
+• Ride log: while the dash is connected, Z150X uses the phone's GPS to record your ride (route,
+  distance, time and speed) and to raise the media volume as you go faster. It stops when you
+  disconnect, and you can switch it off in Settings ("Log my rides").
+
 You need: a Zontes Z150X with the factory dash, Android 10 or newer, and the Android Auto app. Setup
 takes a few minutes and is explained step by step in the app; it includes switching on a developer
 option inside Android Auto.
@@ -123,17 +131,25 @@ Free and open source (AGPL-3.0): github.com/Mohamed-Eid/z150x
 
 ```
 Z150X بيعرض أندرويد أوتو من موبايلك على شاشة سكوتر Zontes Z150X: خرايط جوجل وWaze والأغاني والمكالمات
-على شاشة الموتوسيكل، عن طريق الـWi‑Fi ومن غير سلك.
+على شاشة السكوتر، عن طريق الـWi‑Fi ومن غير سلك.
 
-• توصيل بضغطة واحدة، وتوصيل تلقائي لما تشغّل الموتوسيكل
+• توصيل بضغطة واحدة، وتوصيل تلقائي لما تشغّل السكوتر
 • بيشتغل والموبايل في جيبك والشاشة مقفولة
 • اتحكم في أندرويد أوتو بريموت بلوتوث على المقود أو من لوحة التحكم في التطبيق (الشاشة مش تاتش)
 • ضبط الصورة على مقاس شاشة الـZ150X
-• سجل الرحلات بالخريطة، تنبيهات الصيانة، وسجل البنزين بالجنيه
+• سجل المشاوير بالخريطة، تنبيهات الصيانة، وسجل البنزين بالجنيه
 • اعرف ركنت فين، ومعاها صورة لو حبيت
 • أدعية الركوب
 • عربي (مصري) وإنجليزي
 • من غير حساب، من غير إعلانات، من غير تتبّع
+
+اللي بيفضل شغال وإنت سايق والموبايل في جيبك:
+• الربط بالشاشة: بعد ما تدوس «وصّل»، Z150X بيفضل ماسك الاتصال اللاسلكي بشاشة السكوتر (Wi‑Fi وبلوتوث)
+  وبيبعتلها أندرويد أوتو حتى والشاشة مقفولة. فيه إشعار ثابت فيه زرار «وقّف» طول ما هو شغال، ولما
+  تدوسه كل حاجة بتقف في ساعتها.
+• سجل المشاوير: طول ما الشاشة متوصلة، Z150X بيستخدم GPS الموبايل عشان يسجّل مشوارك (الطريق والمسافة
+  والوقت والسرعة) ويعلّي صوت الميديا كل ما سرعتك تزيد. بيقف لما تفصل، وتقدر تقفله من الإعدادات
+  («سجّل مشاويري»).
 
 محتاج: Zontes Z150X بشاشته الأصلية، أندرويد 10 أو أحدث، وتطبيق Android Auto. الإعداد بياخد دقايق
 ومشروح خطوة بخطوة جوه التطبيق، ومن ضمنه تفعيل خيار للمطورين جوه Android Auto.
@@ -198,6 +214,38 @@ Sent on 22 December 2026: 10904 (1.9.4) replaced 10902 on Internal testing (live
 testing - Alpha and Production (both sent for review, full rollout). Once no draft or active bundle
 asked for the microphone, the Console's declaration form dropped its Microphone section by itself,
 and the declaration was saved with `connectedDevice` and `location` only.
+
+**Second rejection, 22 December 2026.** Google rejected 10904 (1.9.4) with one issue: "Play Console
+declaration and/or app description in Google Play Store does not sufficiently demonstrate the use of
+permission" (the video link and/or the description judged insufficient; Google does not say for which
+type). The microphone issues were gone. The declaration still pointed both types at the 1.9.2 video
+(`dKrvDrZZvgY`, 0:54), whose last third is a "3 · Microphone" chapter that 1.9.4 no longer declares
+and whose Location chapter is a few seconds of the home screen. Taking the microphone type out did
+not take away the need for a video: every declared type needs one.
+
+Decided with the owner on 23 December 2026, in two stages: first get 1.9.4 approved with
+`connectedDevice` and `location` only, then bring the microphone type back in a later update with its
+own video. For stage one the store description above gained the "What keeps running while you ride"
+paragraph, and the declaration needs a new video filmed on 1.9.4, app language set to English, with
+no voice command in it:
+
+1. **Connected device.** The app's home screen → tap **Connect** → it shows connected → open the
+   notification shade (the "Z150X — Android Auto" notification with **Stop**) → leave the app and
+   point the phone's camera at the dash, which keeps showing Android Auto → notification → **Stop**.
+2. **Location.** Settings → **Log my rides** is on → **Connect** → leave the app, phone in the pocket,
+   ride a few minutes → open the notification shade (still running) → open the app: the ride's
+   distance and time → **Stop** → the saved ride with its route on the map.
+
+Sent again on 23 December 2026. The owner filmed both parts on 1.9.4 and they were cut into one
+video, "Z150X 1.9.4 foreground services demo" (1:42, unlisted,
+`https://www.youtube.com/watch?v=R5roXuRh9is`): the phone's screen on the left, an English caption
+and a zoomed detail on the right. Part 1 is as planned. Part 2 shows "No rides yet" before the ride,
+the "Log my rides" switch, Connect, the notification, the whole 3.7 km ride at 50× speed, the
+notification still up afterwards, Stop, and the saved ride with its route. One gap against the plan:
+during the ride Z150X stayed open on the phone's screen, so only part 1 shows the app in the
+background. The declaration now points both types at this video, the English and Arabic full
+descriptions above are live in the listing editor, and six changes went for review together
+(Production 10904 with its countries, Closed testing 10904, and the two descriptions).
 
 **Microphone rejection, 19 December 2026.** Google rejected 10902 (1.9.2) on the microphone type
 only: the video did not show the declared use ("Background audio input"), and nothing on screen told
